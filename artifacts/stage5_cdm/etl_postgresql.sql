@@ -1,4 +1,4 @@
--- Compiled by rrabbit 0.1.0 (dialect: postgresql | CDM 5.4)
+-- Compiled by rrabbit 0.2.0 (dialect: postgresql | CDM 5.4)
 
 -- DAG execution order: person -> visit_occurrence -> condition_occurrence -> drug_exposure -> procedure_occurrence -> measurement -> image_occurrence
 
@@ -293,6 +293,10 @@ FROM (
   SELECT person_id, condition_start_date AS d1, COALESCE(condition_end_date, condition_start_date) AS d2 FROM "condition_occurrence"
   UNION ALL
   SELECT person_id, drug_exposure_start_date AS d1, COALESCE(drug_exposure_end_date, drug_exposure_start_date) AS d2 FROM "drug_exposure"
+  UNION ALL
+  SELECT person_id, procedure_date AS d1, COALESCE(procedure_end_date, procedure_date) AS d2 FROM "procedure_occurrence"
+  UNION ALL
+  SELECT person_id, measurement_date AS d1, measurement_date AS d2 FROM "measurement"
 ) AS obs_span
 GROUP BY person_id;
 
@@ -309,4 +313,4 @@ WHERE drug_concept_id > 0
 GROUP BY person_id, drug_concept_id;
 
 INSERT INTO "cdm_source" (cdm_source_name, cdm_source_abbreviation, cdm_holder, source_description, cdm_etl_reference, source_release_date, cdm_release_date, cdm_version, cdm_version_concept_id, vocabulary_version)
-SELECT 'showcase_sg_synthea_cdm_v54', 'RRABBIT', 'OHDSI Pure-R Toolchain', 'Compiled by rrabbit 0.1.0', 'https://github.com/lauyeehow1986-hub/rrabbit', CAST('2026-11-29' AS DATE), CAST('2026-11-29' AS DATE), 'v5.4', 756265, 'v5.0';
+SELECT 'showcase_sg_synthea_cdm_v54', 'RRABBIT', 'OHDSI Pure-R Toolchain', 'Compiled by rrabbit 0.2.0', 'https://github.com/lauyeehow1986-hub/rrabbit', CAST('2026-11-29' AS DATE), CAST('2026-11-29' AS DATE), 'v5.4', 756265, 'v5.0';

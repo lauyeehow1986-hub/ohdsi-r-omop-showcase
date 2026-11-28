@@ -2,10 +2,10 @@
   "timings_sec": {
     "stage1_vault": 29.48,
     "stage2_rwhiterabbit": 22.85,
-    "stage4_rusagi": 1.53,
-    "stage5_rrabbit_cdm": 38,
-    "stage6_dqd_achilles": 0.2,
-    "stage7_cohorts": 0.13
+    "stage4_rusagi": 1.72,
+    "stage5_rrabbit_cdm": 43.83,
+    "stage6_dqd_achilles": 0.22,
+    "stage7_cohorts": 0.16
   },
   "stage1_2": {
     "stage1_sec": 29.48,
@@ -580,5 +580,5 @@
     }
   ],
   "stage7_cohort_overlap": 411,
-  "duckdb_size_mb": 18.012
+  "duckdb_size_mb": 18.262
 }

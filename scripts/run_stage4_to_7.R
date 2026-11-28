@@ -428,18 +428,18 @@ DBI::dbExecute(con, sprintf(
 if (DBI::dbGetQuery(con, "SELECT COUNT(*) AS n FROM concept WHERE concept_id = 0")$n[[1L]] == 0L) {
   DBI::dbExecute(con, "INSERT INTO concept VALUES (0, 'No matching concept', 'Metadata', 'None', 'Undefined', NULL, 'No matching concept', CAST('1970-01-01' AS DATE), CAST('2099-12-31' AS DATE), NULL);")
 }
-# Seed structural Type / Race / Metadata / SG-Harmonizer concepts verified via OMOPHub get_concept
+# Seed structural Type / Race / Metadata / SG-Harmonizer Standard concepts verified via OMOPHub get_concept/search_concepts
 structural_concepts <- data.frame(
-  concept_id = c(32817L, 32858L, 8527L, 8516L, 8515L, 756265L, 1147314L, 32678L, 4180186L, 4275495L, 4214956L, 4167217L, 4203772L, 381591L, 313217L),
-  concept_name = c("EHR", "NLP", "White", "Black or African American", "Asian", "OMOP CDM Version 5.4.0", "person", "UTF-8", "English language", "Tobacco smoking behavior - finding", "History of clinical finding in subject", "Family history of clinical finding", "Chryseomonas", "Cerebrovascular disease", "Atrial fibrillation"),
-  domain_id = c("Type Concept", "Type Concept", "Race", "Race", "Race", "Metadata", "Metadata", "Metadata", "Language", "Observation", "Observation", "Observation", "Observation", "Condition", "Condition"),
-  vocabulary_id = c("Type Concept", "Type Concept", "Race", "Race", "Race", "CDM", "CDM", "Metadata", "SNOMED", "SNOMED", "SNOMED", "SNOMED", "SNOMED", "SNOMED", "SNOMED"),
-  concept_class_id = c("Type Concept", "Type Concept", "Race", "Race", "Race", "CDM", "Table", "Metadata", "Qualifier Value", "Clinical Finding", "Context-dependent", "Context-dependent", "Organism", "Disorder", "Disorder"),
-  standard_concept = c("S", "S", "S", "S", "S", "S", "S", "S", "S", NA, NA, "S", NA, "S", "S"),
-  concept_code = c("OMOP4976890", "OMOP4976931", "5", "3", "2", "CDM v5.4.0", "CDM370", "OMOP generated", "297487008", "365981007", "417662000", "416471007", "5274006", "62914000", "49436004"),
+  concept_id = c(32817L, 32858L, 8527L, 8516L, 8515L, 756265L, 1147314L, 32678L, 4180186L, 4226140L, 1340204L, 4167217L, 4216130L, 381591L, 313217L),
+  concept_name = c("EHR", "NLP", "White", "Black or African American", "Asian", "OMOP CDM Version 5.4.0", "person", "UTF-8", "English language", "Planned procedure", "History of event", "Family history of clinical finding", "Percutaneous coronary intervention", "Cerebrovascular disease", "Atrial fibrillation"),
+  domain_id = c("Type Concept", "Type Concept", "Race", "Race", "Race", "Metadata", "Metadata", "Metadata", "Language", "Observation", "Observation", "Observation", "Procedure", "Condition", "Condition"),
+  vocabulary_id = c("Type Concept", "Type Concept", "Race", "Race", "Race", "CDM", "CDM", "Metadata", "SNOMED", "SNOMED", "OMOP Extension", "SNOMED", "SNOMED", "SNOMED", "SNOMED"),
+  concept_class_id = c("Type Concept", "Type Concept", "Race", "Race", "Race", "CDM", "Table", "Metadata", "Qualifier Value", "Context-dependent", "Context-dependent", "Context-dependent", "Procedure", "Disorder", "Disorder"),
+  standard_concept = rep("S", 15L),
+  concept_code = c("OMOP4976890", "OMOP4976931", "5", "3", "2", "CDM v5.4.0", "CDM370", "OMOP generated", "297487008", "405613005", "OMOP5165859", "416471007", "415070008", "62914000", "49436004"),
   valid_start_date = as.Date("1970-01-01"),
   valid_end_date = as.Date("2099-12-31"),
-  invalid_reason = c(rep(NA_character_, 12L), "U", NA_character_, NA_character_),
+  invalid_reason = rep(NA_character_, 15L),
   stringsAsFactors = FALSE
 )
 existing_cids0 <- DBI::dbGetQuery(con, "SELECT concept_id FROM concept")$concept_id
@@ -587,7 +587,7 @@ sg_nlp <- data.frame(
   person_id = c(1L, 2L, 3L, 4L, 5L, 6L, 7L, 8L),
   note_date = rep("2024-05-01", 8L),
   concept_key = c("T2DM_NEW", "PCI_COPY_PASTE", "MI_HISTORICAL", "CAD_FAMILY", "STROKE_NEGATED", "AFIB_UNCERTAIN", "CONCEPT_PCI_STAGED", "CONCEPT_SHI_HIV"),
-  target_concept_id = c(201826L, 4184637L, 4329847L, 316139L, 381591L, 313217L, 4203772L, 439727L),
+  target_concept_id = c(201826L, 4216130L, 4329847L, 316139L, 381591L, 313217L, 4216130L, 439727L),
   assertion_status = c("AFFIRMED", "AFFIRMED", "HISTORICAL", "FAMILY", "NEGATED", "CONDITIONAL", "AFFIRMED", "AFFIRMED"),
   provenance = c("NEW", "COPY_PASTE", "NEW", "NEW", "NEW", "NEW", "PLANNED_STAGED", "NEW"),
   shi_restricted = c(FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, TRUE),
@@ -610,13 +610,13 @@ for (i in seq_len(nrow(sg_nlp))) {
   } else if (identical(row$concept_key, "CONCEPT_PCI_STAGED")) {
     obs_max <- obs_max + 1L
     DBI::dbExecute(con, sprintf(
-      "INSERT INTO \"observation\" (observation_id, person_id, observation_concept_id, observation_date, observation_type_concept_id, value_as_concept_id, observation_source_value) VALUES (%d, %d, 4275495, CAST('%s' AS DATE), 32858, %d, 'CONCEPT_PCI_STAGED');",
+      "INSERT INTO \"observation\" (observation_id, person_id, observation_concept_id, observation_date, observation_type_concept_id, value_as_concept_id, observation_source_value) VALUES (%d, %d, 4226140, CAST('%s' AS DATE), 32858, %d, 'CONCEPT_PCI_STAGED');",
       obs_max, row$person_id, row$note_date, row$target_concept_id
     ))
   } else if (identical(row$assertion_status, "HISTORICAL")) {
     obs_max <- obs_max + 1L
     DBI::dbExecute(con, sprintf(
-      "INSERT INTO \"observation\" (observation_id, person_id, observation_concept_id, observation_date, observation_type_concept_id, value_as_concept_id, observation_source_value) VALUES (%d, %d, 4214956, CAST('%s' AS DATE), 32858, %d, '%s');",
+      "INSERT INTO \"observation\" (observation_id, person_id, observation_concept_id, observation_date, observation_type_concept_id, value_as_concept_id, observation_source_value) VALUES (%d, %d, 1340204, CAST('%s' AS DATE), 32858, %d, '%s');",
       obs_max, row$person_id, row$note_date, row$target_concept_id, row$concept_key
     ))
   } else if (identical(row$assertion_status, "FAMILY")) {
@@ -673,8 +673,8 @@ sg_audit <- list(
   copy_paste_rows_in_condition = as.integer(DBI::dbGetQuery(con, "SELECT COUNT(*) AS n FROM condition_occurrence WHERE condition_source_value = 'PCI_COPY_PASTE'")$n),
   negated_or_uncertain_in_condition = as.integer(DBI::dbGetQuery(con, "SELECT COUNT(*) AS n FROM condition_occurrence WHERE condition_source_value IN ('STROKE_NEGATED','AFIB_UNCERTAIN')")$n),
   staged_pci_in_procedure = as.integer(DBI::dbGetQuery(con, "SELECT COUNT(*) AS n FROM procedure_occurrence WHERE procedure_source_value = 'CONCEPT_PCI_STAGED'")$n),
-  staged_pci_in_observation = as.integer(DBI::dbGetQuery(con, "SELECT COUNT(*) AS n FROM \"observation\" WHERE observation_concept_id = 4275495 AND value_as_concept_id = 4203772")$n),
-  historical_family_in_observation = as.integer(DBI::dbGetQuery(con, "SELECT COUNT(*) AS n FROM \"observation\" WHERE observation_concept_id IN (4214956, 4167217)")$n),
+  staged_pci_in_observation = as.integer(DBI::dbGetQuery(con, "SELECT COUNT(*) AS n FROM \"observation\" WHERE observation_concept_id = 4226140 AND value_as_concept_id = 4216130")$n),
+  historical_family_in_observation = as.integer(DBI::dbGetQuery(con, "SELECT COUNT(*) AS n FROM \"observation\" WHERE observation_concept_id IN (1340204, 4167217)")$n),
   note_nlp_blank_snippets = as.integer(DBI::dbGetQuery(con, "SELECT COUNT(*) AS n FROM \"note_nlp\" WHERE snippet = ''")$n),
   note_nlp_total_rows = as.integer(DBI::dbGetQuery(con, "SELECT COUNT(*) AS n FROM \"note_nlp\"")$n)
 )

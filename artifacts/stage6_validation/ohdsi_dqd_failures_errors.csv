@@ -1,8 +1,5 @@
 "checkName","cdmTableName","cdmFieldName","category","context","numViolatedRows","pctViolatedRows","failed","isError","notApplicableReason"
-"isForeignKey","NOTE_NLP","NOTE_NLP_CONCEPT_ID","Conformance","Verification",1,0.1429,1,0,
 "fkClass","DRUG_ERA","DRUG_CONCEPT_ID","Conformance","Verification",4980,1,1,0,
-"isStandardValidConcept","NOTE_NLP","NOTE_NLP_CONCEPT_ID","Conformance","Verification",1,0.1429,1,0,
-"isStandardValidConcept","OBSERVATION","OBSERVATION_CONCEPT_ID","Conformance","Verification",2,1e-04,1,0,
 "standardConceptRecordCompleteness","MEASUREMENT","UNIT_CONCEPT_ID","Completeness","Verification",137850,0.4819,1,0,
 "plausibleValueLow","COHORT","COHORT_START_DATE","Plausibility","Verification",26,0.0179,1,0,
 "plausibleValueLow","CONDITION_ERA","CONDITION_ERA_END_DATE","Plausibility","Verification",117,0.0179,1,0,

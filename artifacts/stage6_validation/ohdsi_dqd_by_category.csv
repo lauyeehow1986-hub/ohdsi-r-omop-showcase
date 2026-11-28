@@ -1,4 +1,4 @@
 "category","total","evaluated","passed","failed","not_applicable","errors","pct_passed_evaluated"
 "Completeness",502,287,286,1,215,0,99.65
-"Conformance",1069,714,710,4,355,0,99.44
+"Conformance",1069,714,713,1,355,0,99.86
 "Plausibility",813,185,172,13,628,0,92.97

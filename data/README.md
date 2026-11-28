@@ -9,6 +9,7 @@ All files in this directory are exported directly from the 8-stage showcase pipe
 - **In your browser (GitHub CSV viewer):**
   - Full Code Reconciliation across all `527` unique source codes (`offline_rusagi`, `omophub_mcp_tier3`, `sg_harmonizer_nlp_affirmed`, `unmapped_no_omop_standard`): [`verification/source_to_cdm_code_audit.csv`](verification/source_to_cdm_code_audit.csv)
   - Representative Mapped Rows (`25` joined rows across Condition, Drug, Procedure, Measurement, Image): [`verification/sample_mapped_records.csv`](verification/sample_mapped_records.csv)
+  - 50-Term Uncoded Free-Text SG Benchmark (`18.8%` Raw Baseline -> `83.3%` Offline `rusagi` `v0.2.0` -> `95.8%` Hybrid + `omophub` MCP): [`verification/uncoded_sg_freetext_benchmark.csv`](verification/uncoded_sg_freetext_benchmark.csv)
 - **Locally in 1 command (base R only, zero extra packages required):**
   ```bash
   Rscript scripts/verify_mapping.R
@@ -49,10 +50,10 @@ All files in this directory are exported directly from the 8-stage showcase pipe
 | [`drug_era.csv.gz`](mapped_omop_cdm/drug_era.csv.gz) | 4,980 | 0.06 MB | Built from mapped drugs (`> 0`) |
 | [`procedure_occurrence.csv.gz`](mapped_omop_cdm/procedure_occurrence.csv.gz) | 27,246 | 0.25 MB | **`27,246` mapped (`100.0%`)** after `fkDomain` routing (incl. 17-digit `16335031000119103` HRCT -> `36713048`) |
 | [`measurement.csv.gz`](mapped_omop_cdm/measurement.csv.gz) | 293,678 | 3.75 MB | `564` bad labs removed; `283,578` mapped (`96.56%`); `10,100` `DALY` unmapped (`no OMOP standard`); `148,217` UCUM-linked |
-| [`observation.csv.gz`](mapped_omop_cdm/observation.csv.gz) | 13,809 | 0.14 MB | **`13,809` mapped (`100.0%`)**: `639` from conditions + `12,917` from measurements + `250` from procedures routed by strict `fkDomain` + `3` SG Harmonizer rows (`4275495` planned/staged PCI + historical/family) |
+| [`observation.csv.gz`](mapped_omop_cdm/observation.csv.gz) | 13,809 | 0.14 MB | **`13,809` mapped (`100.0%`)**: `639` from conditions + `12,917` from measurements + `250` from procedures routed by strict `fkDomain` + `3` SG Harmonizer rows (`4226140` planned/staged PCI + `1340204`/`4167217` historical/family) |
 | [`image_occurrence.csv.gz`](mapped_omop_cdm/image_occurrence.csv.gz) | 855 | 0.03 MB | **`855` mapped (`100.0%`)**: `CT` `4300757`, `DX` `4178367`, `US` `4037672`, `CR` `4056681` |
 | [`note_nlp.csv.gz`](mapped_omop_cdm/note_nlp.csv.gz) | 7 | 0.0004 MB | Assertion tags preserved with `snippet = ""` (zero PHI leakage) |
-| [`concept.csv.gz`](mapped_omop_cdm/concept.csv.gz) | 2,523 | 0.05 MB | Eunomia + live OMOPHub Standard & structural concepts |
+| [`concept.csv.gz`](mapped_omop_cdm/concept.csv.gz) | 2,522 | 0.05 MB | Eunomia + live OMOPHub Standard & structural concepts |
 | [`stcm.csv.gz`](mapped_omop_cdm/stcm.csv.gz) | 525 | 0.01 MB | `506` local offline `rusagi` + `19` live `omophub` MCP (`DALY` explicitly unmapped) |
 | [`cohort.csv.gz`](mapped_omop_cdm/cohort.csv.gz) | 1,456 | 0.01 MB | Acute Respiratory (`997`) + Cardiometabolic (`459`) |
 | [`cdm_source.csv.gz`](mapped_omop_cdm/cdm_source.csv.gz) | 1 | 0.0002 MB | ETL provenance metadata |

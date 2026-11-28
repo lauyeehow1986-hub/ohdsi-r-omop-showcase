@@ -7,7 +7,7 @@
   <meta name="description" content="End-to-end 8-stage Pure-R OHDSI OMOP CDM v5.4 pipeline (rwhiterabbit + rusagi + rrabbit + live OMOPHub MCP + SG PDPA/HIB harmonizer) verified on 471,836 Synthea EHR rows.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="OHDSI Pure-R + Singapore OMOP CDM v5.4 Showcase (99.8% Concept Coverage)">
-  <meta property="og:description" content="471,836 Synthea EHR rows transformed via 100% pure R (rwhiterabbit, rusagi, rrabbit) + live Tier-3 OMOPHub MCP escalation, 98.48% official OHDSI DQD (0 SQL errors, 0 fkDomain violations), and PDPA small-cell suppression.">
+  <meta property="og:description" content="471,836 Synthea EHR rows transformed via 100% pure R v0.2.0 (rwhiterabbit, rusagi, rrabbit) + live Tier-3 OMOPHub MCP, 98.74% official OHDSI DQD (99.86% Conformance, 0 fkDomain violations), and 95.8% uncoded SG free-text accuracy.">
   <meta property="og:url" content="https://lauyeehow1986-hub.github.io/ohdsi-r-omop-showcase/">
   <meta property="og:image" content="https://lauyeehow1986-hub.github.io/ohdsi-r-omop-showcase/charts/fig2_domain_coverage.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -118,16 +118,18 @@
       <div class="card"><strong>Verified Term Coverage</strong><span>525 / 526 (99.8%)</span></div>
       <div class="card"><strong>Condition / Drug / Proc / Img</strong><span>100.0% Mapped</span></div>
       <div class="card"><strong>Stitched Visits (24h)</strong><span>50,169</span></div>
-      <div class="card"><strong>Official OHDSI DQD v2.9.1</strong><span>98.48% (0 errors)</span></div>
-      <div class="card"><strong>Blocking Gate &amp; fkDomain</strong><span>16/16 &amp; 0 Violations</span></div>
+      <div class="card"><strong>Official OHDSI DQD v2.9.1</strong><span>98.74% (0 errors)</span></div>
+      <div class="card"><strong>Conformance &amp; fkDomain</strong><span>99.86% &amp; 0 Violations</span></div>
+      <div class="card"><strong>Uncoded SG Text Accuracy</strong><span>95.8% (from 18.8%)</span></div>
       <div class="card"><strong>Small Cells Masked (&lt;10)</strong><span>4 cells</span></div>
     </div>
 
     <div class="charts">
       <div class="chart-box"><img src="charts/fig2_domain_coverage.png" alt="Before vs After OMOPHub Mapping Lift"></div>
       <div class="chart-box"><img src="charts/fig1_stage_timings.png" alt="Pure-R Pipeline Stage Timings"></div>
-      <div class="chart-box"><img src="charts/fig3_governance_guards.png" alt="Safety, Quarantine, Visit Stitch &amp; PDPA Suppression"></div>
+      <div class="chart-box"><img src="charts/fig3_governance_guards.png" alt="Safety, Quarantine, Visit Stitch, DQD &amp; PDPA Suppression"></div>
       <div class="chart-box"><img src="charts/fig4_cohort_outcomes.png" alt="Cohort IP/ER Incidence Outcomes"></div>
+      <div class="chart-box"><img src="charts/fig5_uncoded_sg_benchmark.png" alt="50-Term Uncoded Free-Text SG Benchmark"></div>
     </div>
 
     <h2>8-Stage Architecture &amp; Verified Outcomes</h2>
@@ -140,7 +142,7 @@
           <tr><td><strong>3. Clean &amp; UCUM Normalize</strong></td><td>MCP <code>clean_and_audit_clinical_csv</code></td><td>Drugs 42,989 &rarr; 42,937 (52 quarantined); Labs 299,697 &rarr; 299,133 (564 quarantined; 148,653 UCUM normalized)</td></tr>
           <tr><td><strong>4. Hybrid Automap + HITL</strong></td><td><code>rusagi</code> (Offline DuckDB) + Live Tier-3 <code>omophub</code> MCP</td><td><strong>525/526 (99.8%)</strong> mapped cleanly (rare <code>&lt;10</code> codes mapped locally + 10 cloud resolutions + 10 HITL overrides); <code>S1234567A</code> NRIC blocked</td></tr>
           <tr><td><strong>5. Visit Stitch &amp; CDM Load</strong></td><td><code>rrabbit</code> + 24h Stitch + SG Harmonizer</td><td>53,346 encounters &rarr; 50,169 stitched visits (3,177 collapsed); 450,939 CDM rows; 6/6 SG assertion &amp; HIB SHI checks passed</td></tr>
-          <tr><td><strong>6. DQD + ACHILLES + Drift</strong></td><td>16-Check Blocking DQD + Official <strong>OHDSI DataQualityDashboard v2.9.1</strong></td><td><strong>16 / 16 blocking PASS</strong>; Official OHDSI DQD <strong>1,168 / 1,186 (98.48% evaluated, 99.24% overall, 0 SQL errors, 0 fkDomain violations)</strong> in 222.3s; total coverage <strong>376,186 / 386,286 (97.39%)</strong></td></tr>
+          <tr><td><strong>6. DQD + ACHILLES + Drift</strong></td><td>16-Check Blocking DQD + Official <strong>OHDSI DataQualityDashboard v2.9.1</strong></td><td><strong>16 / 16 blocking PASS</strong>; Official OHDSI DQD <strong>1,171 / 1,186 (98.74% evaluated, 99.37% overall, 99.86% Conformance, 0 SQL errors, 0 fkDomain violations)</strong> in 249.4s; total coverage <strong>376,186 / 386,286 (97.39%)</strong></td></tr>
           <tr><td><strong>7. Phenotype &amp; Cohorts</strong></td><td>365d Prior Observation Cohorts (incl. Observation)</td><td>Acute Respiratory n = 997 (89.97 / 1,000 PY); Cardiometabolic n = 459 (28.87 / 1,000 PY); overlap n = 411</td></tr>
           <tr><td><strong>8. Disclosure &amp; FAIR Export</strong></td><td>MCP <code>apply_small_cell_suppression(10)</code> + HealthDCAT-AP</td><td><strong>4 small strata (5, 8) masked to &lt;10</strong>; EHDS HealthDCAT-AP Release 8 JSON-LD emitted</td></tr>
         </tbody>
@@ -185,18 +187,32 @@
         <thead><tr><th>DQD Category</th><th>Total</th><th>Evaluated</th><th>Passed</th><th>Failed</th><th>Not Applicable</th><th>Errors</th><th>Pass % (Evaluated)</th></tr></thead>
         <tbody>
           <tr><td><strong>Completeness</strong></td><td>502</td><td>287</td><td>286</td><td>1</td><td>215</td><td>0</td><td><strong>99.65%</strong></td></tr>
-          <tr><td><strong>Conformance</strong></td><td>1,069</td><td>714</td><td>710</td><td>4</td><td>355</td><td>0</td><td><strong>99.44%</strong></td></tr>
+          <tr><td><strong>Conformance</strong></td><td>1,069</td><td>714</td><td>713</td><td>1</td><td>355</td><td>0</td><td><strong>99.86%</strong></td></tr>
           <tr><td><strong>Plausibility</strong></td><td>813</td><td>185</td><td>172</td><td>13</td><td>628</td><td>0</td><td><strong>92.97%</strong></td></tr>
-          <tr><td><strong>Total (222.33s, CDM v5.4)</strong></td><td><strong>2,384</strong></td><td><strong>1,186</strong></td><td><strong>1,168</strong></td><td><strong>18</strong></td><td><strong>1,198</strong></td><td><strong>0</strong></td><td><strong>98.48% (99.24% overall)</strong></td></tr>
+          <tr><td><strong>Total (249.39s, CDM v5.4)</strong></td><td><strong>2,384</strong></td><td><strong>1,186</strong></td><td><strong>1,171</strong></td><td><strong>15</strong></td><td><strong>1,198</strong></td><td><strong>0</strong></td><td><strong>98.74% (99.37% overall)</strong></td></tr>
         </tbody>
       </table>
     </div>
-    <div class="note"><strong>Transparent Breakdown of the 18 DQD Failures:</strong> 0 <code>fkDomain</code>, PK, required-column, temporal, or post-death failures. All 13 Plausibility flags are <code>plausibleValueLow</code> from genuine pre-1970 Synthea historical encounters (<code>min_yob = 1909</code>); the remaining 5 are unitless <code>MEASUREMENT.UNIT_CONCEPT_ID</code> rows, <code>DRUG_ERA</code> <code>fkClass</code> (Clinical Drugs without full ATHENA <code>concept_ancestor</code>), and 3 SG harmonizer demo rows in <code>NOTE_NLP</code> / <code>OBSERVATION</code> (<a href="https://github.com/lauyeehow1986-hub/ohdsi-r-omop-showcase/blob/main/artifacts/stage6_validation/ohdsi_dqd_failures_errors.csv" target="_blank" rel="noopener">Inspect Failures CSV</a>).</div>
+    <div class="note"><strong>Transparent Breakdown of the 15 DQD Failures:</strong> 0 <code>fkDomain</code>, <code>isForeignKey</code>, <code>isStandardValidConcept</code>, PK, required-column, temporal, or post-death failures. All 13 Plausibility flags are <code>plausibleValueLow</code> from genuine pre-1970 Synthea historical encounters (<code>min_yob = 1909</code>); the remaining 2 are unitless <code>MEASUREMENT.UNIT_CONCEPT_ID</code> rows and <code>DRUG_ERA</code> <code>fkClass</code> (Clinical Drugs without full ATHENA <code>concept_ancestor</code>) (<a href="https://github.com/lauyeehow1986-hub/ohdsi-r-omop-showcase/blob/main/artifacts/stage6_validation/ohdsi_dqd_failures_errors.csv" target="_blank" rel="noopener">Inspect Failures CSV</a>).</div>
+
+    <h2>Uncoded Free-Text SG Benchmark (50 Messy Clinical Strings, Zero Source Codes)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Mapping Strategy</th><th>Clinical Correct (48)</th><th>Top-1 Accuracy</th><th>Total incl. Guards (50)</th><th>Runtime</th></tr></thead>
+        <tbody>
+          <tr><td>Raw Lexical Baseline (Usagi-style)</td><td>9 / 48</td><td>18.8%</td><td>11 / 50 (22.0%)</td><td>0.14s</td></tr>
+          <tr><td><strong>Offline <code>rusagi</code> v0.2.0 (SG Air-Gapped)</strong></td><td><strong>40 / 48</strong></td><td><strong>83.3%</strong></td><td><strong>42 / 50 (84.0%)</strong></td><td><strong>0.11s</strong></td></tr>
+          <tr><td><strong>Hybrid <code>rusagi</code> v0.2.0 + Zero-PHI <code>omophub</code> MCP</strong></td><td><strong>46 / 48</strong></td><td><strong>95.8%</strong></td><td><strong>48 / 50 (96.0%)</strong></td><td><strong>0.14s</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note"><strong>Uncoded Benchmark Audit:</strong> Evaluates 48 messy SG ward/formulary strings (<code>T. Panadol 500mg TDS PRN</code>, <code>Glucophage 850mg BD PO</code>, <code>NSTEMI</code>, <code>HLD</code>, <code>CXR AP erect</code>, <code>eGFR serum Cr</code>) + 1 NRIC PHI test (<code>S1234567A HTN</code> &rarr; 100% blocked) + 1 <code>DALY_SG_METRIC</code> abstain guard (<a href="https://github.com/lauyeehow1986-hub/ohdsi-r-omop-showcase/blob/main/data/verification/uncoded_sg_freetext_benchmark.csv" target="_blank" rel="noopener">Inspect 50-Term Benchmark CSV</a>).</div>
+
     <div class="table-wrap">
       <table>
         <thead><tr><th>Pipeline</th><th>Runtime &amp; Stack</th><th>Mapping Accuracy &amp; Safety</th><th>Official DQD &amp; Conformance</th></tr></thead>
         <tbody>
-          <tr><td><strong>This Showcase (<code>rwhiterabbit</code> + <code>rusagi</code> + <code>rrabbit</code> + <code>omophub</code> MCP)</strong></td><td>100% Pure R + DuckDB (0 Java; ~92s ETL + 222s DQD)</td><td><strong>525/526 (99.8%)</strong> terms; zero-PHI NRIC DLP + <code>min_cell=10</code> + HITL overrides</td><td><strong>16/16 blocking PASS</strong> + <strong>OHDSI DQD v2.9.1: 98.48% (0 errors, 0 fkDomain violations)</strong></td></tr>
+          <tr><td><strong>This Showcase (<code>rwhiterabbit</code> + <code>rusagi</code> + <code>rrabbit</code> v0.2.0 + <code>omophub</code> MCP)</strong></td><td>100% Pure R + DuckDB (0 Java; ~92s ETL + 249s DQD)</td><td><strong>525/526 (99.8%)</strong> coded; <strong>95.8%</strong> uncoded SG text; zero-PHI NRIC DLP + <code>min_cell=10</code></td><td><strong>16/16 blocking PASS</strong> + <strong>OHDSI DQD v2.9.1: 98.74% (99.86% Conformance, 0 errors, 0 fkDomain violations)</strong></td></tr>
           <tr><td><code>OHDSI/ETL-Synthea</code></td><td>R + Postgres / SQL Server + full 10+ GB ATHENA load</td><td>Exact SQL vocab joins only; unmapped codes need manual SQL</td><td>Full OHDSI DQD (~98&ndash;99% with full ATHENA)</td></tr>
           <tr><td><code>dbt-synthea</code> / <code>dqdbt</code></td><td>Python / dbt SQL + DuckDB or Postgres</td><td>Preloaded full ATHENA lookup tables; no DLP/NRIC guard</td><td>dbt-test DQD subset (<code>dqdbt</code>)</td></tr>
           <tr><td><code>Carrot-Mapper</code> / <code>CaRROT-CDM</code></td><td>Python / Django + RabbitMQ + Postgres</td><td>ScanReport-driven semi-automated UI mapping rules</td><td>Basic validation; relies on downstream OHDSI DQD</td></tr>

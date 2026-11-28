@@ -10,9 +10,9 @@ This reproducible showcase runs all 8 stages of [`/ohdsi-r-omop-orchestrator`](h
 | **2. Safe Profile** | `rwhiterabbit` (`wr_pii_profile('sg')`, `min_cell=10`) | `16` tables (`471,836` rows) scanned in `22.85s`; `64` PII fields redacted; `SSN` extraction refused |
 | **3. Clean & UCUM Normalize** | MCP `clean_and_audit_clinical_csv` | Drugs `42,989 -> 42,937` (`52` quarantined: `44` supplies, `8` dupes); Labs `299,697 -> 299,133` (`564` quarantined: `63` post-death >60d, `59` negative, `442` dupes; `148,653` UCUM normalized) |
 | **4. Hybrid Automap (Offline `rusagi` + Live `omophub` MCP)** | `rusagi` (`sg` preset, `0.70` gate) + Tier-3 `omophub` MCP | Term coverage lifted **`516/526` (`98.1%`) -> `525/526` (`99.8%`)** across all 5 vocabularies; `S1234567A` NRIC -> `PHI_BLOCKED` (zero PHI sent to OMOPHub) |
-| **5. Visit Stitch, CDM v5.4 & SG Harmonizer** | `rrabbit` + 24h Stitch + `/sg-omop-cdm-harmonizer` | `53,346` encounters -> `50,169` stitched visits (`3,177` collapsed); `450,939` CDM dry-run rows (`0` NULL / `0` orphans); all 6 SG assertion & HIB SHI enclave checks passed (`38.00s`) |
-| **6. DQD + ACHILLES + Drift** | Blocking 16-check DQD + Official **OHDSI `DataQualityDashboard` 2.9.1** | **16 / 16 blocking PASS**; Official OHDSI DQD **`1,168 / 1,186` (`98.48%` evaluated, `99.24%` overall, `0` errors, `0` `fkDomain` violations)** in `222.3s`; persistent DB `18.012 MB` |
-| **7. Phenotype & Cohorts** | Computable 365d Prior Obs Cohorts | Acute Respiratory `n = 997` (`89.97 / 1,000 PY`); Cardiometabolic `n = 459` (`28.87 / 1,000 PY`); overlap `n = 411` (`0.13s`) |
+| **5. Visit Stitch, CDM v5.4 & SG Harmonizer** | `rrabbit` + 24h Stitch + `/sg-omop-cdm-harmonizer` | `53,346` encounters -> `50,169` stitched visits (`3,177` collapsed); `450,939` CDM dry-run rows (`0` NULL / `0` orphans); all 6 SG assertion & HIB SHI enclave checks passed (`43.83s`) |
+| **6. DQD + ACHILLES + Drift** | Blocking 16-check DQD + Official **OHDSI `DataQualityDashboard` 2.9.1** | **16 / 16 blocking PASS**; Official OHDSI DQD **`1,171 / 1,186` (`98.74%` evaluated, `99.37%` overall, `0` errors, `0` `fkDomain` violations)** in `249.4s`; persistent DB `18.262 MB` |
+| **7. Phenotype & Cohorts** | Computable 365d Prior Obs Cohorts | Acute Respiratory `n = 997` (`89.97 / 1,000 PY`); Cardiometabolic `n = 459` (`28.87 / 1,000 PY`); overlap `n = 411` (`0.16s`) |
 | **8. Disclosure & HealthDCAT-AP** | MCP `apply_small_cell_suppression(10)` + `generate_healthdcat_ap` | **`4` small strata (`5`, `8`) masked to `<10`** in `cohort_table1_suppressed.csv`; EHDS HealthDCAT-AP Release 8 JSON-LD emitted |
 
 ## Hybrid Tier-3 `omophub` MCP Escalations & Clinician HITL Overrides (20 Terms)
@@ -67,15 +67,23 @@ This reproducible showcase runs all 8 stages of [`/ohdsi-r-omop-orchestrator`](h
 | `image_occurrence` | 855 | 855 | **`100.00%`** |
 | **Total Across 6 Clinical/Imaging Tables** | **386,286** | **376,186** | **`97.39%`** |
 
-## Official OHDSI `DataQualityDashboard` v2.9.1 Verification (CDM v5.4, `222.33s`)
+## Official OHDSI `DataQualityDashboard` v2.9.1 Verification (CDM v5.4, `249.39s`)
 
-- **Overall Evaluated Score:** **`1,168 / 1,186` (`98.48%`)** passed (`99.24%` incl. `1,198` N/A checks) with **`0` SQL execution errors** and **`0` `fkDomain` / PK / FK / required-column violations**.
+- **Overall Evaluated Score:** **`1,171 / 1,186` (`98.74%`)** passed (`99.37%` incl. `1,198` N/A checks) with **`0` SQL execution errors** and **`0` `fkDomain` / PK / FK / required-column violations**.
 
 | Category | Total | Evaluated | Passed | Failed | Not Applicable | Errors | Pass % (Evaluated) |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | **Completeness** | 502 | 287 | 286 | 1 | 215 | 0 | **`99.65%`** |
-| **Conformance** | 1,069 | 714 | 710 | 4 | 355 | 0 | **`99.44%`** |
+| **Conformance** | 1,069 | 714 | 713 | 1 | 355 | 0 | **`99.86%`** |
 | **Plausibility** | 813 | 185 | 172 | 13 | 628 | 0 | **`92.97%`** |
+
+## 50-Term Uncoded Free-Text SG Benchmark (Zero Source Codes)
+
+| Strategy | Clinical Correct (48) | Clinical Accuracy | Total incl. Guards (50) | Runtime |
+| :--- | ---: | ---: | ---: | ---: |
+| **Raw Lexical Baseline (Usagi-style)** | 9 / 48 | **`18.8%`** | 11 / 50 (`22.0%`) | `0.14s` |
+| **Offline rusagi v0.2.0 (SG Air-Gapped)** | 40 / 48 | **`83.3%`** | 42 / 50 (`84.0%`) | `0.11s` |
+| **Hybrid rusagi v0.2.0 + OMOPHub MCP** | 46 / 48 | **`95.8%`** | 48 / 50 (`96.0%`) | `0.14s` |
 
 ## Disclosure-Controlled Cohort Table 1 (`min_cell_count = 10` PDPA/TRUST)
 

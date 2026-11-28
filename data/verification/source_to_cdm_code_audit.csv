@@ -524,5 +524,5 @@
 "observation","SYNTHEA_COND","48333001","Burn injury(morphologic abnormality)",2,"offline_rusagi",4168004,"Burn injury","SNOMED","Observation","S"
 "observation","SYNTHEA_PROC","305433001","Admission to trauma surgery department",1,"offline_rusagi",4139065,"Admission to trauma surgery department","SNOMED","Observation","S"
 "observation","SG_HARMONIZER","CAD_FAMILY","SG harmonizer assertion/planned-PCI routing (observation)",1,"sg_harmonizer_nlp_affirmed",4167217,"Family history of clinical finding","SNOMED","Observation","S"
-"observation","SG_HARMONIZER","CONCEPT_PCI_STAGED","SG harmonizer assertion/planned-PCI routing (observation)",1,"sg_harmonizer_nlp_affirmed",4275495,"Tobacco smoking behavior - finding","SNOMED","Observation",""
-"observation","SG_HARMONIZER","MI_HISTORICAL","SG harmonizer assertion/planned-PCI routing (observation)",1,"sg_harmonizer_nlp_affirmed",4214956,"History of clinical finding in subject","SNOMED","Observation",""
+"observation","SG_HARMONIZER","CONCEPT_PCI_STAGED","SG harmonizer assertion/planned-PCI routing (observation)",1,"sg_harmonizer_nlp_affirmed",4226140,"Planned procedure","SNOMED","Observation","S"
+"observation","SG_HARMONIZER","MI_HISTORICAL","SG harmonizer assertion/planned-PCI routing (observation)",1,"sg_harmonizer_nlp_affirmed",1340204,"History of event","OMOP Extension","Observation","S"

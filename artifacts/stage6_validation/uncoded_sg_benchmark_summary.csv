@@ -1,0 +1,4 @@
+"strategy","clinical_correct_48","clinical_accuracy_pct","guards_correct_50","total_accuracy_pct","runtime_sec"
+"Raw Lexical Baseline (Usagi-style)",9,18.8,11,22,0.14
+"Offline rusagi v0.2.0 (SG Air-Gapped)",40,83.3,42,84,0.11
+"Hybrid rusagi v0.2.0 + OMOPHub MCP",46,95.8,48,96,0.14

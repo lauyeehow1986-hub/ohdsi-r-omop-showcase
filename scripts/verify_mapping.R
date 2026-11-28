@@ -113,7 +113,7 @@ stopifnot(
   sum(cond$condition_source_value == "PCI_COPY_PASTE", na.rm = TRUE) == 0L,
   sum(cond$condition_source_value %in% c("STROKE_NEGATED", "AFIB_UNCERTAIN"), na.rm = TRUE) == 0L,
   sum(proc$procedure_source_value == "CONCEPT_PCI_STAGED", na.rm = TRUE) == 0L,
-  sum(obs$observation_concept_id == 4275495 & obs$value_as_concept_id == 4203772, na.rm = TRUE) == 1L,
+  sum(obs$observation_concept_id == 4226140 & obs$value_as_concept_id == 4216130, na.rm = TRUE) == 1L,
   sum(is.na(nnlp$snippet) | !nzchar(nnlp$snippet)) == nrow(nnlp)
 )
 cat("SG PDPA / HIB SHI & Assertion Invariants: ALL PASSED\n")

@@ -113,6 +113,29 @@ text(bp, c_rates + 3.5, labels = sprintf("%.2f / 1,000 PY", c_rates), cex = 0.92
 par(op)
 dev.off()
 
+# 5. Chart 5: 50-Term Uncoded Free-Text SG Benchmark (Top-1 Accuracy)
+sg_bench_fp <- file.path(base_dir, "stage6_validation", "uncoded_sg_benchmark_summary.csv")
+sg_bench <- if (file.exists(sg_bench_fp)) utils::read.csv(sg_bench_fp, stringsAsFactors = FALSE) else NULL
+if (!is.null(sg_bench) && nrow(sg_bench) >= 3L) {
+  png(file.path(cht_dir, "fig5_uncoded_sg_benchmark.png"), width = 1140, height = 620, res = 144)
+  op <- par(mar = c(5.4, 5.0, 4.2, 1.5), bty = "l")
+  b_pct <- sg_bench$clinical_accuracy_pct
+  b_labs <- c("Raw Lexical\n(Usagi-Style Baseline)", "Offline rusagi v0.2.0\n(SG Air-Gapped)", "Hybrid rusagi v0.2.0\n+ Live OMOPHub MCP")
+  b_cols <- c("#94a3b8", "#1b4965", "#2a9d8f")
+  bp <- barplot(b_pct, names.arg = rep("", length(b_pct)), col = b_cols, border = NA,
+                ylim = c(0, 118), yaxt = "n", ylab = "Top-1 Accuracy on 48 Uncoded Terms (%)")
+  axis(2, at = seq(0, 100, by = 20), labels = paste0(seq(0, 100, by = 20), "%"), las = 1)
+  abline(h = seq(0, 100, by = 20), lty = "dotted", col = "#d9d9d9")
+  barplot(b_pct, col = b_cols, border = NA, axes = FALSE, add = TRUE)
+  mtext(b_labs, side = 1, at = bp, line = 1.6, cex = 0.85)
+  text(bp, b_pct + 4.5, labels = sprintf("%.1f%% (%d/48)", b_pct, sg_bench$clinical_correct_48), cex = 0.90, font = 2)
+  title(main = "Uncoded Clinical Free-Text Benchmark (Zero Source Codes)", line = 2.1, cex.main = 1.06)
+  mtext("50 messy SG ward/formulary strings: 48 clinical terms + 1 NRIC PHI blocker + 1 DALY abstain guard",
+        side = 3, line = 0.6, cex = 0.78, col = "#475569")
+  par(op)
+  dev.off()
+}
+
 omop_res <- m$stage4_omophub_resolutions
 hyb <- m$stage4_domain_mapping_hybrid
 n_masked <- sum(grepl("<10", t1_sup$person_count, fixed = TRUE))
@@ -205,6 +228,19 @@ md <- c(
             dqd_cat$errors[[i]], dqd_cat$pct_passed_evaluated[[i]])
   }, character(1L)),
   "",
+  if (!is.null(sg_bench)) c(
+    "## 50-Term Uncoded Free-Text SG Benchmark (Zero Source Codes)",
+    "",
+    "| Strategy | Clinical Correct (48) | Clinical Accuracy | Total incl. Guards (50) | Runtime |",
+    "| :--- | ---: | ---: | ---: | ---: |",
+    vapply(seq_len(nrow(sg_bench)), function(i) {
+      sprintf("| **%s** | %d / 48 | **`%.1f%%`** | %d / 50 (`%.1f%%`) | `%.2fs` |",
+              sg_bench$strategy[[i]], sg_bench$clinical_correct_48[[i]],
+              sg_bench$clinical_accuracy_pct[[i]], sg_bench$guards_correct_50[[i]],
+              sg_bench$total_accuracy_pct[[i]], sg_bench$runtime_sec[[i]])
+    }, character(1L)),
+    ""
+  ) else character(0),
   "## Disclosure-Controlled Cohort Table 1 (`min_cell_count = 10` PDPA/TRUST)",
   "",
   "| Cohort | Sex | Race | Person Count (Suppressed) | Mean Age |",
@@ -246,6 +282,12 @@ dqd_cat_html_rows <- vapply(seq_len(nrow(dqd_cat)), function(i) {
           dqd_cat$errors[[i]], dqd_cat$pct_passed_evaluated[[i]])
 }, character(1L))
 
+sg_bench_html_rows <- if (!is.null(sg_bench)) vapply(seq_len(nrow(sg_bench)), function(i) {
+  sprintf("<tr><td><strong>%s</strong></td><td>%d / 48</td><td><strong>%.1f%%</strong></td><td>%d / 50 (%.1f%%)</td><td>%.2fs</td></tr>",
+          sg_bench$strategy[[i]], sg_bench$clinical_correct_48[[i]], sg_bench$clinical_accuracy_pct[[i]],
+          sg_bench$guards_correct_50[[i]], sg_bench$total_accuracy_pct[[i]], sg_bench$runtime_sec[[i]])
+}, character(1L)) else character(0)
+
 html_rows <- vapply(seq_len(nrow(t1_sup)), function(i) {
   sprintf("<tr><td>%s</td><td>%s</td><td>%s</td><td><strong>%s</strong></td><td>%.1f</td></tr>",
           t1_sup$cohort_name[[i]], t1_sup$sex[[i]], t1_sup$race[[i]], t1_sup$person_count[[i]], t1_sup$mean_age_at_index[[i]])
@@ -280,6 +322,7 @@ html <- paste(c(
   "<img src='charts/fig2_domain_coverage.png' alt='Hybrid OMOPHub Domain Mapping Lift'/>",
   "<img src='charts/fig3_governance_guards.png' alt='Governance Guards'/>",
   "<img src='charts/fig4_cohort_outcomes.png' alt='Cohort Outcomes'/>",
+  if (!is.null(sg_bench)) "<img src='charts/fig5_uncoded_sg_benchmark.png' alt='Uncoded Free-Text SG Benchmark'/>" else "",
   "</div>",
   "<h2>Before vs. After Source-Domain Standard Concept Coverage (Offline rusagi -> + Live OMOPHub MCP &amp; HITL)</h2>",
   "<table><thead><tr><th>Synthea Source Domain</th><th>Total Clean Rows</th><th>Before (Clinically Valid Offline)</th><th>After (+ Live OMOPHub MCP &amp; HITL)</th><th>Newly Mapped Rows</th></tr></thead><tbody>",
@@ -300,6 +343,12 @@ html <- paste(c(
   "<table><thead><tr><th>Category</th><th>Total</th><th>Evaluated</th><th>Passed</th><th>Failed</th><th>Not Applicable</th><th>Errors</th><th>Pass % (Evaluated)</th></tr></thead><tbody>",
   paste(dqd_cat_html_rows, collapse = "\n"),
   "</tbody></table>",
+  if (!is.null(sg_bench)) c(
+    "<h2>50-Term Uncoded Free-Text SG Benchmark (Zero Source Codes)</h2>",
+    "<table><thead><tr><th>Strategy</th><th>Clinical Correct (48)</th><th>Top-1 Accuracy</th><th>Total incl. Guards (50)</th><th>Runtime</th></tr></thead><tbody>",
+    paste(sg_bench_html_rows, collapse = "\n"),
+    "</tbody></table>"
+  ) else character(0),
   sprintf("<h2>Tier-3 Live OMOPHub MCP &amp; Clinician HITL Escalations (%d Terms)</h2>", nrow(omop_res)),
   "<div class='note'><strong>Zero-PHI &amp; k-Anonymity Guard:</strong> Only de-identified <code>source_code</code> / <code>source_label</code> strings surviving Stage 2 <code>min_cell_count = 10</code> were queried on <code>omophub</code> MCP. Zero PII/NRIC/clinical notes were transmitted. Non-standard hits followed <code>Maps to</code> to Standard OMOP concepts (<code>standard_concept = 'S'</code>).</div>",
   "<table><thead><tr><th>Source Vocab</th><th>Source Code</th><th>Source Label</th><th>Target Concept ID</th><th>Standard OMOP Name</th><th>Vocab / Domain</th><th>Resolution Method</th></tr></thead><tbody>",

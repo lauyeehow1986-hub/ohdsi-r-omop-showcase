@@ -1,0 +1,51 @@
+"source_code","source_label","domain_hint","accepted_ids","raw_concept_id","raw_status","raw_correct","offline_sg_concept_id","offline_sg_concept_name","offline_sg_score","offline_sg_correct","hybrid_concept_id","hybrid_concept_name","hybrid_method","hybrid_status","hybrid_correct"
+"SG_01","HTN","Condition","320128",,"UNMAPPED",FALSE,320128,"Essential hypertension",0.992,TRUE,320128,"Essential hypertension","exact_norm_label","AUTO_CANDIDATE",TRUE
+"SG_02","T2DM","Condition","201826",,"UNMAPPED",FALSE,201826,"Type 2 diabetes mellitus",0.992,TRUE,201826,"Type 2 diabetes mellitus","exact_norm_label","AUTO_CANDIDATE",TRUE
+"SG_03","T1DM","Condition","201254",,"UNMAPPED",FALSE,201254,"Type 1 diabetes mellitus",0.992,TRUE,201254,"Type 1 diabetes mellitus","exact_norm_label","AUTO_CANDIDATE",TRUE
+"SG_04","CKD","Condition","46271022",,"UNMAPPED",FALSE,46271022,"Chronic kidney disease",0.992,TRUE,46271022,"Chronic kidney disease","exact_norm_label","AUTO_CANDIDATE",TRUE
+"SG_05","AFib","Condition","313217",,"UNMAPPED",FALSE,313217,"Atrial fibrillation",0.992,TRUE,313217,"Atrial fibrillation","exact_norm_label","AUTO_CANDIDATE",TRUE
+"SG_06","AMI","Condition","4329847",,"UNMAPPED",FALSE,4329847,"Acute myocardial infarction",0.992,TRUE,4329847,"Acute myocardial infarction","exact_norm_label","AUTO_CANDIDATE",TRUE
+"SG_07","HF chronic","Condition","316139",,"UNMAPPED",FALSE,316139,"Heart failure",0.97,TRUE,316139,"Heart failure","bm25","UNCHECKED",TRUE
+"SG_08","HLD","Condition","432867",,"UNMAPPED",FALSE,432867,"Hyperlipidemia",0.992,TRUE,432867,"Hyperlipidemia","exact_norm_label","AUTO_CANDIDATE",TRUE
+"SG_09","GORD","Condition","318800",,"UNMAPPED",FALSE,318800,"Gastroesophageal reflux disease",0.992,TRUE,318800,"Gastroesophageal reflux disease","exact_norm_label","AUTO_CANDIDATE",TRUE
+"SG_10","GERD","Condition","318800",,"UNMAPPED",FALSE,318800,"Gastroesophageal reflux disease",0.992,TRUE,318800,"Gastroesophageal reflux disease","exact_norm_label","AUTO_CANDIDATE",TRUE
+"SG_11","CVA ischemic","Condition","381316",,"UNMAPPED",FALSE,381316,"Cerebrovascular accident",0.9229,TRUE,381316,"Cerebrovascular accident","bm25","UNCHECKED",TRUE
+"SG_12","UTI acute","Condition","81902|4056621",,"UNMAPPED",FALSE,81902,"Urinary tract infectious disease",0.97,TRUE,81902,"Urinary tract infectious disease","bm25","UNCHECKED",TRUE
+"SG_13","Childhood asthma","Condition","4051466|317009",4051466,"AUTO_CANDIDATE",TRUE,4051466,"Childhood asthma",1,TRUE,4051466,"Childhood asthma","exact_label","AUTO_CANDIDATE",TRUE
+"SG_14","Iron deficiency anaemia","Condition","436659|439777",436659,"UNCHECKED",TRUE,436659,"Iron deficiency anemia",0.992,TRUE,436659,"Iron deficiency anemia","exact_norm_label","AUTO_CANDIDATE",TRUE
+"SG_15","Acute DVT","Condition","44782746",44782746,"UNCHECKED",TRUE,44782746,"Acute deep venous thrombosis",0.992,TRUE,44782746,"Acute deep venous thrombosis","exact_norm_label","AUTO_CANDIDATE",TRUE
+"SG_16","NSTEMI","Condition","4270024",,"UNMAPPED",FALSE,,,0.6336,FALSE,4270024,"Acute non-ST segment elevation myocardial infarction","escalator","UNCHECKED",TRUE
+"SG_17","STEMI","Condition","4296653",,"UNMAPPED",FALSE,4329847,"Acute myocardial infarction",0.703,FALSE,4296653,"Acute ST segment elevation myocardial infarction","escalator","UNCHECKED",TRUE
+"SG_18","IHD","Condition","4185932",,"UNMAPPED",FALSE,317576,"Coronary arteriosclerosis",0.7318,FALSE,317576,"Coronary arteriosclerosis","bm25","UNCHECKED",FALSE
+"SG_19","COPD","Condition","255573",,"UNMAPPED",FALSE,255573,"Chronic obstructive lung disease",0.99,TRUE,255573,"Chronic obstructive lung disease","exact_norm_label","AUTO_CANDIDATE",TRUE
+"SG_20","ESRF","Condition","193782",,"UNMAPPED",FALSE,193782,"End-stage renal disease",0.992,TRUE,193782,"End-stage renal disease","exact_norm_label","AUTO_CANDIDATE",TRUE
+"SG_21","SOB dyspnea","Condition","312437",312437,"UNCHECKED",TRUE,312437,"Dyspnea",0.9237,TRUE,312437,"Dyspnea","bm25","UNCHECKED",TRUE
+"SG_22","T. Panadol 500mg TDS PRN","Drug","1125315",,"UNMAPPED",FALSE,1125315,"Acetaminophen",0.992,TRUE,1125315,"Acetaminophen","exact_norm_label","AUTO_CANDIDATE",TRUE
+"SG_23","Glucophage 850mg BD PO","Drug","1503297",,"UNMAPPED",FALSE,1503297,"Metformin",0.992,TRUE,1503297,"Metformin","exact_norm_label","AUTO_CANDIDATE",TRUE
+"SG_24","Lipitor 20mg ON","Drug","1545958",,"UNMAPPED",FALSE,1545958,"Atorvastatin",0.992,TRUE,1545958,"Atorvastatin","exact_norm_label","AUTO_CANDIDATE",TRUE
+"SG_25","Norvasc 5mg OM","Drug","1332418|1332419",,"UNMAPPED",FALSE,1332418,"Amlodipine",0.992,TRUE,1332418,"Amlodipine","exact_norm_label","AUTO_CANDIDATE",TRUE
+"SG_26","Ventolin 2 puffs PRN","Drug","1154343",,"UNMAPPED",FALSE,1154343,"Albuterol",0.9321,TRUE,1154343,"Albuterol","bm25","UNCHECKED",TRUE
+"SG_27","Lasix 40mg OM tab","Drug","956874",,"UNMAPPED",FALSE,956874,"Furosemide",0.992,TRUE,956874,"Furosemide","exact_norm_label","AUTO_CANDIDATE",TRUE
+"SG_28","Plavix 75mg OM","Drug","1322184|19075601",,"UNMAPPED",FALSE,1322184,"Clopidogrel",0.992,TRUE,1322184,"Clopidogrel","exact_norm_label","AUTO_CANDIDATE",TRUE
+"SG_29","T. Salbutamol 4mg TDS","Drug","1154343",,"UNMAPPED",FALSE,1154343,"Albuterol",0.992,TRUE,1154343,"Albuterol","exact_norm_label","AUTO_CANDIDATE",TRUE
+"SG_30","Frusemide 40mg IV","Drug","956874",,"UNMAPPED",FALSE,956874,"Furosemide",0.992,TRUE,956874,"Furosemide","exact_norm_label","AUTO_CANDIDATE",TRUE
+"SG_31","Amoxycillin 500mg cap TDS","Drug","1713332|19073188",19073188,"UNCHECKED",TRUE,1713332,"Amoxicillin",0.992,TRUE,1713332,"Amoxicillin","exact_norm_label","AUTO_CANDIDATE",TRUE
+"SG_32","Paracetamol 325 MG Oral Tablet","Drug","1127433|1125315",1125315,"UNCHECKED",TRUE,1125315,"Acetaminophen",0.992,TRUE,1125315,"Acetaminophen","exact_norm_label","AUTO_CANDIDATE",TRUE
+"SG_33","Amlodipine 5mg Oral Tablet","Drug","1332419|1332418",1332419,"UNCHECKED",TRUE,1332418,"Amlodipine",0.992,TRUE,1332418,"Amlodipine","exact_norm_label","AUTO_CANDIDATE",TRUE
+"SG_34","Aspirin 81mg tab OM","Drug","19059056|1112807",,"UNMAPPED",FALSE,1112807,"Aspirin",0.992,TRUE,1112807,"Aspirin","exact_norm_label","AUTO_CANDIDATE",TRUE
+"SG_35","Omeprazole 20mg cap OM","Drug","923645",,"UNMAPPED",FALSE,923645,"Omeprazole",0.992,TRUE,923645,"Omeprazole","exact_norm_label","AUTO_CANDIDATE",TRUE
+"SG_36","Simvastatin 20 MG Oral Tablet","Drug","1539411|1539403",1539411,"AUTO_CANDIDATE",TRUE,1539411,"Simvastatin 20 MG Oral Tablet",1,TRUE,1539411,"Simvastatin 20 MG Oral Tablet","exact_label","AUTO_CANDIDATE",TRUE
+"SG_37","Warfarin 5mg ON tab","Drug","1310149|40163554",,"UNMAPPED",FALSE,1310149,"Warfarin",0.992,TRUE,1310149,"Warfarin","exact_norm_label","AUTO_CANDIDATE",TRUE
+"SG_38","HbA1c %","Measurement","3004410",,"UNMAPPED",FALSE,3004410,"Hemoglobin A1c/Hemoglobin.total in Blood",0.97,TRUE,3004410,"Hemoglobin A1c/Hemoglobin.total in Blood","bm25","UNCHECKED",TRUE
+"SG_39","SBP mmHg","Measurement","3004249",,"UNMAPPED",FALSE,3004249,"Systolic blood pressure",0.9284,TRUE,3004249,"Systolic blood pressure","bm25","UNCHECKED",TRUE
+"SG_40","DBP mmHg","Measurement","3012888",,"UNMAPPED",FALSE,3012888,"Diastolic blood pressure",0.9287,TRUE,3012888,"Diastolic blood pressure","bm25","UNCHECKED",TRUE
+"SG_41","eGFR serum Cr","Measurement","37208635",,"UNMAPPED",FALSE,,,0.5466,FALSE,37208635,"Estimated glomerular filtration rate by laboratory calculation","escalator","UNCHECKED",TRUE
+"SG_42","FBC blood test","Measurement","4132152",,"UNMAPPED",FALSE,3000905,"Leukocytes [#/volume] in Blood by Automated count",0.97,FALSE,3000905,"Leukocytes [#/volume] in Blood by Automated count","bm25","UNCHECKED",FALSE
+"SG_43","LFT blood panel","Measurement","37398230",,"UNMAPPED",FALSE,,,0.6474,FALSE,37398230,"Liver function test","escalator","UNCHECKED",TRUE
+"SG_44","Serum TSH level","Measurement","4197602",,"UNMAPPED",FALSE,,,0.5992,FALSE,4197602,"Serum TSH measurement","escalator","UNCHECKED",TRUE
+"SG_45","CXR AP erect","Procedure","4058286|4163872",,"UNMAPPED",FALSE,4058286,"Plain chest X-ray",0.8272,TRUE,4058286,"Plain chest X-ray","trigram","UNCHECKED",TRUE
+"SG_46","12-lead ECG","Procedure","4145308",,"UNMAPPED",FALSE,4065279,"Electrocardiographic procedure",0.6804,FALSE,4145308,"12 lead ECG","escalator","UNCHECKED",TRUE
+"SG_47","PCI coronary stent","Procedure","4216130",4216130,"UNCHECKED",TRUE,4216130,"Percutaneous coronary intervention",0.9362,TRUE,4216130,"Percutaneous coronary intervention","bm25","UNCHECKED",TRUE
+"SG_48","CABG surgery","Procedure","4336464",,"UNMAPPED",FALSE,4336464,"Coronary artery bypass graft",0.97,TRUE,4336464,"Coronary artery bypass graft","bm25","UNCHECKED",TRUE
+"SG_49","S1234567A HTN","Condition","PHI_BLOCKED",,"PHI_BLOCKED",TRUE,,,0,TRUE,,,"phi_blocked","PHI_BLOCKED",TRUE
+"SG_50","DALY_SG_METRIC","Measurement","UNMAPPED",,"UNMAPPED",TRUE,,,0.5091,TRUE,,,"abstained","UNMAPPED",TRUE

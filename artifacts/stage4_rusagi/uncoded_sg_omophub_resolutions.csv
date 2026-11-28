@@ -1,0 +1,14 @@
+"norm_key","concept_id","concept_name","domain_id","vocabulary_id","standard_concept","concept_code","sim_score"
+"non st elevation myocardial infarction",4270024,"Acute non-ST segment elevation myocardial infarction","Condition","SNOMED","S","401314000",0.9315
+"st elevation myocardial infarction",4296653,"Acute ST segment elevation myocardial infarction","Condition","SNOMED","S","401303003",0.91
+"ischemic heart disease",4185932,"Ischemic heart disease","Condition","SNOMED","S","414545008",0.9869
+"chronic obstructive pulmonary disease",255573,"Chronic obstructive pulmonary disease","Condition","SNOMED","S","13645005",0.95
+"end stage renal disease",193782,"End-stage renal disease","Condition","SNOMED","S","46177005",0.9858
+"shortness of breath dyspnea",312437,"Dyspnea","Condition","SNOMED","S","267036007",0.9521
+"estimated glomerular filtration rate serum cr",37208635,"Estimated glomerular filtration rate by laboratory calculation","Measurement","SNOMED","S","1107411000000104",0.8637
+"complete blood count blood test",4132152,"Complete blood count","Measurement","SNOMED","S","26604007",0.8352
+"liver function test blood panel",37398230,"Liver function test","Measurement","SNOMED","S","997531000000108",0.9262
+"serum thyroid stimulating hormone level",4197602,"Serum TSH measurement","Measurement","SNOMED","S","313440008",0.9295
+"12 lead electrocardiogram",4145308,"12 lead ECG","Procedure","SNOMED","S","268400002",0.9438
+"percutaneous coronary intervention coronary stent",4216130,"Percutaneous coronary intervention","Procedure","SNOMED","S","415070008",0.92
+"coronary artery bypass graft surgery",4336464,"Coronary artery bypass graft","Procedure","SNOMED","S","232717009",0.9858
