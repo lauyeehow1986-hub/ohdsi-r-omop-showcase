@@ -1,0 +1,419 @@
+{
+  "timings_sec": {
+    "stage1_vault": 8.24,
+    "stage2_rwhiterabbit": 4.89,
+    "stage4_rusagi": 1.36,
+    "stage5_rrabbit_cdm": 34.67,
+    "stage6_dqd_achilles": 0.16,
+    "stage7_cohorts": 0.12
+  },
+  "stage1_2": {
+    "stage1_sec": 8.24,
+    "stage2_sec": 4.89,
+    "n_vault_persons": 1171,
+    "n_encounters": 53346,
+    "n_medications_staged": 42989,
+    "n_observations_staged": 299697,
+    "n_source_tables": 16,
+    "n_source_rows": 471836,
+    "n_pii_fields_redacted": 64,
+    "min_cell_count_sg": 10,
+    "ssn_extract_refused": true
+  },
+  "stage4_domain_mapping": [
+    {
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "terms_extracted": 94,
+      "approved_mapped": 93,
+      "pct_mapped": 98.9,
+      "drift_ok": 93
+    },
+    {
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "terms_extracted": 94,
+      "approved_mapped": 93,
+      "pct_mapped": 98.9,
+      "drift_ok": 94
+    },
+    {
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "terms_extracted": 107,
+      "approved_mapped": 103,
+      "pct_mapped": 96.3,
+      "drift_ok": 107
+    },
+    {
+      "source_vocabulary_id": "SYNTHEA_MEAS",
+      "terms_extracted": 113,
+      "approved_mapped": 110,
+      "pct_mapped": 97.3,
+      "drift_ok": 111
+    },
+    {
+      "source_vocabulary_id": "SYNTHEA_MOD",
+      "terms_extracted": 4,
+      "approved_mapped": 3,
+      "pct_mapped": 75,
+      "drift_ok": 4
+    }
+  ],
+  "stage4_domain_mapping_hybrid": [
+    {
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "terms_extracted": 94,
+      "offline_rusagi_mapped": 93,
+      "omophub_tier3_added": 1,
+      "total_mapped": 94,
+      "pct_offline": 98.9,
+      "pct_hybrid": 100,
+      "drift_ok": 93
+    },
+    {
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "terms_extracted": 94,
+      "offline_rusagi_mapped": 93,
+      "omophub_tier3_added": 1,
+      "total_mapped": 94,
+      "pct_offline": 98.9,
+      "pct_hybrid": 100,
+      "drift_ok": 94
+    },
+    {
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "terms_extracted": 107,
+      "offline_rusagi_mapped": 103,
+      "omophub_tier3_added": 4,
+      "total_mapped": 107,
+      "pct_offline": 96.3,
+      "pct_hybrid": 100,
+      "drift_ok": 107
+    },
+    {
+      "source_vocabulary_id": "SYNTHEA_MEAS",
+      "terms_extracted": 113,
+      "offline_rusagi_mapped": 110,
+      "omophub_tier3_added": 3,
+      "total_mapped": 113,
+      "pct_offline": 97.3,
+      "pct_hybrid": 100,
+      "drift_ok": 111
+    },
+    {
+      "source_vocabulary_id": "SYNTHEA_MOD",
+      "terms_extracted": 4,
+      "offline_rusagi_mapped": 3,
+      "omophub_tier3_added": 1,
+      "total_mapped": 4,
+      "pct_offline": 75,
+      "pct_hybrid": 100,
+      "drift_ok": 4
+    }
+  ],
+  "stage4_omophub_resolutions": [
+    {
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "source_code": "15777000",
+      "source_code_description": "Prediabetes",
+      "target_concept_id": 37018196,
+      "target_concept_name": "Prediabetes",
+      "target_vocabulary_id": "SNOMED",
+      "domain_id": "Condition",
+      "standard_concept": "S",
+      "concept_code": "714628002",
+      "resolution_method": "get_concept_by_code+map_concept",
+      "omophub_status": "RESOLVED",
+      "notes": "SNOMED 15777000 (40316773 non-standard U) Maps to SNOMED 714628002 (37018196)"
+    },
+    {
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "source_code": "746030",
+      "source_code_description": "Atenolol 50 MG / Chlorthalidone 25 MG Oral Tablet",
+      "target_concept_id": 19127663,
+      "target_concept_name": "atenolol 50 MG / chlorthalidone 25 MG Oral Tablet [Tenoretic]",
+      "target_vocabulary_id": "RxNorm",
+      "domain_id": "Drug",
+      "standard_concept": "S",
+      "concept_code": "746030",
+      "resolution_method": "get_concept_by_code",
+      "omophub_status": "RESOLVED",
+      "notes": "Direct RxNorm Standard Branded Drug concept"
+    },
+    {
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "source_code": "16335031000119103",
+      "source_code_description": "16335031000119103",
+      "target_concept_id": 36713048,
+      "target_concept_name": "High resolution computed tomography of chest without contrast",
+      "target_vocabulary_id": "SNOMED",
+      "domain_id": "Procedure",
+      "standard_concept": "S",
+      "concept_code": "16335031000119103",
+      "resolution_method": "get_concept_by_code",
+      "omophub_status": "RESOLVED",
+      "notes": "Direct SNOMED Standard Procedure concept"
+    },
+    {
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "source_code": "169690007",
+      "source_code_description": "Rubella screening",
+      "target_concept_id": 4195645,
+      "target_concept_name": "Rubella screening test",
+      "target_vocabulary_id": "SNOMED",
+      "domain_id": "Measurement",
+      "standard_concept": "S",
+      "concept_code": "314098000",
+      "resolution_method": "get_concept_by_code+map_concept",
+      "omophub_status": "RESOLVED",
+      "notes": "SNOMED 169690007 (4061811 non-standard U) Maps to SNOMED 314098000 (4195645)"
+    },
+    {
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "source_code": "434158009",
+      "source_code_description": "Transthoracic three dimensional ultrasonography of heart (procedure)",
+      "target_concept_id": 4199235,
+      "target_concept_name": "Transthoracic three dimensional ultrasonography of heart",
+      "target_vocabulary_id": "SNOMED",
+      "domain_id": "Procedure",
+      "standard_concept": "S",
+      "concept_code": "434158009",
+      "resolution_method": "get_concept_by_code",
+      "omophub_status": "RESOLVED",
+      "notes": "Direct SNOMED Standard Procedure concept"
+    },
+    {
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "source_code": "65588006",
+      "source_code_description": "Premature birth of newborn",
+      "target_concept_id": 36675035,
+      "target_concept_name": "Prematurity of infant",
+      "target_vocabulary_id": "SNOMED",
+      "domain_id": "Condition",
+      "standard_concept": "S",
+      "concept_code": "771299009",
+      "resolution_method": "get_concept_by_code+map_concept",
+      "omophub_status": "RESOLVED",
+      "notes": "SNOMED 65588006 (40619801 non-standard U) Maps to SNOMED 771299009 (36675035)"
+    },
+    {
+      "source_vocabulary_id": "SYNTHEA_MEAS",
+      "source_code": "33914-3",
+      "source_code_description": "Glomerular filtration rate/1.73 sq M.predicted",
+      "target_concept_id": 46236952,
+      "target_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (MDRD)/1.73 sq M",
+      "target_vocabulary_id": "LOINC",
+      "domain_id": "Measurement",
+      "standard_concept": "S",
+      "concept_code": "77147-7",
+      "resolution_method": "get_concept_by_code+map_concept",
+      "omophub_status": "RESOLVED",
+      "notes": "LOINC 33914-3 (3030354 non-standard U) Maps to LOINC 77147-7 (46236952)"
+    },
+    {
+      "source_vocabulary_id": "SYNTHEA_MOD",
+      "source_code": "DX",
+      "source_code_description": "Digital Radiography",
+      "target_concept_id": 4178367,
+      "target_concept_name": "Radiographic imaging procedure",
+      "target_vocabulary_id": "SNOMED",
+      "domain_id": "Procedure",
+      "standard_concept": "S",
+      "concept_code": "363680008",
+      "resolution_method": "semantic_search",
+      "omophub_status": "RESOLVED",
+      "notes": "DICOM:DX not present in OMOP; semantic_search matched Radiographic imaging procedure (similarity 0.7102)"
+    },
+    {
+      "source_vocabulary_id": "SYNTHEA_MEAS",
+      "source_code": "QALY",
+      "source_code_description": "QALY",
+      "target_concept_id": 4158643,
+      "target_concept_name": "Quality adjusted life years",
+      "target_vocabulary_id": "SNOMED",
+      "domain_id": "Measurement",
+      "standard_concept": "S",
+      "concept_code": "273724008",
+      "resolution_method": "search_concepts+semantic_search",
+      "omophub_status": "RESOLVED",
+      "notes": "Matched Standard SNOMED Quality adjusted life years (similarity 0.8305)"
+    },
+    {
+      "source_vocabulary_id": "SYNTHEA_MEAS",
+      "source_code": "QOLS",
+      "source_code_description": "QOLS",
+      "target_concept_id": 4169330,
+      "target_concept_name": "Quality of life scale",
+      "target_vocabulary_id": "SNOMED",
+      "domain_id": "Measurement",
+      "standard_concept": "S",
+      "concept_code": "273725009",
+      "resolution_method": "search_concepts+semantic_search",
+      "omophub_status": "RESOLVED",
+      "notes": "Synthea Quality of Life Scale matched Standard SNOMED Quality of life scale (similarity 0.7874)"
+    }
+  ],
+  "stage4_baseline_row_coverage": [
+    {
+      "table_name": "condition_occurrence",
+      "n_rows": 8377,
+      "mapped_rows_offline": 7896
+    },
+    {
+      "table_name": "drug_exposure",
+      "n_rows": 42937,
+      "mapped_rows_offline": 39471
+    },
+    {
+      "table_name": "procedure_occurrence",
+      "n_rows": 34981,
+      "mapped_rows_offline": 34079
+    },
+    {
+      "table_name": "measurement",
+      "n_rows": 299133,
+      "mapped_rows_offline": 274675
+    },
+    {
+      "table_name": "image_occurrence",
+      "n_rows": 855,
+      "mapped_rows_offline": 577
+    }
+  ],
+  "stage5_visit_stitching": {
+    "raw_encounters": 53346,
+    "stitched_visits": 50169,
+    "collapsed_episodes": 3177
+  },
+  "stage5_sg_harmonizer_audit": {
+    "shi_restricted_rows_in_cdm": 0,
+    "copy_paste_rows_in_condition": 0,
+    "negated_or_uncertain_in_condition": 0,
+    "staged_pci_in_procedure": 0,
+    "staged_pci_in_observation": 1,
+    "historical_family_in_observation": 2,
+    "note_nlp_blank_snippets": 7,
+    "note_nlp_total_rows": 7
+  },
+  "stage5_dry_run_passed": true,
+  "stage5_total_cdm_rows": 450659,
+  "stage6_dqd_summary": {
+    "n_checks": 15,
+    "all_passed": true
+  },
+  "stage6_achilles": {
+    "person_demographics": [
+      {
+        "n_persons": 1171,
+        "male": 562,
+        "female": 609,
+        "min_yob": 1909,
+        "max_yob": 2020
+      }
+    ],
+    "obs_period_years": [
+      {
+        "mean_years": 27.52,
+        "median_years": 21.39
+      }
+    ],
+    "visit_stitching": {
+      "raw_encounters": 53346,
+      "stitched_visits": 50169,
+      "collapsed_episodes": 3177
+    },
+    "ucum_measurement_coverage": [
+      {
+        "total_rows": 299133,
+        "ucum_mapped_rows": 148217
+      }
+    ],
+    "domain_mapping_coverage": [
+      {
+        "table_name": "condition_occurrence",
+        "n_rows": 8377,
+        "mapped_rows": 8213
+      },
+      {
+        "table_name": "drug_exposure",
+        "n_rows": 42937,
+        "mapped_rows": 42818
+      },
+      {
+        "table_name": "procedure_occurrence",
+        "n_rows": 34981,
+        "mapped_rows": 34515
+      },
+      {
+        "table_name": "measurement",
+        "n_rows": 299133,
+        "mapped_rows": 299083
+      },
+      {
+        "table_name": "image_occurrence",
+        "n_rows": 855,
+        "mapped_rows": 855
+      }
+    ]
+  },
+  "stage7_attrition": [
+    {
+      "cohort_id": 1,
+      "cohort_name": "Acute Respiratory Infection",
+      "step": 1,
+      "criterion": "All CDM Persons",
+      "n_persons": 1171
+    },
+    {
+      "cohort_id": 1,
+      "cohort_name": "Acute Respiratory Infection",
+      "step": 2,
+      "criterion": "Index Respiratory Condition",
+      "n_persons": 1014
+    },
+    {
+      "cohort_id": 1,
+      "cohort_name": "Acute Respiratory Infection",
+      "step": 3,
+      "criterion": ">= 365d Prior Observation",
+      "n_persons": 994
+    },
+    {
+      "cohort_id": 2,
+      "cohort_name": "Cardiometabolic Syndrome",
+      "step": 1,
+      "criterion": "All CDM Persons",
+      "n_persons": 1171
+    },
+    {
+      "cohort_id": 2,
+      "cohort_name": "Cardiometabolic Syndrome",
+      "step": 2,
+      "criterion": "Index Cardiometabolic Dx/Rx",
+      "n_persons": 627
+    },
+    {
+      "cohort_id": 2,
+      "cohort_name": "Cardiometabolic Syndrome",
+      "step": 3,
+      "criterion": ">= 365d Prior Observation",
+      "n_persons": 506
+    }
+  ],
+  "stage7_outcomes": [
+    {
+      "cohort_name": "Acute Respiratory",
+      "n_subjects": 994,
+      "n_with_ip_or_er": 567,
+      "total_person_years": 6143.6,
+      "incidence_per_1000_py": 92.29
+    },
+    {
+      "cohort_name": "Cardiometabolic",
+      "n_subjects": 506,
+      "n_with_ip_or_er": 366,
+      "total_person_years": 12479.8,
+      "incidence_per_1000_py": 29.33
+    }
+  ],
+  "stage7_cohort_overlap": 453,
+  "duckdb_size_mb": 7.012
+}

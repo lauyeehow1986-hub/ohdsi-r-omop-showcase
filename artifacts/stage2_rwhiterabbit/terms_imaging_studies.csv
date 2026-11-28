@@ -1,0 +1,5 @@
+"source_code","source_label","frequency","domain_hint"
+"CR","Computed Radiography",76,"Procedure"
+"CT","Computed Tomography",328,"Procedure"
+"DX","Digital Radiography",278,"Procedure"
+"US","Ultrasound",173,"Procedure"

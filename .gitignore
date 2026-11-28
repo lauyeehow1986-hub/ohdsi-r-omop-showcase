@@ -1,0 +1,22 @@
+# Local clinical / raw / intermediate staging directories (never push)
+stage1_vault/
+*pseudonym_vault*
+*_raw.csv
+stage3_clean/
+staging_clean/
+stage5_cdm/staging_clean/
+data/
+
+# DuckDB binaries & journals
+*.duckdb
+*.wal
+*.tmp
+
+# Secrets, local env, R history
+.env
+.Renviron
+.Rhistory
+.RData
+.Rproj.user/
+.DS_Store
+Thumbs.db

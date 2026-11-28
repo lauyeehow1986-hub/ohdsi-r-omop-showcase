@@ -1,0 +1,55 @@
+{
+  "person_demographics": [
+    {
+      "n_persons": 1171,
+      "male": 562,
+      "female": 609,
+      "min_yob": 1909,
+      "max_yob": 2020
+    }
+  ],
+  "obs_period_years": [
+    {
+      "mean_years": 27.52,
+      "median_years": 21.39
+    }
+  ],
+  "visit_stitching": {
+    "raw_encounters": 53346,
+    "stitched_visits": 50169,
+    "collapsed_episodes": 3177
+  },
+  "ucum_measurement_coverage": [
+    {
+      "total_rows": 299133,
+      "ucum_mapped_rows": 148217
+    }
+  ],
+  "domain_mapping_coverage": [
+    {
+      "table_name": "condition_occurrence",
+      "n_rows": 8377,
+      "mapped_rows": 8213
+    },
+    {
+      "table_name": "drug_exposure",
+      "n_rows": 42937,
+      "mapped_rows": 42818
+    },
+    {
+      "table_name": "procedure_occurrence",
+      "n_rows": 34981,
+      "mapped_rows": 34515
+    },
+    {
+      "table_name": "measurement",
+      "n_rows": 299133,
+      "mapped_rows": 299083
+    },
+    {
+      "table_name": "image_occurrence",
+      "n_rows": 855,
+      "mapped_rows": 855
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+#mapping_set_id: https://example.org/mappings/rusagi
+#mapping_set_title: "rusagi OMOP terminology mappings"
+#license: https://creativecommons.org/publicdomain/zero/1.0/
+#mapping_date: "2026-11-28"
+#curie_map:
+#  OMOP: https://athena.ohdsi.org/search-terms/terms/
+#  LOCAL: https://example.org/mappings/rusagi/
+#  skos: http://www.w3.org/2004/02/skos/core#
+#  semapv: https://w3id.org/semapv/vocab/
+subject_id	subject_label	predicate_id	object_id	object_label	mapping_justification	confidence	author_id	mapping_date	reviewer_id	mapping_status	subject_category	object_category	comment
+LOCAL:SG1	HTN	skos:exactMatch	OMOP:320128	Essential hypertension	semapv:ManualMappingCuration	0.992	rusagi	2026-11-28	clinician_sg_hitl	APPROVED	Condition	Condition	
+LOCAL:SG2	T2DM	skos:exactMatch	OMOP:201826	Type 2 diabetes mellitus	semapv:ManualMappingCuration	0.992	rusagi	2026-11-28	clinician_sg_hitl	APPROVED	Condition	Condition	
+LOCAL:SG3	Paracetamol 500mg	skos:exactMatch	OMOP:1125315	Acetaminophen	semapv:ManualMappingCuration	0.992	rusagi	2026-11-28	clinician_sg_hitl	APPROVED	Drug	Drug	
+LOCAL:SG4	Salbutamol	skos:exactMatch	OMOP:1154343	Albuterol	semapv:ManualMappingCuration	1	rusagi	2026-11-28	clinician_sg_hitl	APPROVED	Drug	Drug	
+LOCAL:SG5	Haemoglobin A1c	skos:closeMatch	OMOP:3004410	Hemoglobin A1c/Hemoglobin.total in Blood	semapv:ManualMappingCuration	0.97	rusagi	2026-11-28	clinician_sg_hitl	APPROVED	Measurement	Measurement	

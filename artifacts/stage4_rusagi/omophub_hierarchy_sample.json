@@ -1,0 +1,14 @@
+{
+  "concept_id": 37018196,
+  "concept_name": "Prediabetes",
+  "vocabulary_id": "SNOMED",
+  "direction": "up",
+  "total_ancestors": 5,
+  "ancestors": [
+    {"concept_id": 444107, "concept_name": "Endocrine finding", "vocabulary_id": "SNOMED", "level": 1},
+    {"concept_id": 4130161, "concept_name": "Disorder of glucose regulation", "vocabulary_id": "SNOMED", "level": 1},
+    {"concept_id": 437515, "concept_name": "Disorder of carbohydrate metabolism", "vocabulary_id": "SNOMED", "level": 2},
+    {"concept_id": 441840, "concept_name": "Clinical finding", "vocabulary_id": "SNOMED", "level": 2},
+    {"concept_id": 436670, "concept_name": "Metabolic disease", "vocabulary_id": "SNOMED", "level": 3}
+  ]
+}

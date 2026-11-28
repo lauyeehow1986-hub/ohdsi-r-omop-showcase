@@ -1,0 +1,52 @@
+{
+  "SYNTHEA_COND": {
+    "total": 94,
+    "ok": 93,
+    "deprecated": 0,
+    "upgraded": 0,
+    "non_standard": 0,
+    "missing": 0,
+    "unmapped": 1,
+    "has_drift": false
+  },
+  "SYNTHEA_DRUG": {
+    "total": 94,
+    "ok": 94,
+    "deprecated": 0,
+    "upgraded": 0,
+    "non_standard": 0,
+    "missing": 0,
+    "unmapped": 0,
+    "has_drift": false
+  },
+  "SYNTHEA_PROC": {
+    "total": 107,
+    "ok": 107,
+    "deprecated": 0,
+    "upgraded": 0,
+    "non_standard": 0,
+    "missing": 0,
+    "unmapped": 0,
+    "has_drift": false
+  },
+  "SYNTHEA_MEAS": {
+    "total": 113,
+    "ok": 111,
+    "deprecated": 0,
+    "upgraded": 0,
+    "non_standard": 0,
+    "missing": 0,
+    "unmapped": 2,
+    "has_drift": false
+  },
+  "SYNTHEA_MOD": {
+    "total": 4,
+    "ok": 4,
+    "deprecated": 0,
+    "upgraded": 0,
+    "non_standard": 0,
+    "missing": 0,
+    "unmapped": 0,
+    "has_drift": false
+  }
+}

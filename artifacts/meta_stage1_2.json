@@ -1,0 +1,13 @@
+{
+  "stage1_sec": 8.24,
+  "stage2_sec": 4.89,
+  "n_vault_persons": 1171,
+  "n_encounters": 53346,
+  "n_medications_staged": 42989,
+  "n_observations_staged": 299697,
+  "n_source_tables": 16,
+  "n_source_rows": 471836,
+  "n_pii_fields_redacted": 64,
+  "min_cell_count_sg": 10,
+  "ssn_extract_refused": true
+}

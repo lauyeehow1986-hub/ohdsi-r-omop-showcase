@@ -1,0 +1,33 @@
+{
+  "@context": {
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "dct": "http://purl.org/dc/terms/",
+    "healthdcatap": "http://healthdataportal.eu/ns/health#",
+    "foaf": "http://xmlns.com/foaf/0.1/"
+  },
+  "@type": "dcat:Dataset",
+  "dct:title": "OHDSI Pure-R & Singapore Harmonized Synthea OMOP CDM v5.4 Showcase",
+  "dct:publisher": {
+    "@type": "foaf:Agent",
+    "foaf:name": "OHDSI Pure-R Toolchain Showcase"
+  },
+  "dct:conformsTo": [
+    "OMOP CDM v5.4",
+    "HealthDCAT-AP Release 8",
+    "SS 719:2025"
+  ],
+  "dct:issued": "2026-11-28",
+  "healthdcatap:numberOfUniqueIndividuals": 1171,
+  "healthdcatap:codingSystem": [
+    "SNOMED",
+    "RxNorm",
+    "LOINC",
+    "UCUM",
+    "OMOP"
+  ],
+  "healthdcatap:analytics": [
+    "OHDSI DataQualityDashboard",
+    "OHDSI ACHILLES",
+    "DARWIN EU OmopSketch"
+  ]
+}

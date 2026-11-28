@@ -1,0 +1,69 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<title>OMOP ETL Spec - showcase_sg_synthea_cdm_v54</title>
+<style>body{font-family:system-ui,-apple-system,sans-serif;max-width:1080px;margin:2rem auto;padding:0 1.2rem;color:#1b263b;background:#f8fafc;}
+h1{color:#0d3b66;border-bottom:2px solid #0d3b66;padding-bottom:.4rem;}
+.grid{display:flex;gap:1rem;flex-wrap:wrap;margin:1rem 0;}.card{background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:.8rem 1.2rem;min-width:140px;}
+.card strong{display:block;font-size:.8rem;color:#64748b;}.card span{font-size:1.4rem;font-weight:700;color:#0f172a;}
+section{background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:1rem 1.2rem;margin:1rem 0;}
+table{width:100%;border-collapse:collapse;font-size:.9rem;}th,td{border-bottom:1px solid #e2e8f0;padding:.45rem .6rem;text-align:left;}
+th{background:#f1f5f9;}code{background:#f1f5f9;padding:.1rem .3rem;border-radius:4px;font-size:.85rem;}.logic{color:#475569;}</style>
+</head><body>
+<h1>OMOP ETL Documentation: showcase_sg_synthea_cdm_v54</h1>
+<p><strong>DAG Execution Order:</strong> <code>person -&gt; visit_occurrence -&gt; condition_occurrence -&gt; drug_exposure -&gt; procedure_occurrence -&gt; measurement -&gt; image_occurrence</code></p>
+<div class="grid"><div class="card"><strong>Tables Mapped</strong><span>7</span></div><div class="card"><strong>Target CDM</strong><span>v5.4</span></div><div class="card"><strong>Errors</strong><span>0</span></div><div class="card"><strong>PII Flags</strong><span>0</span></div></div>
+<section><h2>patients_clean &rarr; person</h2><p class="logic">HMAC-pseudonymized person_id; zero raw PII columns mapped</p><table><thead><tr><th>Target Field</th><th>Source Field</th><th>SQL Expression</th><th>Completed</th></tr></thead><tbody><tr><td><code>person_id</code></td><td><code>person_id</code></td><td><code>CAST(src.person_id AS BIGINT)</code></td><td>Yes</td></tr>
+<tr><td><code>gender_concept_id</code></td><td><code>GENDER</code></td><td><code>CASE WHEN UPPER(src.GENDER) = 'M' THEN 8507 WHEN UPPER(src.GENDER) = 'F' THEN 8532 ELSE 0 END</code></td><td>Yes</td></tr>
+<tr><td><code>year_of_birth</code></td><td><code>birth_date</code></td><td><code>EXTRACT(YEAR FROM CAST(src.birth_date AS DATE))</code></td><td>Yes</td></tr>
+<tr><td><code>month_of_birth</code></td><td><code>birth_date</code></td><td><code>EXTRACT(MONTH FROM CAST(src.birth_date AS DATE))</code></td><td>Yes</td></tr>
+<tr><td><code>day_of_birth</code></td><td><code>birth_date</code></td><td><code>EXTRACT(DAY FROM CAST(src.birth_date AS DATE))</code></td><td>Yes</td></tr>
+<tr><td><code>race_concept_id</code></td><td><code>RACE</code></td><td><code>CASE WHEN LOWER(src.RACE) = 'white' THEN 8527 WHEN LOWER(src.RACE) = 'black' THEN 8516 WHEN LOWER(src.RACE) = 'asian' THEN 8515 ELSE 0 END</code></td><td>Yes</td></tr>
+<tr><td><code>ethnicity_concept_id</code></td><td><code>ETHNICITY</code></td><td><code>CASE WHEN LOWER(src.ETHNICITY) = 'hispanic' THEN 38003563 ELSE 38003564 END</code></td><td>Yes</td></tr>
+<tr><td><code>gender_source_value</code></td><td><code>GENDER</code></td><td><code>src.GENDER</code></td><td>Yes</td></tr></tbody></table></section>
+<section><h2>stitched_visits &rarr; visit_occurrence</h2><p class="logic">24-hour collapsed hospital episodes</p><table><thead><tr><th>Target Field</th><th>Source Field</th><th>SQL Expression</th><th>Completed</th></tr></thead><tbody><tr><td><code>visit_occurrence_id</code></td><td><code>visit_occurrence_id</code></td><td><code>CAST(src.visit_occurrence_id AS BIGINT)</code></td><td>Yes</td></tr>
+<tr><td><code>person_id</code></td><td><code>person_id</code></td><td><code>CAST(src.person_id AS BIGINT)</code></td><td>Yes</td></tr>
+<tr><td><code>visit_concept_id</code></td><td><code>visit_class</code></td><td><code>CASE WHEN LOWER(src.visit_class) = 'inpatient' THEN 9201 WHEN LOWER(src.visit_class) = 'emergency' THEN 9203 ELSE 9202 END</code></td><td>Yes</td></tr>
+<tr><td><code>visit_start_date</code></td><td><code>visit_start_date</code></td><td><code>CAST(src.visit_start_date AS DATE)</code></td><td>Yes</td></tr>
+<tr><td><code>visit_end_date</code></td><td><code>visit_end_date</code></td><td><code>CAST(src.visit_end_date AS DATE)</code></td><td>Yes</td></tr>
+<tr><td><code>visit_type_concept_id</code></td><td><code>(const)</code></td><td><code>32817</code></td><td>Yes</td></tr>
+<tr><td><code>visit_source_value</code></td><td><code>visit_class</code></td><td><code>src.visit_class</code></td><td>Yes</td></tr></tbody></table></section>
+<section><h2>conditions_clean &rarr; condition_occurrence</h2><p class="logic">Resolve diagnoses via rusagi STCM</p><table><thead><tr><th>Target Field</th><th>Source Field</th><th>SQL Expression</th><th>Completed</th></tr></thead><tbody><tr><td><code>condition_occurrence_id</code></td><td><code>(const)</code></td><td><code>ROW_NUMBER() OVER ()</code></td><td>Yes</td></tr>
+<tr><td><code>person_id</code></td><td><code>person_id</code></td><td><code>CAST(src.person_id AS BIGINT)</code></td><td>Yes</td></tr>
+<tr><td><code>visit_occurrence_id</code></td><td><code>visit_occurrence_id</code></td><td><code>CAST(src.visit_occurrence_id AS BIGINT)</code></td><td>Yes</td></tr>
+<tr><td><code>condition_concept_id</code></td><td><code>dx_code</code></td><td><code>COALESCE(stcm.target_concept_id, 0)</code></td><td>Yes</td></tr>
+<tr><td><code>condition_start_date</code></td><td><code>start_date</code></td><td><code>CAST(src.start_date AS DATE)</code></td><td>Yes</td></tr>
+<tr><td><code>condition_end_date</code></td><td><code>end_date</code></td><td><code>TRY_CAST(NULLIF(src.end_date, '') AS DATE)</code></td><td>Yes</td></tr>
+<tr><td><code>condition_type_concept_id</code></td><td><code>(const)</code></td><td><code>32817</code></td><td>Yes</td></tr>
+<tr><td><code>condition_source_value</code></td><td><code>dx_code</code></td><td><code>src.dx_code</code></td><td>Yes</td></tr></tbody></table></section>
+<section><h2>medications_clean &rarr; drug_exposure</h2><p class="logic">Stage-3 cleaned drugs (consumables removed) mapped via rusagi STCM</p><table><thead><tr><th>Target Field</th><th>Source Field</th><th>SQL Expression</th><th>Completed</th></tr></thead><tbody><tr><td><code>drug_exposure_id</code></td><td><code>(const)</code></td><td><code>ROW_NUMBER() OVER ()</code></td><td>Yes</td></tr>
+<tr><td><code>person_id</code></td><td><code>person_id</code></td><td><code>CAST(src.person_id AS BIGINT)</code></td><td>Yes</td></tr>
+<tr><td><code>visit_occurrence_id</code></td><td><code>visit_occurrence_id</code></td><td><code>CAST(src.visit_occurrence_id AS BIGINT)</code></td><td>Yes</td></tr>
+<tr><td><code>drug_concept_id</code></td><td><code>rx_code</code></td><td><code>COALESCE(stcm.target_concept_id, 0)</code></td><td>Yes</td></tr>
+<tr><td><code>drug_exposure_start_date</code></td><td><code>start_date</code></td><td><code>CAST(src.start_date AS DATE)</code></td><td>Yes</td></tr>
+<tr><td><code>drug_exposure_end_date</code></td><td><code>stop_date</code></td><td><code>CAST(src.stop_date AS DATE)</code></td><td>Yes</td></tr>
+<tr><td><code>drug_type_concept_id</code></td><td><code>(const)</code></td><td><code>32817</code></td><td>Yes</td></tr>
+<tr><td><code>drug_source_value</code></td><td><code>rx_code</code></td><td><code>src.rx_code</code></td><td>Yes</td></tr></tbody></table></section>
+<section><h2>procedures_clean &rarr; procedure_occurrence</h2><p class="logic">Resolve procedures via rusagi STCM</p><table><thead><tr><th>Target Field</th><th>Source Field</th><th>SQL Expression</th><th>Completed</th></tr></thead><tbody><tr><td><code>procedure_occurrence_id</code></td><td><code>(const)</code></td><td><code>ROW_NUMBER() OVER ()</code></td><td>Yes</td></tr>
+<tr><td><code>person_id</code></td><td><code>person_id</code></td><td><code>CAST(src.person_id AS BIGINT)</code></td><td>Yes</td></tr>
+<tr><td><code>visit_occurrence_id</code></td><td><code>visit_occurrence_id</code></td><td><code>CAST(src.visit_occurrence_id AS BIGINT)</code></td><td>Yes</td></tr>
+<tr><td><code>procedure_concept_id</code></td><td><code>proc_code</code></td><td><code>COALESCE(stcm.target_concept_id, 0)</code></td><td>Yes</td></tr>
+<tr><td><code>procedure_date</code></td><td><code>proc_date</code></td><td><code>CAST(src.proc_date AS DATE)</code></td><td>Yes</td></tr>
+<tr><td><code>procedure_type_concept_id</code></td><td><code>(const)</code></td><td><code>32817</code></td><td>Yes</td></tr>
+<tr><td><code>procedure_source_value</code></td><td><code>proc_code</code></td><td><code>src.proc_code</code></td><td>Yes</td></tr></tbody></table></section>
+<section><h2>observations_clean &rarr; measurement</h2><p class="logic">Stage-3 cleaned &amp; UCUM-standardized measurements via rusagi STCM</p><table><thead><tr><th>Target Field</th><th>Source Field</th><th>SQL Expression</th><th>Completed</th></tr></thead><tbody><tr><td><code>measurement_id</code></td><td><code>(const)</code></td><td><code>ROW_NUMBER() OVER ()</code></td><td>Yes</td></tr>
+<tr><td><code>person_id</code></td><td><code>person_id</code></td><td><code>CAST(src.person_id AS BIGINT)</code></td><td>Yes</td></tr>
+<tr><td><code>visit_occurrence_id</code></td><td><code>visit_occurrence_id</code></td><td><code>CAST(src.visit_occurrence_id AS BIGINT)</code></td><td>Yes</td></tr>
+<tr><td><code>measurement_concept_id</code></td><td><code>meas_code</code></td><td><code>COALESCE(stcm.target_concept_id, 0)</code></td><td>Yes</td></tr>
+<tr><td><code>measurement_date</code></td><td><code>meas_date</code></td><td><code>CAST(src.meas_date AS DATE)</code></td><td>Yes</td></tr>
+<tr><td><code>measurement_type_concept_id</code></td><td><code>(const)</code></td><td><code>32817</code></td><td>Yes</td></tr>
+<tr><td><code>value_as_number</code></td><td><code>value_as_number</code></td><td><code>TRY_CAST(src.value_as_number AS DOUBLE)</code></td><td>Yes</td></tr>
+<tr><td><code>unit_concept_id</code></td><td><code>unit_concept_id</code></td><td><code>TRY_CAST(src.unit_concept_id AS INTEGER)</code></td><td>Yes</td></tr>
+<tr><td><code>unit_source_value</code></td><td><code>unit_source_value</code></td><td><code>CAST(substr(src.unit_source_value, 1, 50) AS VARCHAR)</code></td><td>Yes</td></tr>
+<tr><td><code>value_source_value</code></td><td><code>value_raw</code></td><td><code>CAST(substr(src.value_raw, 1, 50) AS VARCHAR)</code></td><td>Yes</td></tr>
+<tr><td><code>measurement_source_value</code></td><td><code>meas_code</code></td><td><code>src.meas_code</code></td><td>Yes</td></tr></tbody></table></section>
+<section><h2>imaging_clean &rarr; image_occurrence</h2><p class="logic">MI-CDM image_occurrence</p><table><thead><tr><th>Target Field</th><th>Source Field</th><th>SQL Expression</th><th>Completed</th></tr></thead><tbody><tr><td><code>image_occurrence_id</code></td><td><code>image_occurrence_id</code></td><td><code>CAST(src.image_occurrence_id AS BIGINT)</code></td><td>Yes</td></tr>
+<tr><td><code>person_id</code></td><td><code>person_id</code></td><td><code>CAST(src.person_id AS BIGINT)</code></td><td>Yes</td></tr>
+<tr><td><code>visit_occurrence_id</code></td><td><code>visit_occurrence_id</code></td><td><code>CAST(src.visit_occurrence_id AS BIGINT)</code></td><td>Yes</td></tr>
+<tr><td><code>modality_concept_id</code></td><td><code>modality_code</code></td><td><code>COALESCE(stcm.target_concept_id, 0)</code></td><td>Yes</td></tr>
+<tr><td><code>image_occurrence_date</code></td><td><code>image_date</code></td><td><code>CAST(src.image_date AS DATE)</code></td><td>Yes</td></tr>
+<tr><td><code>image_study_uid</code></td><td><code>study_uid</code></td><td><code>src.study_uid</code></td><td>Yes</td></tr></tbody></table></section>
+</body></html>

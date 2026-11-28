@@ -1,0 +1,20 @@
+#mapping_set_id: https://example.org/mappings/rusagi
+#mapping_set_title: "Tier-3 OMOPHub MCP escalations for residual non-PHI Synthea terms"
+#license: https://creativecommons.org/publicdomain/zero/1.0/
+#mapping_date: "2026-11-28"
+#curie_map:
+#  OMOP: https://athena.ohdsi.org/search-terms/terms/
+#  LOCAL: https://example.org/mappings/rusagi/
+#  skos: http://www.w3.org/2004/02/skos/core#
+#  semapv: https://w3id.org/semapv/vocab/
+subject_id	subject_label	predicate_id	object_id	object_label	mapping_justification	confidence	author_id	mapping_date	reviewer_id	mapping_status	subject_category	object_category	comment
+LOCAL:15777000	Prediabetes	skos:exactMatch	OMOP:37018196	Prediabetes	semapv:ManualMappingCuration	1	omophub_mcp_tier3	2026-11-28	clinician_sg_hitl	APPROVED	Condition	Condition	SNOMED 15777000 (40316773 U) Maps to 37018196 via omophub get_concept_by_code+map_concept
+LOCAL:746030	Atenolol 50 MG / Chlorthalidone 25 MG Oral Tablet	skos:exactMatch	OMOP:19127663	atenolol 50 MG / chlorthalidone 25 MG Oral Tablet [Tenoretic]	semapv:ManualMappingCuration	1	omophub_mcp_tier3	2026-11-28	clinician_sg_hitl	APPROVED	Drug	Drug	RxNorm 746030 via omophub get_concept_by_code
+LOCAL:16335031000119103	16335031000119103	skos:exactMatch	OMOP:36713048	High resolution computed tomography of chest without contrast	semapv:ManualMappingCuration	1	omophub_mcp_tier3	2026-11-28	clinician_sg_hitl	APPROVED	Procedure	Procedure	SNOMED 16335031000119103 via omophub get_concept_by_code
+LOCAL:169690007	Rubella screening	skos:exactMatch	OMOP:4195645	Rubella screening test	semapv:ManualMappingCuration	1	omophub_mcp_tier3	2026-11-28	clinician_sg_hitl	APPROVED	Procedure	Measurement	SNOMED 169690007 (4061811 U) Maps to 4195645 via omophub get_concept_by_code+map_concept
+LOCAL:434158009	Transthoracic three dimensional ultrasonography of heart (procedure)	skos:exactMatch	OMOP:4199235	Transthoracic three dimensional ultrasonography of heart	semapv:ManualMappingCuration	1	omophub_mcp_tier3	2026-11-28	clinician_sg_hitl	APPROVED	Procedure	Procedure	SNOMED 434158009 via omophub get_concept_by_code
+LOCAL:65588006	Premature birth of newborn	skos:exactMatch	OMOP:36675035	Prematurity of infant	semapv:ManualMappingCuration	1	omophub_mcp_tier3	2026-11-28	clinician_sg_hitl	APPROVED	Procedure	Condition	SNOMED 65588006 (40619801 U) Maps to 36675035 via omophub get_concept_by_code+map_concept
+LOCAL:33914-3	Glomerular filtration rate/1.73 sq M.predicted	skos:exactMatch	OMOP:46236952	Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (MDRD)/1.73 sq M	semapv:ManualMappingCuration	1	omophub_mcp_tier3	2026-11-28	clinician_sg_hitl	APPROVED	Measurement	Measurement	LOINC 33914-3 (3030354 U) Maps to 46236952 via omophub get_concept_by_code+map_concept
+LOCAL:DX	Digital Radiography	skos:closeMatch	OMOP:4178367	Radiographic imaging procedure	semapv:SemanticSimilarityThresholdMatching	0.7102	omophub_mcp_tier3	2026-11-28	clinician_sg_hitl	APPROVED	Procedure	Procedure	Matched via omophub semantic_search
+LOCAL:QALY	QALY	skos:exactMatch	OMOP:4158643	Quality adjusted life years	semapv:SemanticSimilarityThresholdMatching	0.8305	omophub_mcp_tier3	2026-11-28	clinician_sg_hitl	APPROVED	Measurement	Measurement	Matched via omophub search_concepts+semantic_search
+LOCAL:QOLS	QOLS	skos:exactMatch	OMOP:4169330	Quality of life scale	semapv:SemanticSimilarityThresholdMatching	0.7874	omophub_mcp_tier3	2026-11-28	clinician_sg_hitl	APPROVED	Measurement	Measurement	Synthea Quality of Life Scale matched via omophub search_concepts+semantic_search
