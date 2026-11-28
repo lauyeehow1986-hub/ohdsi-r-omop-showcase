@@ -1,15 +1,15 @@
 {
   "timings_sec": {
-    "stage1_vault": 8.24,
-    "stage2_rwhiterabbit": 4.89,
-    "stage4_rusagi": 1.46,
-    "stage5_rrabbit_cdm": 36.95,
-    "stage6_dqd_achilles": 0.17,
+    "stage1_vault": 29.48,
+    "stage2_rwhiterabbit": 22.85,
+    "stage4_rusagi": 1.48,
+    "stage5_rrabbit_cdm": 33.21,
+    "stage6_dqd_achilles": 0.15,
     "stage7_cohorts": 0.13
   },
   "stage1_2": {
-    "stage1_sec": 8.24,
-    "stage2_sec": 4.89,
+    "stage1_sec": 29.48,
+    "stage2_sec": 22.85,
     "n_vault_persons": 1171,
     "n_encounters": 53346,
     "n_medications_staged": 42989,
@@ -23,31 +23,31 @@
   "stage4_domain_mapping": [
     {
       "source_vocabulary_id": "SYNTHEA_COND",
-      "terms_extracted": 94,
-      "approved_mapped": 93,
-      "pct_mapped": 98.9,
-      "drift_ok": 93
+      "terms_extracted": 129,
+      "approved_mapped": 128,
+      "pct_mapped": 99.2,
+      "drift_ok": 128
     },
     {
       "source_vocabulary_id": "SYNTHEA_DRUG",
-      "terms_extracted": 94,
-      "approved_mapped": 93,
-      "pct_mapped": 98.9,
-      "drift_ok": 94
+      "terms_extracted": 131,
+      "approved_mapped": 130,
+      "pct_mapped": 99.2,
+      "drift_ok": 131
     },
     {
       "source_vocabulary_id": "SYNTHEA_PROC",
-      "terms_extracted": 107,
-      "approved_mapped": 103,
-      "pct_mapped": 96.3,
-      "drift_ok": 107
+      "terms_extracted": 137,
+      "approved_mapped": 133,
+      "pct_mapped": 97.1,
+      "drift_ok": 137
     },
     {
       "source_vocabulary_id": "SYNTHEA_MEAS",
-      "terms_extracted": 113,
-      "approved_mapped": 110,
-      "pct_mapped": 97.3,
-      "drift_ok": 111
+      "terms_extracted": 125,
+      "approved_mapped": 122,
+      "pct_mapped": 97.6,
+      "drift_ok": 123
     },
     {
       "source_vocabulary_id": "SYNTHEA_MOD",
@@ -60,43 +60,43 @@
   "stage4_domain_mapping_hybrid": [
     {
       "source_vocabulary_id": "SYNTHEA_COND",
-      "terms_extracted": 94,
-      "offline_rusagi_mapped": 93,
+      "terms_extracted": 129,
+      "offline_rusagi_mapped": 128,
       "omophub_tier3_resolved": 1,
-      "total_mapped": 94,
-      "pct_offline": 98.9,
+      "total_mapped": 129,
+      "pct_offline": 99.2,
       "pct_hybrid": 100,
-      "drift_ok": 93
+      "drift_ok": 128
     },
     {
       "source_vocabulary_id": "SYNTHEA_DRUG",
-      "terms_extracted": 94,
-      "offline_rusagi_mapped": 93,
+      "terms_extracted": 131,
+      "offline_rusagi_mapped": 130,
       "omophub_tier3_resolved": 5,
-      "total_mapped": 94,
-      "pct_offline": 98.9,
+      "total_mapped": 131,
+      "pct_offline": 99.2,
       "pct_hybrid": 100,
-      "drift_ok": 94
+      "drift_ok": 131
     },
     {
       "source_vocabulary_id": "SYNTHEA_PROC",
-      "terms_extracted": 107,
-      "offline_rusagi_mapped": 103,
+      "terms_extracted": 137,
+      "offline_rusagi_mapped": 133,
       "omophub_tier3_resolved": 7,
-      "total_mapped": 107,
-      "pct_offline": 96.3,
+      "total_mapped": 137,
+      "pct_offline": 97.1,
       "pct_hybrid": 100,
-      "drift_ok": 107
+      "drift_ok": 137
     },
     {
       "source_vocabulary_id": "SYNTHEA_MEAS",
-      "terms_extracted": 113,
-      "offline_rusagi_mapped": 110,
+      "terms_extracted": 125,
+      "offline_rusagi_mapped": 122,
       "omophub_tier3_resolved": 3,
-      "total_mapped": 112,
-      "pct_offline": 97.3,
-      "pct_hybrid": 99.1,
-      "drift_ok": 111
+      "total_mapped": 124,
+      "pct_offline": 97.6,
+      "pct_hybrid": 99.2,
+      "drift_ok": 123
     },
     {
       "source_vocabulary_id": "SYNTHEA_MOD",
@@ -415,22 +415,22 @@
     {
       "table_name": "condition_occurrence",
       "n_rows": 8377,
-      "mapped_rows_offline": 7896
+      "mapped_rows_offline": 8060
     },
     {
       "table_name": "drug_exposure",
       "n_rows": 42937,
-      "mapped_rows_offline": 34937
+      "mapped_rows_offline": 35056
     },
     {
       "table_name": "procedure_occurrence",
       "n_rows": 34981,
-      "mapped_rows_offline": 33480
+      "mapped_rows_offline": 33618
     },
     {
       "table_name": "measurement",
       "n_rows": 299133,
-      "mapped_rows_offline": 264575
+      "mapped_rows_offline": 264625
     },
     {
       "table_name": "image_occurrence",
@@ -454,7 +454,7 @@
     "note_nlp_total_rows": 7
   },
   "stage5_dry_run_passed": true,
-  "stage5_total_cdm_rows": 450663,
+  "stage5_total_cdm_rows": 450939,
   "stage6_dqd_summary": {
     "n_checks": 15,
     "all_passed": true
@@ -490,22 +490,22 @@
       {
         "table_name": "condition_occurrence",
         "n_rows": 8377,
-        "mapped_rows": 8213
+        "mapped_rows": 8377
       },
       {
         "table_name": "drug_exposure",
         "n_rows": 42937,
-        "mapped_rows": 42818
+        "mapped_rows": 42937
       },
       {
         "table_name": "procedure_occurrence",
         "n_rows": 34981,
-        "mapped_rows": 34515
+        "mapped_rows": 34981
       },
       {
         "table_name": "measurement",
         "n_rows": 299133,
-        "mapped_rows": 288983
+        "mapped_rows": 289033
       },
       {
         "table_name": "image_occurrence",

@@ -6,12 +6,12 @@ This reproducible showcase runs all 8 stages of [`/ohdsi-r-omop-orchestrator`](h
 
 | Stage | Engine / Tooling | Key Verified Result |
 | :--- | :--- | :--- |
-| **1. Extract & Pseudonymize** | HMAC-SHA256 Vault (`OMOP_HMAC_SALT`) | `1171` patients pseudonymized in `8.24s` (`pseudonym_vault.csv` isolated from CDM) |
-| **2. Safe Profile** | `rwhiterabbit` (`wr_pii_profile('sg')`, `min_cell=10`) | `16` tables (`471,836` rows) scanned in `4.89s`; `64` PII fields redacted; `SSN` extraction refused |
+| **1. Extract & Pseudonymize** | HMAC-SHA256 Vault (`OMOP_HMAC_SALT`) | `1171` patients pseudonymized in `29.48s` (`pseudonym_vault.csv` isolated from CDM) |
+| **2. Safe Profile** | `rwhiterabbit` (`wr_pii_profile('sg')`, `min_cell=10`) | `16` tables (`471,836` rows) scanned in `22.85s`; `64` PII fields redacted; `SSN` extraction refused |
 | **3. Clean & UCUM Normalize** | MCP `clean_and_audit_clinical_csv` | Drugs `42,989 -> 42,937` (`52` quarantined: `44` supplies, `8` dupes); Labs `299,697 -> 299,133` (`564` quarantined: `63` post-death >60d, `59` negative, `442` dupes; `148,653` UCUM normalized) |
-| **4. Hybrid Automap (Offline `rusagi` + Live `omophub` MCP)** | `rusagi` (`sg` preset, `0.70` gate) + Tier-3 `omophub` MCP | Term coverage lifted **`402/412` (`97.6%`) -> `411/412` (`99.8%`)** across all 5 vocabularies; `S1234567A` NRIC -> `PHI_BLOCKED` (zero PHI sent to OMOPHub) |
-| **5. Visit Stitch, CDM v5.4 & SG Harmonizer** | `rrabbit` + 24h Stitch + `/sg-omop-cdm-harmonizer` | `53,346` encounters -> `50,169` stitched visits (`3,177` collapsed); `450,663` CDM dry-run rows (`0` NULL / `0` orphans); all 6 SG assertion & HIB SHI enclave checks passed (`36.95s`) |
-| **6. DQD + ACHILLES + Drift** | Blocking 15-check DQD + DuckDB ACHILLES | **`15 / 15` DQD checks passed**; row coverage **`375,384 / 386,283` (`97.2%`)** (up from `88.3%`); `148,217` UCUM labs; persistent DB `7.012 MB` (`0.17s`) |
+| **4. Hybrid Automap (Offline `rusagi` + Live `omophub` MCP)** | `rusagi` (`sg` preset, `0.70` gate) + Tier-3 `omophub` MCP | Term coverage lifted **`516/526` (`98.1%`) -> `525/526` (`99.8%`)** across all 5 vocabularies; `S1234567A` NRIC -> `PHI_BLOCKED` (zero PHI sent to OMOPHub) |
+| **5. Visit Stitch, CDM v5.4 & SG Harmonizer** | `rrabbit` + 24h Stitch + `/sg-omop-cdm-harmonizer` | `53,346` encounters -> `50,169` stitched visits (`3,177` collapsed); `450,939` CDM dry-run rows (`0` NULL / `0` orphans); all 6 SG assertion & HIB SHI enclave checks passed (`33.21s`) |
+| **6. DQD + ACHILLES + Drift** | Blocking 15-check DQD + DuckDB ACHILLES | **`15 / 15` DQD checks passed**; row coverage **`376,183 / 386,283` (`97.4%`)** (up from `88.5%`); `148,217` UCUM labs; persistent DB `7.012 MB` (`0.15s`) |
 | **7. Phenotype & Cohorts** | Computable 365d Prior Obs Cohorts | Acute Respiratory `n = 994` (`92.29 / 1,000 PY`); Cardiometabolic `n = 456` (`28.79 / 1,000 PY`); overlap `n = 408` (`0.13s`) |
 | **8. Disclosure & HealthDCAT-AP** | MCP `apply_small_cell_suppression(10)` + `generate_healthdcat_ap` | **`4` small strata (`5`, `8`) masked to `<10`** in `cohort_table1_suppressed.csv`; EHDS HealthDCAT-AP Release 8 JSON-LD emitted |
 
@@ -46,12 +46,12 @@ This reproducible showcase runs all 8 stages of [`/ohdsi-r-omop-orchestrator`](h
 
 | CDM Table | Total Clean Rows | Before (Offline `rusagi`) | After (+ Live `omophub` MCP) | Newly Mapped Rows |
 | :--- | ---: | ---: | ---: | ---: |
-| `condition_occurrence` | 8,377 | 7,896 (`94.3%`) | **8,213 (`98.0%`)** | **+317** |
-| `drug_exposure` | 42,937 | 34,937 (`81.4%`) | **42,818 (`99.7%`)** | **+7,881** |
-| `procedure_occurrence` | 34,981 | 33,480 (`95.7%`) | **34,515 (`98.7%`)** | **+1,035** |
-| `measurement` | 299,133 | 264,575 (`88.5%`) | **288,983 (`96.6%`)** | **+24,408** |
+| `condition_occurrence` | 8,377 | 8,060 (`96.2%`) | **8,377 (`100.0%`)** | **+317** |
+| `drug_exposure` | 42,937 | 35,056 (`81.7%`) | **42,937 (`100.0%`)** | **+7,881** |
+| `procedure_occurrence` | 34,981 | 33,618 (`96.1%`) | **34,981 (`100.0%`)** | **+1,363** |
+| `measurement` | 299,133 | 264,625 (`88.5%`) | **289,033 (`96.6%`)** | **+24,408** |
 | `image_occurrence` | 855 | 328 (`38.4%`) | **855 (`100.0%`)** | **+527** |
-| **Total Across 5 Domains** | **386,283** | **341,216 (`88.3%`)** | **375,384 (`97.2%`)** | **+34,168** |
+| **Total Across 5 Domains** | **386,283** | **341,687 (`88.5%`)** | **376,183 (`97.4%`)** | **+34,496** |
 
 ## Disclosure-Controlled Cohort Table 1 (`min_cell_count = 10` PDPA/TRUST)
 

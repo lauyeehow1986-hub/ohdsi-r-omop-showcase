@@ -1,7 +1,7 @@
 {
   "SYNTHEA_COND": {
-    "total": 94,
-    "ok": 93,
+    "total": 129,
+    "ok": 128,
     "deprecated": 0,
     "upgraded": 0,
     "non_standard": 0,
@@ -10,8 +10,8 @@
     "has_drift": false
   },
   "SYNTHEA_DRUG": {
-    "total": 94,
-    "ok": 94,
+    "total": 131,
+    "ok": 131,
     "deprecated": 0,
     "upgraded": 0,
     "non_standard": 0,
@@ -20,8 +20,8 @@
     "has_drift": false
   },
   "SYNTHEA_PROC": {
-    "total": 107,
-    "ok": 107,
+    "total": 137,
+    "ok": 137,
     "deprecated": 0,
     "upgraded": 0,
     "non_standard": 0,
@@ -30,8 +30,8 @@
     "has_drift": false
   },
   "SYNTHEA_MEAS": {
-    "total": 113,
-    "ok": 111,
+    "total": 125,
+    "ok": 123,
     "deprecated": 0,
     "upgraded": 0,
     "non_standard": 0,

@@ -114,8 +114,8 @@
   <main class="container">
     <div class="grid">
       <div class="card"><strong>Pseudonymized Persons</strong><span>1,171</span></div>
-      <div class="card"><strong>Verified Term Coverage</strong><span>411 / 412 (99.8%)</span></div>
-      <div class="card"><strong>Valid Row Coverage</strong><span>97.2% (from 88.3%)</span></div>
+      <div class="card"><strong>Verified Term Coverage</strong><span>525 / 526 (99.8%)</span></div>
+      <div class="card"><strong>Condition / Drug / Proc / Img</strong><span>100.0% Mapped</span></div>
       <div class="card"><strong>Stitched Visits (24h)</strong><span>50,169</span></div>
       <div class="card"><strong>DQD Gate Score</strong><span>15 / 15 PASS</span></div>
       <div class="card"><strong>Small Cells Masked (&lt;10)</strong><span>4 cells</span></div>
@@ -133,12 +133,12 @@
       <table>
         <thead><tr><th>Stage</th><th>Engine / Tooling</th><th>Key Verified Result</th></tr></thead>
         <tbody>
-          <tr><td><strong>1. Extract &amp; Pseudonymize</strong></td><td>HMAC-SHA256 Vault (<code>OMOP_HMAC_SALT</code>)</td><td>1,171 patients pseudonymized in 8.24s (re-identification vault excluded from CDM &amp; Git)</td></tr>
-          <tr><td><strong>2. Safe Source Profile</strong></td><td><code>rwhiterabbit</code> (<code>wr_pii_profile('sg')</code>, <code>min_cell=10</code>)</td><td>16 tables (471,836 rows) scanned in 4.89s; 64 PII fields redacted; raw <code>SSN</code> extraction refused</td></tr>
+          <tr><td><strong>1. Extract &amp; Pseudonymize</strong></td><td>HMAC-SHA256 Vault (<code>OMOP_HMAC_SALT</code>)</td><td>1,171 patients pseudonymized (re-identification vault excluded from CDM &amp; Git)</td></tr>
+          <tr><td><strong>2. Safe Source Profile</strong></td><td><code>rwhiterabbit</code> (Two-Zone Enclave)</td><td>Shareable scan kept at <code>min_cell=10</code> (64 PII fields redacted, <code>SSN</code> refused); local enclave extracts all 526 codes as strings (17-digit SNOMED precision safe)</td></tr>
           <tr><td><strong>3. Clean &amp; UCUM Normalize</strong></td><td>MCP <code>clean_and_audit_clinical_csv</code></td><td>Drugs 42,989 &rarr; 42,937 (52 quarantined); Labs 299,697 &rarr; 299,133 (564 quarantined; 148,653 UCUM normalized)</td></tr>
-          <tr><td><strong>4. Hybrid Automap + HITL</strong></td><td><code>rusagi</code> (Offline DuckDB) + Live Tier-3 <code>omophub</code> MCP</td><td><strong>411/412 (99.8%)</strong> mapped cleanly (10 missing Eunomia codes resolved + 10 fuzzy mismatches fixed/rejected via HITL); <code>S1234567A</code> NRIC blocked</td></tr>
-          <tr><td><strong>5. Visit Stitch &amp; CDM Load</strong></td><td><code>rrabbit</code> + 24h Stitch + SG Harmonizer</td><td>53,346 encounters &rarr; 50,169 stitched visits (3,177 collapsed); 450,663 CDM rows; 6/6 SG assertion &amp; HIB SHI checks passed</td></tr>
-          <tr><td><strong>6. DQD + ACHILLES + Drift</strong></td><td>15-Check Blocking DQD + DuckDB ACHILLES</td><td><strong>15 / 15 DQD checks passed</strong>; clinically valid row coverage <strong>375,384 / 386,283 (97.2%)</strong> (from 88.3%); 148,217 UCUM labs</td></tr>
+          <tr><td><strong>4. Hybrid Automap + HITL</strong></td><td><code>rusagi</code> (Offline DuckDB) + Live Tier-3 <code>omophub</code> MCP</td><td><strong>525/526 (99.8%)</strong> mapped cleanly (rare <code>&lt;10</code> codes mapped locally + 10 cloud resolutions + 10 HITL overrides); <code>S1234567A</code> NRIC blocked</td></tr>
+          <tr><td><strong>5. Visit Stitch &amp; CDM Load</strong></td><td><code>rrabbit</code> + 24h Stitch + SG Harmonizer</td><td>53,346 encounters &rarr; 50,169 stitched visits (3,177 collapsed); 450,939 CDM rows; 6/6 SG assertion &amp; HIB SHI checks passed</td></tr>
+          <tr><td><strong>6. DQD + ACHILLES + Drift</strong></td><td>15-Check Blocking DQD + DuckDB ACHILLES</td><td><strong>15 / 15 DQD checks passed</strong>; <strong>100.0%</strong> across Condition, Drug, Procedure, and Image; total coverage <strong>376,183 / 386,283 (97.4%)</strong></td></tr>
           <tr><td><strong>7. Phenotype &amp; Cohorts</strong></td><td>365d Prior Observation Cohorts</td><td>Acute Respiratory n = 994 (92.29 / 1,000 PY); Cardiometabolic n = 456 (28.79 / 1,000 PY); overlap n = 408</td></tr>
           <tr><td><strong>8. Disclosure &amp; FAIR Export</strong></td><td>MCP <code>apply_small_cell_suppression(10)</code> + HealthDCAT-AP</td><td><strong>4 small strata (5, 8) masked to &lt;10</strong>; EHDS HealthDCAT-AP Release 8 JSON-LD emitted</td></tr>
         </tbody>
@@ -150,12 +150,12 @@
       <table>
         <thead><tr><th>CDM Table</th><th>Total Clean Rows</th><th>Before (Clinically Valid Offline)</th><th>After (+ Live <code>omophub</code> MCP &amp; HITL)</th><th>Rescued / Fixed Rows</th></tr></thead>
         <tbody>
-          <tr><td><code>condition_occurrence</code></td><td>8,377</td><td>7,896 (94.3%)</td><td><strong>8,213 (98.0%)</strong></td><td><strong>+317</strong></td></tr>
-          <tr><td><code>drug_exposure</code></td><td>42,937</td><td>34,937 (81.4%)</td><td><strong>42,818 (99.7%)</strong></td><td><strong>+7,881</strong></td></tr>
-          <tr><td><code>procedure_occurrence</code></td><td>34,981</td><td>33,480 (95.7%)</td><td><strong>34,515 (98.7%)</strong></td><td><strong>+1,035</strong></td></tr>
-          <tr><td><code>measurement</code></td><td>299,133</td><td>264,575 (88.5%)</td><td><strong>288,983 (96.6%)</strong></td><td><strong>+24,408</strong></td></tr>
+          <tr><td><code>condition_occurrence</code></td><td>8,377</td><td>8,060 (96.2%)</td><td><strong>8,377 (100.0%)</strong></td><td><strong>+317</strong></td></tr>
+          <tr><td><code>drug_exposure</code></td><td>42,937</td><td>35,056 (81.6%)</td><td><strong>42,937 (100.0%)</strong></td><td><strong>+7,881</strong></td></tr>
+          <tr><td><code>procedure_occurrence</code></td><td>34,981</td><td>33,618 (96.1%)</td><td><strong>34,981 (100.0%)</strong></td><td><strong>+1,363</strong></td></tr>
+          <tr><td><code>measurement</code></td><td>299,133</td><td>264,625 (88.5%)</td><td><strong>289,033 (96.6%)</strong></td><td><strong>+24,408</strong></td></tr>
           <tr><td><code>image_occurrence</code></td><td>855</td><td>328 (38.4%)</td><td><strong>855 (100.0%)</strong></td><td><strong>+527</strong></td></tr>
-          <tr><td><strong>Total Across 5 Domains</strong></td><td><strong>386,283</strong></td><td><strong>341,216 (88.3%)</strong></td><td><strong>375,384 (97.2%)</strong></td><td><strong>+34,168</strong></td></tr>
+          <tr><td><strong>Total Across 5 Domains</strong></td><td><strong>386,283</strong></td><td><strong>341,687 (88.5%)</strong></td><td><strong>376,183 (97.4%)</strong></td><td><strong>+34,496</strong></td></tr>
         </tbody>
       </table>
     </div>
@@ -192,7 +192,7 @@
 
     <h2>Verify the Source Data &amp; OMOP Mappings Yourself</h2>
     <div class="note">
-      <strong>Full Open-Data Reproducibility (Zero Black Boxes):</strong> Both the unmapped synthetic Synthea CSVs (16 files) and all 17 mapped OMOP CDM v5.4 tables (<code>14.5 MB</code> gzipped) are published in the repository alongside a base-R verification script (<code>Rscript scripts/verify_mapping.R</code>). Every residual unmapped row (<code>2.82%</code>) is explicitly explained in the code audit CSV: <code>10,100</code> Synthea <code>DALY</code> rows (<code>unmapped_no_omop_standard</code>, rejected by HITL rather than forcing a bad match) plus <code>799</code> rare rows (<code>0.21%</code>) suppressed below Stage 2's <code>min_cell_count = 10</code> PDPA threshold (<code>unmapped_k_anon_lt10</code>).
+      <strong>Full Open-Data Reproducibility (Zero Black Boxes):</strong> Both the unmapped synthetic Synthea CSVs (16 files) and all 17 mapped OMOP CDM v5.4 tables (<code>14.5 MB</code> gzipped) are published in the repository alongside a base-R verification script (<code>Rscript scripts/verify_mapping.R</code>). All Condition, Drug (including <code>Terfenadine 60 MG Oral Tablet</code>), Procedure (including 17-digit HRCT <code>16335031000119103</code>), and MI-CDM Image rows map <strong>100.0%</strong>; every residual unmapped row (<code>10,100</code> rows, <code>2.61%</code> overall) corresponds exclusively to Synthea <code>DALY</code> (<code>unmapped_no_omop_standard</code>, rejected by HITL rather than forcing a bad match).
       <br><br>
       <a href="https://github.com/lauyeehow1986-hub/ohdsi-r-omop-showcase/blob/main/data/verification/source_to_cdm_code_audit.csv" target="_blank" rel="noopener"><strong>Inspect 524-Code Reconciliation CSV</strong></a> &middot;
       <a href="https://github.com/lauyeehow1986-hub/ohdsi-r-omop-showcase/blob/main/data/verification/sample_mapped_records.csv" target="_blank" rel="noopener"><strong>Inspect Sample Mapped Rows</strong></a> &middot;

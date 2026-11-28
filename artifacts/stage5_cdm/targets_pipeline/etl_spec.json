@@ -600,69 +600,9 @@
   ],
   "vocab_mappings": [
     {
-      "source_code": "10509002",
+      "source_code": "444814009",
       "source_vocabulary_id": "SYNTHEA_COND",
-      "target_concept_id": 260139,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "124171000119105",
-      "source_vocabulary_id": "SYNTHEA_COND",
-      "target_concept_id": 43530652,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "126906006",
-      "source_vocabulary_id": "SYNTHEA_COND",
-      "target_concept_id": 4129902,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "127013003",
-      "source_vocabulary_id": "SYNTHEA_COND",
-      "target_concept_id": 192279,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "128613002",
-      "source_vocabulary_id": "SYNTHEA_COND",
-      "target_concept_id": 4029498,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "156073000",
-      "source_vocabulary_id": "SYNTHEA_COND",
-      "target_concept_id": 40318618,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "16114001",
-      "source_vocabulary_id": "SYNTHEA_COND",
-      "target_concept_id": 4059173,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "162573006",
-      "source_vocabulary_id": "SYNTHEA_COND",
-      "target_concept_id": 4038238,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "162864005",
-      "source_vocabulary_id": "SYNTHEA_COND",
-      "target_concept_id": 4060985,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "19169002",
-      "source_vocabulary_id": "SYNTHEA_COND",
-      "target_concept_id": 4078393,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "192127007",
-      "source_vocabulary_id": "SYNTHEA_COND",
-      "target_concept_id": 440086,
+      "target_concept_id": 40481087,
       "target_vocabulary_id": "SNOMED"
     },
     {
@@ -672,15 +612,345 @@
       "target_vocabulary_id": "SNOMED"
     },
     {
+      "source_code": "10509002",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 260139,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "72892002",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 4217975,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "162864005",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 4060985,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "59621000",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 320128,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "271737000",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 439777,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "40055000",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 257012,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "19169002",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 4078393,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "65363002",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 372328,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "43878008",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 28060,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "55822004",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 432867,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "44465007",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 81151,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "68496003",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 4285898,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "62106007",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 378001,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "44054006",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 201826,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "237602007",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 436940,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "302870006",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 4120314,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "75498004",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 4294548,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "36971009",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 4283893,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "239873007",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 4079750,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "53741008",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 317576,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
       "source_code": "196416002",
       "source_vocabulary_id": "SYNTHEA_COND",
       "target_concept_id": 4055754,
       "target_vocabulary_id": "SNOMED"
     },
     {
-      "source_code": "197927001",
+      "source_code": "64859006",
       "source_vocabulary_id": "SYNTHEA_COND",
-      "target_concept_id": 4056621,
+      "target_concept_id": 80502,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "88805009",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 4229440,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "70704007",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 78272,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "39848009",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 4218389,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "82423001",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 436096,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "124171000119105",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 43530652,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "55680006",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 4208104,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "428251008",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 4323208,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "74400008",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 440448,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "156073000",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 40318618,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "230690007",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 381316,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "301011002",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 4116491,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "410429000",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 321042,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "429007001",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 4324181,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "65966004",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 4278672,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "80394007",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 4214376,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "283371005",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 4155034,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "263102004",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 4134304,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "79586000",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 199076,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "128613002",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 4029498,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "703151001",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 45766064,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "127013003",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 192279,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "284549007",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 4113008,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "370247008",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 4156265,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "283385000",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 4152936,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "49436004",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 313217,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "284551006",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 4109685,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "232353008",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 4048171,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "431855005",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 443614,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "126906006",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 4129902,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "16114001",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 4059173,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "38822007",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 195588,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "233678006",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 4051466,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "446096008",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 40486433,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "58150001",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 4237458,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "92691004",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 200970,
       "target_vocabulary_id": "SNOMED"
     },
     {
@@ -696,153 +966,9 @@
       "target_vocabulary_id": "SNOMED"
     },
     {
-      "source_code": "22298006",
-      "source_vocabulary_id": "SYNTHEA_COND",
-      "target_concept_id": 4329847,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "230690007",
-      "source_vocabulary_id": "SYNTHEA_COND",
-      "target_concept_id": 381316,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "232353008",
-      "source_vocabulary_id": "SYNTHEA_COND",
-      "target_concept_id": 4048171,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "233678006",
-      "source_vocabulary_id": "SYNTHEA_COND",
-      "target_concept_id": 4051466,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "237602007",
-      "source_vocabulary_id": "SYNTHEA_COND",
-      "target_concept_id": 436940,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "239872002",
-      "source_vocabulary_id": "SYNTHEA_COND",
-      "target_concept_id": 4079749,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "239873007",
-      "source_vocabulary_id": "SYNTHEA_COND",
-      "target_concept_id": 4079750,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "24079001",
-      "source_vocabulary_id": "SYNTHEA_COND",
-      "target_concept_id": 133834,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "241929008",
-      "source_vocabulary_id": "SYNTHEA_COND",
-      "target_concept_id": 4084167,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "254637007",
-      "source_vocabulary_id": "SYNTHEA_COND",
-      "target_concept_id": 4115276,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "254837009",
-      "source_vocabulary_id": "SYNTHEA_COND",
-      "target_concept_id": 4112853,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "263102004",
-      "source_vocabulary_id": "SYNTHEA_COND",
-      "target_concept_id": 4134304,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
       "source_code": "26929004",
       "source_vocabulary_id": "SYNTHEA_COND",
       "target_concept_id": 378419,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "271737000",
-      "source_vocabulary_id": "SYNTHEA_COND",
-      "target_concept_id": 439777,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "283371005",
-      "source_vocabulary_id": "SYNTHEA_COND",
-      "target_concept_id": 4155034,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "283385000",
-      "source_vocabulary_id": "SYNTHEA_COND",
-      "target_concept_id": 4152936,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "284549007",
-      "source_vocabulary_id": "SYNTHEA_COND",
-      "target_concept_id": 4113008,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "284551006",
-      "source_vocabulary_id": "SYNTHEA_COND",
-      "target_concept_id": 4109685,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "301011002",
-      "source_vocabulary_id": "SYNTHEA_COND",
-      "target_concept_id": 4116491,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "302870006",
-      "source_vocabulary_id": "SYNTHEA_COND",
-      "target_concept_id": 4120314,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "307731004",
-      "source_vocabulary_id": "SYNTHEA_COND",
-      "target_concept_id": 4146173,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "33737001",
-      "source_vocabulary_id": "SYNTHEA_COND",
-      "target_concept_id": 4142905,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "359817006",
-      "source_vocabulary_id": "SYNTHEA_COND",
-      "target_concept_id": 4230399,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "35999006",
-      "source_vocabulary_id": "SYNTHEA_COND",
-      "target_concept_id": 4262136,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "367498001",
-      "source_vocabulary_id": "SYNTHEA_COND",
-      "target_concept_id": 4280726,
       "target_vocabulary_id": "SNOMED"
     },
     {
@@ -852,33 +978,27 @@
       "target_vocabulary_id": "SNOMED"
     },
     {
-      "source_code": "36971009",
+      "source_code": "84757009",
       "source_vocabulary_id": "SYNTHEA_COND",
-      "target_concept_id": 4283893,
+      "target_concept_id": 380378,
       "target_vocabulary_id": "SNOMED"
     },
     {
-      "source_code": "370247008",
+      "source_code": "22298006",
       "source_vocabulary_id": "SYNTHEA_COND",
-      "target_concept_id": 4156265,
+      "target_concept_id": 4329847,
       "target_vocabulary_id": "SNOMED"
     },
     {
-      "source_code": "38822007",
+      "source_code": "239872002",
       "source_vocabulary_id": "SYNTHEA_COND",
-      "target_concept_id": 195588,
+      "target_concept_id": 4079749,
       "target_vocabulary_id": "SNOMED"
     },
     {
-      "source_code": "398254007",
+      "source_code": "254837009",
       "source_vocabulary_id": "SYNTHEA_COND",
-      "target_concept_id": 439393,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "39848009",
-      "source_vocabulary_id": "SYNTHEA_COND",
-      "target_concept_id": 4218389,
+      "target_concept_id": 4112853,
       "target_vocabulary_id": "SNOMED"
     },
     {
@@ -888,195 +1008,21 @@
       "target_vocabulary_id": "SNOMED"
     },
     {
-      "source_code": "40055000",
-      "source_vocabulary_id": "SYNTHEA_COND",
-      "target_concept_id": 257012,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "403190006",
-      "source_vocabulary_id": "SYNTHEA_COND",
-      "target_concept_id": 4296204,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "403191005",
-      "source_vocabulary_id": "SYNTHEA_COND",
-      "target_concept_id": 4296205,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "410429000",
-      "source_vocabulary_id": "SYNTHEA_COND",
-      "target_concept_id": 321042,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "422034002",
-      "source_vocabulary_id": "SYNTHEA_COND",
-      "target_concept_id": 4226121,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "424132000",
-      "source_vocabulary_id": "SYNTHEA_COND",
-      "target_concept_id": 4310703,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "428251008",
-      "source_vocabulary_id": "SYNTHEA_COND",
-      "target_concept_id": 4323208,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "429007001",
-      "source_vocabulary_id": "SYNTHEA_COND",
-      "target_concept_id": 4324181,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "431855005",
-      "source_vocabulary_id": "SYNTHEA_COND",
-      "target_concept_id": 443614,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "43878008",
-      "source_vocabulary_id": "SYNTHEA_COND",
-      "target_concept_id": 28060,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "44054006",
-      "source_vocabulary_id": "SYNTHEA_COND",
-      "target_concept_id": 201826,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "443165006",
-      "source_vocabulary_id": "SYNTHEA_COND",
-      "target_concept_id": 40480160,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "444448004",
-      "source_vocabulary_id": "SYNTHEA_COND",
-      "target_concept_id": 40479422,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "44465007",
-      "source_vocabulary_id": "SYNTHEA_COND",
-      "target_concept_id": 81151,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "444814009",
-      "source_vocabulary_id": "SYNTHEA_COND",
-      "target_concept_id": 40481087,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "446096008",
-      "source_vocabulary_id": "SYNTHEA_COND",
-      "target_concept_id": 40486433,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "47693006",
-      "source_vocabulary_id": "SYNTHEA_COND",
-      "target_concept_id": 4166224,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "49436004",
-      "source_vocabulary_id": "SYNTHEA_COND",
-      "target_concept_id": 313217,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "53741008",
-      "source_vocabulary_id": "SYNTHEA_COND",
-      "target_concept_id": 317576,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "55680006",
-      "source_vocabulary_id": "SYNTHEA_COND",
-      "target_concept_id": 4208104,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "55822004",
-      "source_vocabulary_id": "SYNTHEA_COND",
-      "target_concept_id": 432867,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "5602001",
-      "source_vocabulary_id": "SYNTHEA_COND",
-      "target_concept_id": 438130,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "58150001",
-      "source_vocabulary_id": "SYNTHEA_COND",
-      "target_concept_id": 4237458,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "59621000",
-      "source_vocabulary_id": "SYNTHEA_COND",
-      "target_concept_id": 320128,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "62106007",
-      "source_vocabulary_id": "SYNTHEA_COND",
-      "target_concept_id": 378001,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
       "source_code": "62564004",
       "source_vocabulary_id": "SYNTHEA_COND",
       "target_concept_id": 375671,
       "target_vocabulary_id": "SNOMED"
     },
     {
-      "source_code": "64859006",
+      "source_code": "192127007",
       "source_vocabulary_id": "SYNTHEA_COND",
-      "target_concept_id": 80502,
+      "target_concept_id": 440086,
       "target_vocabulary_id": "SNOMED"
     },
     {
-      "source_code": "65363002",
+      "source_code": "24079001",
       "source_vocabulary_id": "SYNTHEA_COND",
-      "target_concept_id": 372328,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "65966004",
-      "source_vocabulary_id": "SYNTHEA_COND",
-      "target_concept_id": 4278672,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "68496003",
-      "source_vocabulary_id": "SYNTHEA_COND",
-      "target_concept_id": 4285898,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "703151001",
-      "source_vocabulary_id": "SYNTHEA_COND",
-      "target_concept_id": 45766064,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "70704007",
-      "source_vocabulary_id": "SYNTHEA_COND",
-      "target_concept_id": 78272,
+      "target_concept_id": 133834,
       "target_vocabulary_id": "SNOMED"
     },
     {
@@ -1086,57 +1032,33 @@
       "target_vocabulary_id": "SNOMED"
     },
     {
-      "source_code": "7200002",
+      "source_code": "241929008",
       "source_vocabulary_id": "SYNTHEA_COND",
-      "target_concept_id": 4218106,
+      "target_concept_id": 4084167,
       "target_vocabulary_id": "SNOMED"
     },
     {
-      "source_code": "72892002",
+      "source_code": "398254007",
       "source_vocabulary_id": "SYNTHEA_COND",
-      "target_concept_id": 4217975,
+      "target_concept_id": 439393,
       "target_vocabulary_id": "SNOMED"
     },
     {
-      "source_code": "74400008",
+      "source_code": "403191005",
       "source_vocabulary_id": "SYNTHEA_COND",
-      "target_concept_id": 440448,
+      "target_concept_id": 4296205,
       "target_vocabulary_id": "SNOMED"
     },
     {
-      "source_code": "75498004",
+      "source_code": "403190006",
       "source_vocabulary_id": "SYNTHEA_COND",
-      "target_concept_id": 4294548,
+      "target_concept_id": 4296204,
       "target_vocabulary_id": "SNOMED"
     },
     {
-      "source_code": "79586000",
+      "source_code": "443165006",
       "source_vocabulary_id": "SYNTHEA_COND",
-      "target_concept_id": 199076,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "80394007",
-      "source_vocabulary_id": "SYNTHEA_COND",
-      "target_concept_id": 4214376,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "82423001",
-      "source_vocabulary_id": "SYNTHEA_COND",
-      "target_concept_id": 436096,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "83664006",
-      "source_vocabulary_id": "SYNTHEA_COND",
-      "target_concept_id": 4309027,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "84757009",
-      "source_vocabulary_id": "SYNTHEA_COND",
-      "target_concept_id": 380378,
+      "target_concept_id": 40480160,
       "target_vocabulary_id": "SNOMED"
     },
     {
@@ -1146,51 +1068,309 @@
       "target_vocabulary_id": "SNOMED"
     },
     {
-      "source_code": "88805009",
+      "source_code": "33737001",
       "source_vocabulary_id": "SYNTHEA_COND",
-      "target_concept_id": 4229440,
+      "target_concept_id": 4142905,
       "target_vocabulary_id": "SNOMED"
     },
     {
-      "source_code": "92691004",
+      "source_code": "35999006",
       "source_vocabulary_id": "SYNTHEA_COND",
-      "target_concept_id": 200970,
+      "target_concept_id": 4262136,
       "target_vocabulary_id": "SNOMED"
     },
     {
-      "source_code": "1000126",
-      "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 40224805,
-      "target_vocabulary_id": "RxNorm"
+      "source_code": "162573006",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 4038238,
+      "target_vocabulary_id": "SNOMED"
     },
     {
-      "source_code": "1014676",
-      "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 40228230,
-      "target_vocabulary_id": "RxNorm"
+      "source_code": "367498001",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 4280726,
+      "target_vocabulary_id": "SNOMED"
     },
     {
-      "source_code": "1043400",
-      "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 40229134,
-      "target_vocabulary_id": "RxNorm"
+      "source_code": "254637007",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 4115276,
+      "target_vocabulary_id": "SNOMED"
     },
     {
-      "source_code": "1049221",
-      "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 40231925,
-      "target_vocabulary_id": "RxNorm"
+      "source_code": "424132000",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 4310703,
+      "target_vocabulary_id": "SNOMED"
     },
     {
-      "source_code": "1049630",
-      "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 40232448,
-      "target_vocabulary_id": "RxNorm"
+      "source_code": "197927001",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 4056621,
+      "target_vocabulary_id": "SNOMED"
     },
     {
-      "source_code": "106258",
+      "source_code": "422034002",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 4226121,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "307731004",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 4146173,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "47693006",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 4166224,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "444448004",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 40479422,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "5602001",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 438130,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "83664006",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 4309027,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "359817006",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 4230399,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "7200002",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 4218106,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "185086009",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 258780,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "262574004",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 4094814,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "233604007",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 255848,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "408512008",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 4256640,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "431856006",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 443601,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "90781000119102",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 45769905,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "109838007",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 79740,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "1551000119108",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 43530656,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "236077008",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 4341247,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "30832001",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 4149245,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "363406005",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 4180790,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "449868002",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 42709996,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "6072007",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 4245614,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "110030002",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 4001336,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "239720000",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 4035415,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "275272006",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 4132546,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "314994000",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 4196262,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "370143000",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 4152280,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "40275004",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 134438,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "90560007",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 440674,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "230265002",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 4043241,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "444470001",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 40479768,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "94260004",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 4311765,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "48333001",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 4168004,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "69896004",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 80809,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "95417003",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 4316217,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "1501000119109",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 43530685,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "15724005",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 4048695,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "1734006",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 4066995,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "254632001",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 4110591,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "36923009",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 4282096,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "45816000",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 198199,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "67811000119102",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 37395648,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "93761005",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 197500,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "97331000119101",
+      "source_vocabulary_id": "SYNTHEA_COND",
+      "target_concept_id": 45770830,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "310798",
       "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 19008572,
+      "target_concept_id": 19078106,
       "target_vocabulary_id": "RxNorm"
     },
     {
@@ -1200,435 +1380,9 @@
       "target_vocabulary_id": "RxNorm"
     },
     {
-      "source_code": "1094107",
-      "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 40236824,
-      "target_vocabulary_id": "RxNorm"
-    },
-    {
-      "source_code": "1190795",
-      "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 40243436,
-      "target_vocabulary_id": "RxNorm"
-    },
-    {
-      "source_code": "1367439",
-      "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 43012433,
-      "target_vocabulary_id": "RxNorm"
-    },
-    {
-      "source_code": "1534809",
-      "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 44816277,
-      "target_vocabulary_id": "RxNorm"
-    },
-    {
-      "source_code": "1605257",
-      "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 46221626,
-      "target_vocabulary_id": "RxNorm"
-    },
-    {
-      "source_code": "1660014",
-      "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 46275916,
-      "target_vocabulary_id": "RxNorm"
-    },
-    {
-      "source_code": "1719286",
-      "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 35603224,
-      "target_vocabulary_id": "RxNorm"
-    },
-    {
-      "source_code": "1732186",
-      "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 35605881,
-      "target_vocabulary_id": "RxNorm"
-    },
-    {
-      "source_code": "1734340",
-      "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 35606289,
-      "target_vocabulary_id": "RxNorm"
-    },
-    {
-      "source_code": "1734919",
-      "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 35606514,
-      "target_vocabulary_id": "RxNorm"
-    },
-    {
-      "source_code": "1736776",
-      "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 35603924,
-      "target_vocabulary_id": "RxNorm"
-    },
-    {
-      "source_code": "1736854",
-      "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 35604087,
-      "target_vocabulary_id": "RxNorm"
-    },
-    {
-      "source_code": "1790099",
-      "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 42629347,
-      "target_vocabulary_id": "RxNorm"
-    },
-    {
-      "source_code": "1803932",
-      "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 40220871,
-      "target_vocabulary_id": "RxNorm"
-    },
-    {
-      "source_code": "1804799",
-      "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 40220960,
-      "target_vocabulary_id": "RxNorm"
-    },
-    {
-      "source_code": "1856546",
-      "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 1718412,
-      "target_vocabulary_id": "RxNorm"
-    },
-    {
-      "source_code": "1860154",
-      "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 1718701,
-      "target_vocabulary_id": "RxNorm"
-    },
-    {
-      "source_code": "1860480",
-      "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 1718758,
-      "target_vocabulary_id": "RxNorm"
-    },
-    {
-      "source_code": "1870230",
-      "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 1594382,
-      "target_vocabulary_id": "RxNorm"
-    },
-    {
-      "source_code": "197361",
-      "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 1332419,
-      "target_vocabulary_id": "RxNorm"
-    },
-    {
-      "source_code": "197378",
-      "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 1150771,
-      "target_vocabulary_id": "RxNorm"
-    },
-    {
-      "source_code": "197591",
-      "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 723042,
-      "target_vocabulary_id": "RxNorm"
-    },
-    {
-      "source_code": "197604",
-      "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 19018935,
-      "target_vocabulary_id": "RxNorm"
-    },
-    {
-      "source_code": "198405",
-      "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 19019979,
-      "target_vocabulary_id": "RxNorm"
-    },
-    {
-      "source_code": "2001499",
-      "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 964261,
-      "target_vocabulary_id": "RxNorm"
-    },
-    {
-      "source_code": "204892",
-      "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 19028343,
-      "target_vocabulary_id": "RxNorm"
-    },
-    {
       "source_code": "205923",
       "source_vocabulary_id": "SYNTHEA_DRUG",
       "target_concept_id": 19030765,
-      "target_vocabulary_id": "RxNorm"
-    },
-    {
-      "source_code": "2123111",
-      "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 1511248,
-      "target_vocabulary_id": "RxNorm"
-    },
-    {
-      "source_code": "243670",
-      "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 19059056,
-      "target_vocabulary_id": "RxNorm"
-    },
-    {
-      "source_code": "259255",
-      "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 1545959,
-      "target_vocabulary_id": "RxNorm"
-    },
-    {
-      "source_code": "308182",
-      "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 19073183,
-      "target_vocabulary_id": "RxNorm"
-    },
-    {
-      "source_code": "308192",
-      "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 19073188,
-      "target_vocabulary_id": "RxNorm"
-    },
-    {
-      "source_code": "308971",
-      "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 19074679,
-      "target_vocabulary_id": "RxNorm"
-    },
-    {
-      "source_code": "309097",
-      "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 19075001,
-      "target_vocabulary_id": "RxNorm"
-    },
-    {
-      "source_code": "309362",
-      "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 19075601,
-      "target_vocabulary_id": "RxNorm"
-    },
-    {
-      "source_code": "310325",
-      "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 19077344,
-      "target_vocabulary_id": "RxNorm"
-    },
-    {
-      "source_code": "310436",
-      "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 19077572,
-      "target_vocabulary_id": "RxNorm"
-    },
-    {
-      "source_code": "310798",
-      "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 19078106,
-      "target_vocabulary_id": "RxNorm"
-    },
-    {
-      "source_code": "310965",
-      "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 19078461,
-      "target_vocabulary_id": "RxNorm"
-    },
-    {
-      "source_code": "311989",
-      "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 920300,
-      "target_vocabulary_id": "RxNorm"
-    },
-    {
-      "source_code": "311995",
-      "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 920334,
-      "target_vocabulary_id": "RxNorm"
-    },
-    {
-      "source_code": "312617",
-      "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 1551192,
-      "target_vocabulary_id": "RxNorm"
-    },
-    {
-      "source_code": "312961",
-      "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 1539411,
-      "target_vocabulary_id": "RxNorm"
-    },
-    {
-      "source_code": "313782",
-      "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 1127433,
-      "target_vocabulary_id": "RxNorm"
-    },
-    {
-      "source_code": "313820",
-      "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 19079924,
-      "target_vocabulary_id": "RxNorm"
-    },
-    {
-      "source_code": "313988",
-      "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 957136,
-      "target_vocabulary_id": "RxNorm"
-    },
-    {
-      "source_code": "314231",
-      "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 1539463,
-      "target_vocabulary_id": "RxNorm"
-    },
-    {
-      "source_code": "389221",
-      "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 1519937,
-      "target_vocabulary_id": "RxNorm"
-    },
-    {
-      "source_code": "477045",
-      "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 19112599,
-      "target_vocabulary_id": "RxNorm"
-    },
-    {
-      "source_code": "562251",
-      "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 1713671,
-      "target_vocabulary_id": "RxNorm"
-    },
-    {
-      "source_code": "583214",
-      "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 1378388,
-      "target_vocabulary_id": "RxNorm"
-    },
-    {
-      "source_code": "665078",
-      "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 19125062,
-      "target_vocabulary_id": "RxNorm"
-    },
-    {
-      "source_code": "705129",
-      "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 19126352,
-      "target_vocabulary_id": "RxNorm"
-    },
-    {
-      "source_code": "748856",
-      "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 19127904,
-      "target_vocabulary_id": "RxNorm"
-    },
-    {
-      "source_code": "748879",
-      "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 19127918,
-      "target_vocabulary_id": "RxNorm"
-    },
-    {
-      "source_code": "748962",
-      "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 19127922,
-      "target_vocabulary_id": "RxNorm"
-    },
-    {
-      "source_code": "749762",
-      "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 19128009,
-      "target_vocabulary_id": "RxNorm"
-    },
-    {
-      "source_code": "749785",
-      "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 19128022,
-      "target_vocabulary_id": "RxNorm"
-    },
-    {
-      "source_code": "749882",
-      "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 19128065,
-      "target_vocabulary_id": "RxNorm"
-    },
-    {
-      "source_code": "751905",
-      "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 19128263,
-      "target_vocabulary_id": "RxNorm"
-    },
-    {
-      "source_code": "752899",
-      "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 1351705,
-      "target_vocabulary_id": "RxNorm"
-    },
-    {
-      "source_code": "757594",
-      "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 19129144,
-      "target_vocabulary_id": "RxNorm"
-    },
-    {
-      "source_code": "807283",
-      "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 19132304,
-      "target_vocabulary_id": "RxNorm"
-    },
-    {
-      "source_code": "831533",
-      "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 19133679,
-      "target_vocabulary_id": "RxNorm"
-    },
-    {
-      "source_code": "833036",
-      "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 19133768,
-      "target_vocabulary_id": "RxNorm"
-    },
-    {
-      "source_code": "834061",
-      "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 19133873,
-      "target_vocabulary_id": "RxNorm"
-    },
-    {
-      "source_code": "834102",
-      "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 19133905,
-      "target_vocabulary_id": "RxNorm"
-    },
-    {
-      "source_code": "834357",
-      "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 1310034,
-      "target_vocabulary_id": "RxNorm"
-    },
-    {
-      "source_code": "849574",
-      "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 1115171,
-      "target_vocabulary_id": "RxNorm"
-    },
-    {
-      "source_code": "855332",
-      "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 40163554,
-      "target_vocabulary_id": "RxNorm"
-    },
-    {
-      "source_code": "856987",
-      "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 40162606,
-      "target_vocabulary_id": "RxNorm"
-    },
-    {
-      "source_code": "857005",
-      "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 40162522,
       "target_vocabulary_id": "RxNorm"
     },
     {
@@ -1638,15 +1392,15 @@
       "target_vocabulary_id": "RxNorm"
     },
     {
-      "source_code": "861467",
+      "source_code": "314231",
       "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 40165015,
+      "target_concept_id": 1539463,
       "target_vocabulary_id": "RxNorm"
     },
     {
-      "source_code": "865098",
+      "source_code": "2123111",
       "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 40166274,
+      "target_concept_id": 1511248,
       "target_vocabulary_id": "RxNorm"
     },
     {
@@ -1656,9 +1410,21 @@
       "target_vocabulary_id": "RxNorm"
     },
     {
-      "source_code": "896209",
+      "source_code": "197604",
       "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 40169281,
+      "target_concept_id": 19018935,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "855332",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 40163554,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "705129",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 19126352,
       "target_vocabulary_id": "RxNorm"
     },
     {
@@ -1668,15 +1434,147 @@
       "target_vocabulary_id": "RxNorm"
     },
     {
-      "source_code": "904419",
+      "source_code": "312961",
       "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 40173590,
+      "target_concept_id": 1539411,
       "target_vocabulary_id": "RxNorm"
     },
     {
-      "source_code": "966222",
+      "source_code": "197361",
       "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 40174880,
+      "target_concept_id": 1332419,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "309362",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 19075601,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "313782",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 1127433,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "1736854",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 35604087,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "583214",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 1378388,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "896209",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 40169281,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "849574",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 1115171,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "562251",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 1713671,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "865098",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 40166274,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "310965",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 19078461,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "313820",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 19079924,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "1000126",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 40224805,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "1043400",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 40229134,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "198405",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 19019979,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "1049221",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 40231925,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "751905",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 19128263,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "1870230",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 1594382,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "748856",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 19127904,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "757594",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 19129144,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "308182",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 19073183,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "749762",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 19128009,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "748879",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 19127918,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "856987",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 40162606,
       "target_vocabulary_id": "RxNorm"
     },
     {
@@ -1686,21 +1584,645 @@
       "target_vocabulary_id": "RxNorm"
     },
     {
+      "source_code": "1860154",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 1718701,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "389221",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 1519937,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "748962",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 19127922,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "831533",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 19133679,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "1094107",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 40236824,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "311989",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 920300,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "834061",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 19133873,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "807283",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 19132304,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "834102",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 19133905,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "313988",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 957136,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "2001499",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 964261,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "1367439",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 43012433,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "1719286",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 35603224,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "904419",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 40173590,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "310325",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 19077344,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "861467",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 40165015,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "309097",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 19075001,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "665078",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 19125062,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
       "source_code": "997488",
       "source_vocabulary_id": "SYNTHEA_DRUG",
       "target_concept_id": 40223821,
       "target_vocabulary_id": "RxNorm"
     },
     {
-      "source_code": "10383002",
+      "source_code": "1790099",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 42629347,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "1734340",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 35606289,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "1049630",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 40232448,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "1534809",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 44816277,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "1804799",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 40220960,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "308192",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 19073188,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "1860480",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 1718758,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "752899",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 1351705,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "1732186",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 35605881,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "197591",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 723042,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "857005",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 40162522,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "106258",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 19008572,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "204892",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 19028343,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "308971",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 19074679,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "312617",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 1551192,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "1736776",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 35603924,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "1803932",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 40220871,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "243670",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 19059056,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "310436",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 19077572,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "833036",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 19133768,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "1190795",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 40243436,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "1660014",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 46275916,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "1734919",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 35606514,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "1856546",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 1718412,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "834357",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 1310034,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "477045",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 19112599,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "749785",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 19128022,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "1605257",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 46221626,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "197378",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 1150771,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "749882",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 19128065,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "311995",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 920334,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "1014676",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 40228230,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "259255",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 1545959,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "966222",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 40174880,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "141918",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 1150837,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "1359133",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 42902245,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "310385",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 19077463,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "1599803",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 45892894,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "198031",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 19019308,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "198240",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 19019851,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "996740",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 40222846,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "311372",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 1107882,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "1091392",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 40236446,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "198014",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 19019273,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "313185",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 836659,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "997501",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 40223834,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "1100184",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 40239151,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "309045",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 19074843,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "312938",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 739207,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "608139",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 19123231,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "105078",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 19006318,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "105585",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 19007332,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "1114085",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 40241455,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "1363309",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 43012036,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "1601380",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 45892078,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "197319",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 1167323,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "789980",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 19129655,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "856980",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 40162603,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "997223",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 40223768,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "1014678",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 40228214,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "1650142",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 46233710,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "1652673",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 46233988,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "1873983",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 1592922,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "1940648",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 793851,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "197541",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 1101556,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "2119714",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 1366764,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "241834",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 19010522,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "309043",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 19074841,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "310261",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 19077218,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "483438",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 734356,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "727762",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 1304048,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "430193006",
       "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 4015590,
+      "target_concept_id": 4326177,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "265764009",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4146536,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "225158009",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4075363,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "274804006",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4168236,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "180256009",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4107731,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "76601001",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4295880,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "180325003",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4078793,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "5880005",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4240345,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "703423002",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 45766298,
       "target_vocabulary_id": "SNOMED"
     },
     {
       "source_code": "104091002",
       "source_vocabulary_id": "SYNTHEA_PROC",
       "target_concept_id": 4015052,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "73761001",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4249893,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "169230002",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4060626,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "252160004",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4091461,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "171207006",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4064377,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "90226004",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4234541,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "398171003",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4134565,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "117015009",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4024958,
       "target_vocabulary_id": "SNOMED"
     },
     {
@@ -1716,75 +2238,9 @@
       "target_vocabulary_id": "SNOMED"
     },
     {
-      "source_code": "104435004",
-      "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 4018619,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "108290001",
-      "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 4029715,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "11466000",
-      "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 4015701,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
       "source_code": "117010004",
       "source_vocabulary_id": "SYNTHEA_PROC",
       "target_concept_id": 4024509,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "117015009",
-      "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 4024958,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "118001005",
-      "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 4304821,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "1225002",
-      "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 4047491,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "122548005",
-      "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 4047494,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "127783003",
-      "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 4133840,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "14768001",
-      "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 4033233,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "15081005",
-      "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 4035793,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "162676008",
-      "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 4037675,
       "target_vocabulary_id": "SNOMED"
     },
     {
@@ -1794,165 +2250,9 @@
       "target_vocabulary_id": "SNOMED"
     },
     {
-      "source_code": "168594001",
-      "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 4058899,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "169230002",
-      "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 4060626,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "169553002",
-      "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 4059978,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "169673001",
-      "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 4060266,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "171207006",
-      "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 4064377,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "171231001",
-      "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 4062501,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "180256009",
-      "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 4107731,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "180325003",
-      "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 4078793,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "18286008",
-      "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 4057420,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "18946005",
-      "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 4078199,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "19490002",
-      "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 4024289,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "225158009",
-      "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 4075363,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "228557008",
-      "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 4043071,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "232717009",
-      "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 4336464,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "23426006",
-      "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 4052083,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "236974004",
-      "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 4128031,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "237001001",
-      "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 4127260,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "252160004",
-      "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 4091461,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "265764009",
-      "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 4146536,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "268556000",
-      "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 4149386,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
       "source_code": "269828009",
       "source_vocabulary_id": "SYNTHEA_PROC",
       "target_concept_id": 4151408,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "269911007",
-      "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 4151422,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "271442007",
-      "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 4150653,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "274031008",
-      "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 4166761,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "274474001",
-      "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 4170947,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "274804006",
-      "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 4168236,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "275833003",
-      "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 4078285,
       "target_vocabulary_id": "SNOMED"
     },
     {
@@ -1962,57 +2262,9 @@
       "target_vocabulary_id": "SNOMED"
     },
     {
-      "source_code": "287664005",
-      "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 4117038,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "288086009",
-      "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 4125906,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "301807007",
-      "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 4199276,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "305428000",
-      "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 4139064,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
       "source_code": "310861008",
       "source_vocabulary_id": "SYNTHEA_PROC",
       "target_concept_id": 4149631,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "311791003",
-      "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 4210433,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "31208007",
-      "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 4150970,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "312681000",
-      "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 4195803,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "313191000",
-      "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 4197460,
       "target_vocabulary_id": "SNOMED"
     },
     {
@@ -2022,129 +2274,9 @@
       "target_vocabulary_id": "SNOMED"
     },
     {
-      "source_code": "33195004",
-      "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 4141448,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "35025007",
-      "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 4146053,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "367336001",
-      "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 4273629,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "384700001",
-      "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 4293740,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "385798007",
-      "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 4301466,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "386394001",
-      "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 4302270,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
       "source_code": "395123002",
       "source_vocabulary_id": "SYNTHEA_PROC",
       "target_concept_id": 4191851,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "395142003",
-      "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 4191853,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "398171003",
-      "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 4134565,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "399014008",
-      "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 4163708,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "399208008",
-      "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 4058286,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "40701008",
-      "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 4181730,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "410006001",
-      "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 4254766,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "415070008",
-      "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 4216130,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "415300000",
-      "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 4187458,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "418891003",
-      "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 4302356,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "430193006",
-      "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 4326177,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "43075005",
-      "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 4181781,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "433112001",
-      "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 4202451,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "433114000",
-      "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 4161390,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "434363004",
-      "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 4200764,
       "target_vocabulary_id": "SNOMED"
     },
     {
@@ -2160,45 +2292,75 @@
       "target_vocabulary_id": "SNOMED"
     },
     {
-      "source_code": "447365002",
-      "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 40492359,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "46706006",
-      "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 4186930,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
       "source_code": "47758006",
       "source_vocabulary_id": "SYNTHEA_PROC",
       "target_concept_id": 4168615,
       "target_vocabulary_id": "SNOMED"
     },
     {
-      "source_code": "51116004",
+      "source_code": "271442007",
       "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 4199458,
+      "target_concept_id": 4150653,
       "target_vocabulary_id": "SNOMED"
     },
     {
-      "source_code": "54550000",
+      "source_code": "275833003",
       "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 4181917,
+      "target_concept_id": 4078285,
       "target_vocabulary_id": "SNOMED"
     },
     {
-      "source_code": "5880005",
+      "source_code": "268556000",
       "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 4240345,
+      "target_concept_id": 4149386,
       "target_vocabulary_id": "SNOMED"
     },
     {
-      "source_code": "60027007",
+      "source_code": "399014008",
       "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 4243062,
+      "target_concept_id": 4163708,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "23426006",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4052083,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "127783003",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4133840,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "118001005",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4304821,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "18286008",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4057420,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "228557008",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4043071,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "399208008",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4058286,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "288086009",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4125906,
       "target_vocabulary_id": "SNOMED"
     },
     {
@@ -2208,45 +2370,9 @@
       "target_vocabulary_id": "SNOMED"
     },
     {
-      "source_code": "65546002",
+      "source_code": "410006001",
       "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 4276519,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "65575008",
-      "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 4278515,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "68254000",
-      "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 4238715,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "698354004",
-      "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 44784284,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "699253003",
-      "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 44783196,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "703423002",
-      "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 45766298,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "714812005",
-      "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 37018340,
+      "target_concept_id": 4254766,
       "target_vocabulary_id": "SNOMED"
     },
     {
@@ -2256,21 +2382,129 @@
       "target_vocabulary_id": "SNOMED"
     },
     {
-      "source_code": "73761001",
+      "source_code": "274474001",
       "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 4249893,
+      "target_concept_id": 4170947,
       "target_vocabulary_id": "SNOMED"
     },
     {
-      "source_code": "74016001",
+      "source_code": "35025007",
       "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 4252419,
+      "target_concept_id": 4146053,
       "target_vocabulary_id": "SNOMED"
     },
     {
-      "source_code": "76601001",
+      "source_code": "51116004",
       "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 4295880,
+      "target_concept_id": 4199458,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "169553002",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4059978,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "269911007",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4151422,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "15081005",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4035793,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "312681000",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4195803,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "33195004",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4141448,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "10383002",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4015590,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "367336001",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4273629,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "386394001",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4302270,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "714812005",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 37018340,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "65546002",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4276519,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "46706006",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4186930,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "68254000",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4238715,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "311791003",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4210433,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "14768001",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4033233,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "162676008",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4037675,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "415300000",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4187458,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "395142003",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4191853,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "274031008",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4166761,
       "target_vocabulary_id": "SNOMED"
     },
     {
@@ -2280,9 +2514,159 @@
       "target_vocabulary_id": "SNOMED"
     },
     {
-      "source_code": "90226004",
+      "source_code": "40701008",
       "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 4234541,
+      "target_concept_id": 4181730,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "301807007",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4199276,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "18946005",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4078199,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "104435004",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4018619,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "1225002",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4047491,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "11466000",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4015701,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "169673001",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4060266,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "31208007",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4150970,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "60027007",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4243062,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "384700001",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4293740,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "65575008",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4278515,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "305428000",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4139064,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "108290001",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4029715,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "385798007",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4301466,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "54550000",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4181917,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "19490002",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4024289,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "237001001",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4127260,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "433112001",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4202451,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "74016001",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4252419,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "168594001",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4058899,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "287664005",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4117038,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "232717009",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4336464,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "415070008",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4216130,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "699253003",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 44783196,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "313191000",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4197460,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "236974004",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4128031,
       "target_vocabulary_id": "SNOMED"
     },
     {
@@ -2292,69 +2676,285 @@
       "target_vocabulary_id": "SNOMED"
     },
     {
-      "source_code": "10230-1",
+      "source_code": "447365002",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 40492359,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "418891003",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4302356,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "698354004",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 44784284,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "171231001",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4062501,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "43075005",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4181781,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "122548005",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4047494,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "433114000",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4161390,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "434363004",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4200764,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "183856001",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4085017,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "268425006",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4145310,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "80146002",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4094856,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "1571000087109",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 42535066,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "445912000",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 40493226,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "112001000119100",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 43021839,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "112790001",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4010253,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "180207008",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4108705,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "236931002",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4127235,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "241055006",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4081880,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "392021009",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4213045,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "76164006",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4294513,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "91602002",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4240305,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "22523008",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4330583,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "24623002",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4077697,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "432231006",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4331248,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "69031006",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4286804,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "241615005",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4082984,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "234262008",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4120961,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "396487001",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4263386,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "443497002",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 40481912,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "88039007",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4337138,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "167995008",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4055982,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "173160006",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4068785,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "177157003",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4073422,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "387685009",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4301346,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "43060002",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4181778,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "112011000119102",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 43020419,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "305433001",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4139065,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "387607004",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4306061,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "72514-3",
       "source_vocabulary_id": "SYNTHEA_MEAS",
-      "target_concept_id": 3027172,
+      "target_concept_id": 43055141,
       "target_vocabulary_id": "LOINC"
     },
     {
-      "source_code": "10834-0",
+      "source_code": "8462-4",
       "source_vocabulary_id": "SYNTHEA_MEAS",
-      "target_concept_id": 3027970,
+      "target_concept_id": 3012888,
       "target_vocabulary_id": "LOINC"
     },
     {
-      "source_code": "14959-1",
+      "source_code": "8480-6",
       "source_vocabulary_id": "SYNTHEA_MEAS",
-      "target_concept_id": 3001802,
+      "target_concept_id": 3004249,
       "target_vocabulary_id": "LOINC"
     },
     {
-      "source_code": "1742-6",
+      "source_code": "29463-7",
       "source_vocabulary_id": "SYNTHEA_MEAS",
-      "target_concept_id": 3006923,
+      "target_concept_id": 3025315,
       "target_vocabulary_id": "LOINC"
     },
     {
-      "source_code": "1751-7",
+      "source_code": "72166-2",
       "source_vocabulary_id": "SYNTHEA_MEAS",
-      "target_concept_id": 3024561,
+      "target_concept_id": 43054909,
       "target_vocabulary_id": "LOINC"
     },
     {
-      "source_code": "18262-6",
+      "source_code": "8302-2",
       "source_vocabulary_id": "SYNTHEA_MEAS",
-      "target_concept_id": 3009966,
+      "target_concept_id": 3036277,
       "target_vocabulary_id": "LOINC"
     },
     {
-      "source_code": "1920-8",
+      "source_code": "8867-4",
       "source_vocabulary_id": "SYNTHEA_MEAS",
-      "target_concept_id": 3013721,
+      "target_concept_id": 3027018,
       "target_vocabulary_id": "LOINC"
     },
     {
-      "source_code": "1975-2",
+      "source_code": "9279-1",
       "source_vocabulary_id": "SYNTHEA_MEAS",
-      "target_concept_id": 3024128,
+      "target_concept_id": 3024171,
       "target_vocabulary_id": "LOINC"
     },
     {
-      "source_code": "19926-5",
+      "source_code": "39156-5",
       "source_vocabulary_id": "SYNTHEA_MEAS",
-      "target_concept_id": 3011505,
-      "target_vocabulary_id": "LOINC"
-    },
-    {
-      "source_code": "20454-5",
-      "source_vocabulary_id": "SYNTHEA_MEAS",
-      "target_concept_id": 3014051,
-      "target_vocabulary_id": "LOINC"
-    },
-    {
-      "source_code": "20505-4",
-      "source_vocabulary_id": "SYNTHEA_MEAS",
-      "target_concept_id": 3006513,
+      "target_concept_id": 3038553,
       "target_vocabulary_id": "LOINC"
     },
     {
@@ -2364,15 +2964,51 @@
       "target_vocabulary_id": "LOINC"
     },
     {
-      "source_code": "20570-8",
-      "source_vocabulary_id": "SYNTHEA_MEAS",
-      "target_concept_id": 3009542,
-      "target_vocabulary_id": "LOINC"
-    },
-    {
       "source_code": "2069-3",
       "source_vocabulary_id": "SYNTHEA_MEAS",
       "target_concept_id": 3018572,
+      "target_vocabulary_id": "LOINC"
+    },
+    {
+      "source_code": "2339-0",
+      "source_vocabulary_id": "SYNTHEA_MEAS",
+      "target_concept_id": 3000483,
+      "target_vocabulary_id": "LOINC"
+    },
+    {
+      "source_code": "2947-0",
+      "source_vocabulary_id": "SYNTHEA_MEAS",
+      "target_concept_id": 3000285,
+      "target_vocabulary_id": "LOINC"
+    },
+    {
+      "source_code": "38483-4",
+      "source_vocabulary_id": "SYNTHEA_MEAS",
+      "target_concept_id": 3051825,
+      "target_vocabulary_id": "LOINC"
+    },
+    {
+      "source_code": "49765-1",
+      "source_vocabulary_id": "SYNTHEA_MEAS",
+      "target_concept_id": 3032503,
+      "target_vocabulary_id": "LOINC"
+    },
+    {
+      "source_code": "6298-4",
+      "source_vocabulary_id": "SYNTHEA_MEAS",
+      "target_concept_id": 3005456,
+      "target_vocabulary_id": "LOINC"
+    },
+    {
+      "source_code": "6299-2",
+      "source_vocabulary_id": "SYNTHEA_MEAS",
+      "target_concept_id": 3004295,
+      "target_vocabulary_id": "LOINC"
+    },
+    {
+      "source_code": "18262-6",
+      "source_vocabulary_id": "SYNTHEA_MEAS",
+      "target_concept_id": 3009966,
       "target_vocabulary_id": "LOINC"
     },
     {
@@ -2388,39 +3024,177 @@
       "target_vocabulary_id": "LOINC"
     },
     {
+      "source_code": "2571-8",
+      "source_vocabulary_id": "SYNTHEA_MEAS",
+      "target_concept_id": 3022192,
+      "target_vocabulary_id": "LOINC"
+    },
+    {
+      "source_code": "4548-4",
+      "source_vocabulary_id": "SYNTHEA_MEAS",
+      "target_concept_id": 3004410,
+      "target_vocabulary_id": "LOINC"
+    },
+    {
+      "source_code": "74006-8",
+      "source_vocabulary_id": "SYNTHEA_MEAS",
+      "target_concept_id": 44786664,
+      "target_vocabulary_id": "LOINC"
+    },
+    {
+      "source_code": "59576-9",
+      "source_vocabulary_id": "SYNTHEA_MEAS",
+      "target_concept_id": 40762638,
+      "target_vocabulary_id": "LOINC"
+    },
+    {
+      "source_code": "718-7",
+      "source_vocabulary_id": "SYNTHEA_MEAS",
+      "target_concept_id": 3000963,
+      "target_vocabulary_id": "LOINC"
+    },
+    {
       "source_code": "21000-5",
       "source_vocabulary_id": "SYNTHEA_MEAS",
       "target_concept_id": 3015182,
       "target_vocabulary_id": "LOINC"
     },
     {
-      "source_code": "21905-5",
+      "source_code": "32207-3",
       "source_vocabulary_id": "SYNTHEA_MEAS",
-      "target_concept_id": 3008841,
+      "target_concept_id": 3002736,
       "target_vocabulary_id": "LOINC"
     },
     {
-      "source_code": "21906-3",
+      "source_code": "32623-1",
       "source_vocabulary_id": "SYNTHEA_MEAS",
-      "target_concept_id": 3007727,
+      "target_concept_id": 3043111,
       "target_vocabulary_id": "LOINC"
     },
     {
-      "source_code": "21907-1",
+      "source_code": "6690-2",
       "source_vocabulary_id": "SYNTHEA_MEAS",
-      "target_concept_id": 3006575,
+      "target_concept_id": 3000905,
       "target_vocabulary_id": "LOINC"
     },
     {
-      "source_code": "21908-9",
+      "source_code": "777-3",
       "source_vocabulary_id": "SYNTHEA_MEAS",
-      "target_concept_id": 3022698,
+      "target_concept_id": 3024929,
       "target_vocabulary_id": "LOINC"
     },
     {
-      "source_code": "2339-0",
+      "source_code": "785-6",
       "source_vocabulary_id": "SYNTHEA_MEAS",
-      "target_concept_id": 3000483,
+      "target_concept_id": 3012030,
+      "target_vocabulary_id": "LOINC"
+    },
+    {
+      "source_code": "786-4",
+      "source_vocabulary_id": "SYNTHEA_MEAS",
+      "target_concept_id": 3009744,
+      "target_vocabulary_id": "LOINC"
+    },
+    {
+      "source_code": "787-2",
+      "source_vocabulary_id": "SYNTHEA_MEAS",
+      "target_concept_id": 3023599,
+      "target_vocabulary_id": "LOINC"
+    },
+    {
+      "source_code": "789-8",
+      "source_vocabulary_id": "SYNTHEA_MEAS",
+      "target_concept_id": 3020416,
+      "target_vocabulary_id": "LOINC"
+    },
+    {
+      "source_code": "4544-3",
+      "source_vocabulary_id": "SYNTHEA_MEAS",
+      "target_concept_id": 3023314,
+      "target_vocabulary_id": "LOINC"
+    },
+    {
+      "source_code": "14959-1",
+      "source_vocabulary_id": "SYNTHEA_MEAS",
+      "target_concept_id": 3001802,
+      "target_vocabulary_id": "LOINC"
+    },
+    {
+      "source_code": "10834-0",
+      "source_vocabulary_id": "SYNTHEA_MEAS",
+      "target_concept_id": 3027970,
+      "target_vocabulary_id": "LOINC"
+    },
+    {
+      "source_code": "1742-6",
+      "source_vocabulary_id": "SYNTHEA_MEAS",
+      "target_concept_id": 3006923,
+      "target_vocabulary_id": "LOINC"
+    },
+    {
+      "source_code": "1751-7",
+      "source_vocabulary_id": "SYNTHEA_MEAS",
+      "target_concept_id": 3024561,
+      "target_vocabulary_id": "LOINC"
+    },
+    {
+      "source_code": "1920-8",
+      "source_vocabulary_id": "SYNTHEA_MEAS",
+      "target_concept_id": 3013721,
+      "target_vocabulary_id": "LOINC"
+    },
+    {
+      "source_code": "1975-2",
+      "source_vocabulary_id": "SYNTHEA_MEAS",
+      "target_concept_id": 3024128,
+      "target_vocabulary_id": "LOINC"
+    },
+    {
+      "source_code": "2885-2",
+      "source_vocabulary_id": "SYNTHEA_MEAS",
+      "target_concept_id": 3020630,
+      "target_vocabulary_id": "LOINC"
+    },
+    {
+      "source_code": "6768-6",
+      "source_vocabulary_id": "SYNTHEA_MEAS",
+      "target_concept_id": 3035995,
+      "target_vocabulary_id": "LOINC"
+    },
+    {
+      "source_code": "77606-2",
+      "source_vocabulary_id": "SYNTHEA_MEAS",
+      "target_concept_id": 46236327,
+      "target_vocabulary_id": "LOINC"
+    },
+    {
+      "source_code": "9843-4",
+      "source_vocabulary_id": "SYNTHEA_MEAS",
+      "target_concept_id": 3000053,
+      "target_vocabulary_id": "LOINC"
+    },
+    {
+      "source_code": "5767-9",
+      "source_vocabulary_id": "SYNTHEA_MEAS",
+      "target_concept_id": 3007876,
+      "target_vocabulary_id": "LOINC"
+    },
+    {
+      "source_code": "8310-5",
+      "source_vocabulary_id": "SYNTHEA_MEAS",
+      "target_concept_id": 3020891,
+      "target_vocabulary_id": "LOINC"
+    },
+    {
+      "source_code": "20454-5",
+      "source_vocabulary_id": "SYNTHEA_MEAS",
+      "target_concept_id": 3014051,
+      "target_vocabulary_id": "LOINC"
+    },
+    {
+      "source_code": "20505-4",
+      "source_vocabulary_id": "SYNTHEA_MEAS",
+      "target_concept_id": 3006513,
       "target_vocabulary_id": "LOINC"
     },
     {
@@ -2436,153 +3210,9 @@
       "target_vocabulary_id": "LOINC"
     },
     {
-      "source_code": "2571-8",
-      "source_vocabulary_id": "SYNTHEA_MEAS",
-      "target_concept_id": 3022192,
-      "target_vocabulary_id": "LOINC"
-    },
-    {
-      "source_code": "2708-6",
-      "source_vocabulary_id": "SYNTHEA_MEAS",
-      "target_concept_id": 3016502,
-      "target_vocabulary_id": "LOINC"
-    },
-    {
-      "source_code": "28245-9",
-      "source_vocabulary_id": "SYNTHEA_MEAS",
-      "target_concept_id": 3037141,
-      "target_vocabulary_id": "LOINC"
-    },
-    {
-      "source_code": "2857-1",
-      "source_vocabulary_id": "SYNTHEA_MEAS",
-      "target_concept_id": 3013603,
-      "target_vocabulary_id": "LOINC"
-    },
-    {
-      "source_code": "2885-2",
-      "source_vocabulary_id": "SYNTHEA_MEAS",
-      "target_concept_id": 3020630,
-      "target_vocabulary_id": "LOINC"
-    },
-    {
-      "source_code": "29463-7",
-      "source_vocabulary_id": "SYNTHEA_MEAS",
-      "target_concept_id": 3025315,
-      "target_vocabulary_id": "LOINC"
-    },
-    {
-      "source_code": "2947-0",
-      "source_vocabulary_id": "SYNTHEA_MEAS",
-      "target_concept_id": 3000285,
-      "target_vocabulary_id": "LOINC"
-    },
-    {
       "source_code": "32167-9",
       "source_vocabulary_id": "SYNTHEA_MEAS",
       "target_concept_id": 3008204,
-      "target_vocabulary_id": "LOINC"
-    },
-    {
-      "source_code": "32207-3",
-      "source_vocabulary_id": "SYNTHEA_MEAS",
-      "target_concept_id": 3002736,
-      "target_vocabulary_id": "LOINC"
-    },
-    {
-      "source_code": "32465-7",
-      "source_vocabulary_id": "SYNTHEA_MEAS",
-      "target_concept_id": 3014902,
-      "target_vocabulary_id": "LOINC"
-    },
-    {
-      "source_code": "32623-1",
-      "source_vocabulary_id": "SYNTHEA_MEAS",
-      "target_concept_id": 3043111,
-      "target_vocabulary_id": "LOINC"
-    },
-    {
-      "source_code": "33728-7",
-      "source_vocabulary_id": "SYNTHEA_MEAS",
-      "target_concept_id": 3046581,
-      "target_vocabulary_id": "LOINC"
-    },
-    {
-      "source_code": "33756-8",
-      "source_vocabulary_id": "SYNTHEA_MEAS",
-      "target_concept_id": 3030315,
-      "target_vocabulary_id": "LOINC"
-    },
-    {
-      "source_code": "33762-6",
-      "source_vocabulary_id": "SYNTHEA_MEAS",
-      "target_concept_id": 3029187,
-      "target_vocabulary_id": "LOINC"
-    },
-    {
-      "source_code": "38265-5",
-      "source_vocabulary_id": "SYNTHEA_MEAS",
-      "target_concept_id": 3049273,
-      "target_vocabulary_id": "LOINC"
-    },
-    {
-      "source_code": "38483-4",
-      "source_vocabulary_id": "SYNTHEA_MEAS",
-      "target_concept_id": 3051825,
-      "target_vocabulary_id": "LOINC"
-    },
-    {
-      "source_code": "39156-5",
-      "source_vocabulary_id": "SYNTHEA_MEAS",
-      "target_concept_id": 3038553,
-      "target_vocabulary_id": "LOINC"
-    },
-    {
-      "source_code": "44667-4",
-      "source_vocabulary_id": "SYNTHEA_MEAS",
-      "target_concept_id": 3046523,
-      "target_vocabulary_id": "LOINC"
-    },
-    {
-      "source_code": "4544-3",
-      "source_vocabulary_id": "SYNTHEA_MEAS",
-      "target_concept_id": 3023314,
-      "target_vocabulary_id": "LOINC"
-    },
-    {
-      "source_code": "4548-4",
-      "source_vocabulary_id": "SYNTHEA_MEAS",
-      "target_concept_id": 3004410,
-      "target_vocabulary_id": "LOINC"
-    },
-    {
-      "source_code": "46240-8",
-      "source_vocabulary_id": "SYNTHEA_MEAS",
-      "target_concept_id": 3051031,
-      "target_vocabulary_id": "LOINC"
-    },
-    {
-      "source_code": "46288-7",
-      "source_vocabulary_id": "SYNTHEA_MEAS",
-      "target_concept_id": 3051673,
-      "target_vocabulary_id": "LOINC"
-    },
-    {
-      "source_code": "49765-1",
-      "source_vocabulary_id": "SYNTHEA_MEAS",
-      "target_concept_id": 3032503,
-      "target_vocabulary_id": "LOINC"
-    },
-    {
-      "source_code": "55277-8",
-      "source_vocabulary_id": "SYNTHEA_MEAS",
-      "target_concept_id": 40758406,
-      "target_vocabulary_id": "LOINC"
-    },
-    {
-      "source_code": "5767-9",
-      "source_vocabulary_id": "SYNTHEA_MEAS",
-      "target_concept_id": 3007876,
       "target_vocabulary_id": "LOINC"
     },
     {
@@ -2595,12 +3225,6 @@
       "source_code": "5778-6",
       "source_vocabulary_id": "SYNTHEA_MEAS",
       "target_concept_id": 3027162,
-      "target_vocabulary_id": "LOINC"
-    },
-    {
-      "source_code": "57905-2",
-      "source_vocabulary_id": "SYNTHEA_MEAS",
-      "target_concept_id": 40761014,
       "target_vocabulary_id": "LOINC"
     },
     {
@@ -2652,15 +3276,75 @@
       "target_vocabulary_id": "LOINC"
     },
     {
-      "source_code": "59557-9",
+      "source_code": "19926-5",
       "source_vocabulary_id": "SYNTHEA_MEAS",
-      "target_concept_id": 40762619,
+      "target_concept_id": 3011505,
       "target_vocabulary_id": "LOINC"
     },
     {
-      "source_code": "59576-9",
+      "source_code": "10230-1",
       "source_vocabulary_id": "SYNTHEA_MEAS",
-      "target_concept_id": 40762638,
+      "target_concept_id": 3027172,
+      "target_vocabulary_id": "LOINC"
+    },
+    {
+      "source_code": "2857-1",
+      "source_vocabulary_id": "SYNTHEA_MEAS",
+      "target_concept_id": 3013603,
+      "target_vocabulary_id": "LOINC"
+    },
+    {
+      "source_code": "32465-7",
+      "source_vocabulary_id": "SYNTHEA_MEAS",
+      "target_concept_id": 3014902,
+      "target_vocabulary_id": "LOINC"
+    },
+    {
+      "source_code": "20570-8",
+      "source_vocabulary_id": "SYNTHEA_MEAS",
+      "target_concept_id": 3009542,
+      "target_vocabulary_id": "LOINC"
+    },
+    {
+      "source_code": "38265-5",
+      "source_vocabulary_id": "SYNTHEA_MEAS",
+      "target_concept_id": 3049273,
+      "target_vocabulary_id": "LOINC"
+    },
+    {
+      "source_code": "28245-9",
+      "source_vocabulary_id": "SYNTHEA_MEAS",
+      "target_concept_id": 3037141,
+      "target_vocabulary_id": "LOINC"
+    },
+    {
+      "source_code": "46240-8",
+      "source_vocabulary_id": "SYNTHEA_MEAS",
+      "target_concept_id": 3051031,
+      "target_vocabulary_id": "LOINC"
+    },
+    {
+      "source_code": "55277-8",
+      "source_vocabulary_id": "SYNTHEA_MEAS",
+      "target_concept_id": 40758406,
+      "target_vocabulary_id": "LOINC"
+    },
+    {
+      "source_code": "63513-6",
+      "source_vocabulary_id": "SYNTHEA_MEAS",
+      "target_concept_id": 40766240,
+      "target_vocabulary_id": "LOINC"
+    },
+    {
+      "source_code": "71802-3",
+      "source_vocabulary_id": "SYNTHEA_MEAS",
+      "target_concept_id": 42869557,
+      "target_vocabulary_id": "LOINC"
+    },
+    {
+      "source_code": "76690-7",
+      "source_vocabulary_id": "SYNTHEA_MEAS",
+      "target_concept_id": 46235214,
       "target_vocabulary_id": "LOINC"
     },
     {
@@ -2736,36 +3420,6 @@
       "target_vocabulary_id": "LOINC"
     },
     {
-      "source_code": "6298-4",
-      "source_vocabulary_id": "SYNTHEA_MEAS",
-      "target_concept_id": 3005456,
-      "target_vocabulary_id": "LOINC"
-    },
-    {
-      "source_code": "6299-2",
-      "source_vocabulary_id": "SYNTHEA_MEAS",
-      "target_concept_id": 3004295,
-      "target_vocabulary_id": "LOINC"
-    },
-    {
-      "source_code": "63513-6",
-      "source_vocabulary_id": "SYNTHEA_MEAS",
-      "target_concept_id": 40766240,
-      "target_vocabulary_id": "LOINC"
-    },
-    {
-      "source_code": "6690-2",
-      "source_vocabulary_id": "SYNTHEA_MEAS",
-      "target_concept_id": 3000905,
-      "target_vocabulary_id": "LOINC"
-    },
-    {
-      "source_code": "6768-6",
-      "source_vocabulary_id": "SYNTHEA_MEAS",
-      "target_concept_id": 3035995,
-      "target_vocabulary_id": "LOINC"
-    },
-    {
       "source_code": "6833-8",
       "source_vocabulary_id": "SYNTHEA_MEAS",
       "target_concept_id": 3023430,
@@ -2778,21 +3432,9 @@
       "target_vocabulary_id": "LOINC"
     },
     {
-      "source_code": "69453-9",
+      "source_code": "7258-7",
       "source_vocabulary_id": "SYNTHEA_MEAS",
-      "target_concept_id": 40771960,
-      "target_vocabulary_id": "LOINC"
-    },
-    {
-      "source_code": "718-7",
-      "source_vocabulary_id": "SYNTHEA_MEAS",
-      "target_concept_id": 3000963,
-      "target_vocabulary_id": "LOINC"
-    },
-    {
-      "source_code": "71802-3",
-      "source_vocabulary_id": "SYNTHEA_MEAS",
-      "target_concept_id": 42869557,
+      "target_concept_id": 3001488,
       "target_vocabulary_id": "LOINC"
     },
     {
@@ -2802,27 +3444,33 @@
       "target_vocabulary_id": "LOINC"
     },
     {
-      "source_code": "72166-2",
+      "source_code": "2708-6",
       "source_vocabulary_id": "SYNTHEA_MEAS",
-      "target_concept_id": 43054909,
+      "target_concept_id": 3016502,
       "target_vocabulary_id": "LOINC"
     },
     {
-      "source_code": "72514-3",
+      "source_code": "33756-8",
       "source_vocabulary_id": "SYNTHEA_MEAS",
-      "target_concept_id": 43055141,
+      "target_concept_id": 3030315,
       "target_vocabulary_id": "LOINC"
     },
     {
-      "source_code": "7258-7",
+      "source_code": "57905-2",
       "source_vocabulary_id": "SYNTHEA_MEAS",
-      "target_concept_id": 3001488,
+      "target_concept_id": 40761014,
       "target_vocabulary_id": "LOINC"
     },
     {
-      "source_code": "74006-8",
+      "source_code": "33762-6",
       "source_vocabulary_id": "SYNTHEA_MEAS",
-      "target_concept_id": 44786664,
+      "target_concept_id": 3029187,
+      "target_vocabulary_id": "LOINC"
+    },
+    {
+      "source_code": "88040-1",
+      "source_vocabulary_id": "SYNTHEA_MEAS",
+      "target_concept_id": 36305408,
       "target_vocabulary_id": "LOINC"
     },
     {
@@ -2832,69 +3480,45 @@
       "target_vocabulary_id": "LOINC"
     },
     {
-      "source_code": "76690-7",
+      "source_code": "46288-7",
       "source_vocabulary_id": "SYNTHEA_MEAS",
-      "target_concept_id": 46235214,
+      "target_concept_id": 3051673,
       "target_vocabulary_id": "LOINC"
     },
     {
-      "source_code": "77606-2",
+      "source_code": "21908-9",
       "source_vocabulary_id": "SYNTHEA_MEAS",
-      "target_concept_id": 46236327,
+      "target_concept_id": 3022698,
       "target_vocabulary_id": "LOINC"
     },
     {
-      "source_code": "777-3",
+      "source_code": "69453-9",
       "source_vocabulary_id": "SYNTHEA_MEAS",
-      "target_concept_id": 3024929,
+      "target_concept_id": 40771960,
       "target_vocabulary_id": "LOINC"
     },
     {
-      "source_code": "785-6",
+      "source_code": "21905-5",
       "source_vocabulary_id": "SYNTHEA_MEAS",
-      "target_concept_id": 3012030,
+      "target_concept_id": 3008841,
       "target_vocabulary_id": "LOINC"
     },
     {
-      "source_code": "786-4",
+      "source_code": "21906-3",
       "source_vocabulary_id": "SYNTHEA_MEAS",
-      "target_concept_id": 3009744,
+      "target_concept_id": 3007727,
       "target_vocabulary_id": "LOINC"
     },
     {
-      "source_code": "787-2",
+      "source_code": "21907-1",
       "source_vocabulary_id": "SYNTHEA_MEAS",
-      "target_concept_id": 3023599,
+      "target_concept_id": 3006575,
       "target_vocabulary_id": "LOINC"
     },
     {
-      "source_code": "789-8",
+      "source_code": "33728-7",
       "source_vocabulary_id": "SYNTHEA_MEAS",
-      "target_concept_id": 3020416,
-      "target_vocabulary_id": "LOINC"
-    },
-    {
-      "source_code": "8302-2",
-      "source_vocabulary_id": "SYNTHEA_MEAS",
-      "target_concept_id": 3036277,
-      "target_vocabulary_id": "LOINC"
-    },
-    {
-      "source_code": "8310-5",
-      "source_vocabulary_id": "SYNTHEA_MEAS",
-      "target_concept_id": 3020891,
-      "target_vocabulary_id": "LOINC"
-    },
-    {
-      "source_code": "8462-4",
-      "source_vocabulary_id": "SYNTHEA_MEAS",
-      "target_concept_id": 3012888,
-      "target_vocabulary_id": "LOINC"
-    },
-    {
-      "source_code": "8480-6",
-      "source_vocabulary_id": "SYNTHEA_MEAS",
-      "target_concept_id": 3004249,
+      "target_concept_id": 3046581,
       "target_vocabulary_id": "LOINC"
     },
     {
@@ -2922,27 +3546,87 @@
       "target_vocabulary_id": "LOINC"
     },
     {
-      "source_code": "88040-1",
+      "source_code": "44667-4",
       "source_vocabulary_id": "SYNTHEA_MEAS",
-      "target_concept_id": 36305408,
+      "target_concept_id": 3046523,
       "target_vocabulary_id": "LOINC"
     },
     {
-      "source_code": "8867-4",
+      "source_code": "59557-9",
       "source_vocabulary_id": "SYNTHEA_MEAS",
-      "target_concept_id": 3027018,
+      "target_concept_id": 40762619,
       "target_vocabulary_id": "LOINC"
     },
     {
-      "source_code": "9279-1",
+      "source_code": "3016-3",
       "source_vocabulary_id": "SYNTHEA_MEAS",
-      "target_concept_id": 3024171,
+      "target_concept_id": 3009201,
       "target_vocabulary_id": "LOINC"
     },
     {
-      "source_code": "9843-4",
+      "source_code": "3024-7",
       "source_vocabulary_id": "SYNTHEA_MEAS",
-      "target_concept_id": 3000053,
+      "target_concept_id": 3008598,
+      "target_vocabulary_id": "LOINC"
+    },
+    {
+      "source_code": "66519-0",
+      "source_vocabulary_id": "SYNTHEA_MEAS",
+      "target_concept_id": 40769179,
+      "target_vocabulary_id": "LOINC"
+    },
+    {
+      "source_code": "66524-0",
+      "source_vocabulary_id": "SYNTHEA_MEAS",
+      "target_concept_id": 40769184,
+      "target_vocabulary_id": "LOINC"
+    },
+    {
+      "source_code": "66529-9",
+      "source_vocabulary_id": "SYNTHEA_MEAS",
+      "target_concept_id": 40769189,
+      "target_vocabulary_id": "LOINC"
+    },
+    {
+      "source_code": "66534-9",
+      "source_vocabulary_id": "SYNTHEA_MEAS",
+      "target_concept_id": 40769194,
+      "target_vocabulary_id": "LOINC"
+    },
+    {
+      "source_code": "85352-3",
+      "source_vocabulary_id": "SYNTHEA_MEAS",
+      "target_concept_id": 36203183,
+      "target_vocabulary_id": "LOINC"
+    },
+    {
+      "source_code": "85343-2",
+      "source_vocabulary_id": "SYNTHEA_MEAS",
+      "target_concept_id": 36203174,
+      "target_vocabulary_id": "LOINC"
+    },
+    {
+      "source_code": "10480-2",
+      "source_vocabulary_id": "SYNTHEA_MEAS",
+      "target_concept_id": 3000481,
+      "target_vocabulary_id": "LOINC"
+    },
+    {
+      "source_code": "85344-0",
+      "source_vocabulary_id": "SYNTHEA_MEAS",
+      "target_concept_id": 36203175,
+      "target_vocabulary_id": "LOINC"
+    },
+    {
+      "source_code": "21924-6",
+      "source_vocabulary_id": "SYNTHEA_MEAS",
+      "target_concept_id": 3024717,
+      "target_vocabulary_id": "LOINC"
+    },
+    {
+      "source_code": "417181009",
+      "source_vocabulary_id": "SYNTHEA_MEAS",
+      "target_concept_id": 3000481,
       "target_vocabulary_id": "LOINC"
     },
     {

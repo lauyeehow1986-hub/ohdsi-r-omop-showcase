@@ -43,7 +43,7 @@ drift_parts <- list()
 domain_map_stats <- list()
 
 for (sv in names(term_files)) {
-  tf <- utils::read.csv(file.path(s2_dir, term_files[[sv]]), stringsAsFactors = FALSE)
+  tf <- utils::read.csv(file.path(s2_dir, term_files[[sv]]), colClasses = c(source_code = "character"), stringsAsFactors = FALSE)
   res <- usg_map_terms(tf, index = idx, profile = prof_sg, top_k = 5L)
   mdf <- res$mappings
   app_codes <- mdf$source_code[!is.na(mdf$concept_id) & mdf$concept_id > 0 & mdf$match_score >= 0.70]
@@ -93,7 +93,7 @@ omophub_path <- file.path(s4_dir, "omophub_tier3_resolutions.csv")
 omophub_df <- data.frame()
 omophub_resolved <- data.frame()
 if (file.exists(omophub_path)) {
-  omophub_df <- utils::read.csv(omophub_path, stringsAsFactors = FALSE)
+  omophub_df <- utils::read.csv(omophub_path, colClasses = c(source_code = "character"), stringsAsFactors = FALSE)
   # Remove any offline rows superseded or explicitly rejected by Tier-3 / Clinician HITL review
   override_keys <- paste(omophub_df$source_vocabulary_id, omophub_df$source_code, sep = "||")
   stcm_keys <- paste(stcm_all$source_vocabulary_id, stcm_all$source_code, sep = "||")
@@ -211,7 +211,7 @@ names(raw_to_stitched) <- c("visit_id_raw", "visit_occurrence_id")
 
 v_lookup <- vault[, c("source_patient_id", "person_id")]
 
-cond_raw <- utils::read.csv(file.path(synthea_dir, "conditions.csv"), stringsAsFactors = FALSE)
+cond_raw <- utils::read.csv(file.path(synthea_dir, "conditions.csv"), colClasses = c(CODE = "character"), stringsAsFactors = FALSE)
 cond_raw <- merge(cond_raw, v_lookup, by.x = "PATIENT", by.y = "source_patient_id")
 cond_raw <- merge(cond_raw, enc_xwalk, by = "ENCOUNTER", all.x = TRUE)
 cond_clean <- data.frame(
@@ -223,7 +223,7 @@ cond_clean <- data.frame(
   stringsAsFactors = FALSE
 )
 
-proc_raw <- utils::read.csv(file.path(synthea_dir, "procedures.csv"), stringsAsFactors = FALSE)
+proc_raw <- utils::read.csv(file.path(synthea_dir, "procedures.csv"), colClasses = c(CODE = "character"), stringsAsFactors = FALSE)
 proc_raw <- merge(proc_raw, v_lookup, by.x = "PATIENT", by.y = "source_patient_id")
 proc_raw <- merge(proc_raw, enc_xwalk, by = "ENCOUNTER", all.x = TRUE)
 proc_clean <- data.frame(
@@ -234,7 +234,7 @@ proc_clean <- data.frame(
   stringsAsFactors = FALSE
 )
 
-img_raw <- utils::read.csv(file.path(synthea_dir, "imaging_studies.csv"), stringsAsFactors = FALSE)
+img_raw <- utils::read.csv(file.path(synthea_dir, "imaging_studies.csv"), colClasses = c(MODALITY_CODE = "character"), stringsAsFactors = FALSE)
 img_raw <- merge(img_raw, v_lookup, by.x = "PATIENT", by.y = "source_patient_id")
 img_raw <- merge(img_raw, enc_xwalk, by = "ENCOUNTER", all.x = TRUE)
 img_clean <- data.frame(
@@ -248,7 +248,7 @@ img_clean <- data.frame(
 )
 
 # Attach stitched visit_occurrence_id to Stage 3 MCP-cleaned drug & measurement CSVs
-med_mcp <- utils::read.csv(file.path(s3_dir, "staging_medications_clean.csv"), stringsAsFactors = FALSE)
+med_mcp <- utils::read.csv(file.path(s3_dir, "staging_medications_clean.csv"), colClasses = c(source_code = "character"), stringsAsFactors = FALSE)
 med_mcp <- merge(med_mcp, raw_to_stitched, by = "visit_id_raw", all.x = TRUE)
 med_clean <- data.frame(
   person_id = med_mcp$person_id,
@@ -259,7 +259,7 @@ med_clean <- data.frame(
   stringsAsFactors = FALSE
 )
 
-obs_mcp <- utils::read.csv(file.path(s3_dir, "staging_observations_clean.csv"), stringsAsFactors = FALSE)
+obs_mcp <- utils::read.csv(file.path(s3_dir, "staging_observations_clean.csv"), colClasses = c(source_code = "character"), stringsAsFactors = FALSE)
 obs_mcp <- merge(obs_mcp, raw_to_stitched, by = "visit_id_raw", all.x = TRUE)
 obs_clean <- data.frame(
   person_id = obs_mcp$person_id,
@@ -682,7 +682,7 @@ metrics_all <- list(
   stage4_baseline_row_coverage = data.frame(
     table_name = c("condition_occurrence", "drug_exposure", "procedure_occurrence", "measurement", "image_occurrence"),
     n_rows = c(8377L, 42937L, 34981L, 299133L, 855L),
-    mapped_rows_offline = c(7896L, 34937L, 33480L, 264575L, 328L),
+    mapped_rows_offline = c(8060L, 35056L, 33618L, 264625L, 328L),
     stringsAsFactors = FALSE
   ),
   stage5_visit_stitching = achilles_summary$visit_stitching,

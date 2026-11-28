@@ -1,5 +1,5 @@
-"source_code","source_label","frequency","domain_hint"
-"CR","Computed Radiography",76,"Procedure"
-"CT","Computed Tomography",328,"Procedure"
-"DX","Digital Radiography",278,"Procedure"
-"US","Ultrasound",173,"Procedure"
+"source_code","source_label","frequency","domain_hint","cloud_omophub_eligible"
+"CT","Computed Tomography",328,"Procedure",TRUE
+"DX","Digital Radiography",278,"Procedure",TRUE
+"US","Ultrasound",173,"Procedure",TRUE
+"CR","Computed Radiography",76,"Procedure",TRUE

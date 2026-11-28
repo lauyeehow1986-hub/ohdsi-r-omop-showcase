@@ -29,22 +29,22 @@
     {
       "table_name": "condition_occurrence",
       "n_rows": 8377,
-      "mapped_rows": 8213
+      "mapped_rows": 8377
     },
     {
       "table_name": "drug_exposure",
       "n_rows": 42937,
-      "mapped_rows": 42818
+      "mapped_rows": 42937
     },
     {
       "table_name": "procedure_occurrence",
       "n_rows": 34981,
-      "mapped_rows": 34515
+      "mapped_rows": 34981
     },
     {
       "table_name": "measurement",
       "n_rows": 299133,
-      "mapped_rows": 288983
+      "mapped_rows": 289033
     },
     {
       "table_name": "image_occurrence",

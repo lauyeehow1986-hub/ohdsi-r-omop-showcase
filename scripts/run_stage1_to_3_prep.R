@@ -69,7 +69,7 @@ enc_lookup <- enc_map[, c("Id", "visit_id_raw")]
 names(enc_lookup) <- c("ENCOUNTER", "visit_id_raw")
 
 # Stage 3 Pre-Staging CSVs (pseudonymized) for MCP clean_and_audit_clinical_csv
-meds <- utils::read.csv(file.path(synthea_dir, "medications.csv"), stringsAsFactors = FALSE)
+meds <- utils::read.csv(file.path(synthea_dir, "medications.csv"), colClasses = c(CODE = "character"), stringsAsFactors = FALSE)
 meds <- merge(meds, pts_st[, c("source_patient_id", "person_id", "birth_date", "death_date")],
               by.x = "PATIENT", by.y = "source_patient_id")
 meds <- merge(meds, enc_lookup, by = "ENCOUNTER", all.x = TRUE)
@@ -89,7 +89,7 @@ med_stage <- data.frame(
 )
 utils::write.csv(med_stage, file.path(s3_dir, "staging_medications.csv"), row.names = FALSE, na = "")
 
-obs <- utils::read.csv(file.path(synthea_dir, "observations.csv"), stringsAsFactors = FALSE)
+obs <- utils::read.csv(file.path(synthea_dir, "observations.csv"), colClasses = c(CODE = "character"), stringsAsFactors = FALSE)
 obs <- merge(obs, pts_st[, c("source_patient_id", "person_id", "birth_date", "death_date")],
              by.x = "PATIENT", by.y = "source_patient_id")
 obs <- merge(obs, enc_lookup, by = "ENCOUNTER", all.x = TRUE)
@@ -138,13 +138,23 @@ ext_specs <- list(
 )
 
 for (es in ext_specs) {
-  base_terms <- wr_extract_terms(rep_sg, table = es$table, code_field = es$code_field, domain_hint = es$domain)
-  raw_dict <- utils::read.csv(file.path(synthea_dir, paste0(es$table, ".csv")), stringsAsFactors = FALSE)[, c(es$code_field, es$label_field)]
-  raw_dict <- raw_dict[!duplicated(raw_dict[[es$code_field]]), , drop = FALSE]
+  # Two-Zone Enclave Architecture:
+  # - Shareable ScanReport.xlsx / scan_report.html / cloud OMOPHub stay min_cell_count = 10
+  # - Local air-gapped offline rusagi receives ALL codes (min_cell_count = 1) with character precision
+  raw_src <- utils::read.csv(file.path(synthea_dir, paste0(es$table, ".csv")),
+                             colClasses = stats::setNames("character", es$code_field),
+                             stringsAsFactors = FALSE)[, c(es$code_field, es$label_field)]
+  raw_src[[es$code_field]] <- trimws(as.character(raw_src[[es$code_field]]))
+  raw_src <- raw_src[!is.na(raw_src[[es$code_field]]) & nzchar(raw_src[[es$code_field]]), , drop = FALSE]
+  freq_tbl <- as.data.frame(table(source_code = raw_src[[es$code_field]]), stringsAsFactors = FALSE)
+  freq_tbl$frequency <- as.integer(freq_tbl$Freq)
+  raw_dict <- raw_src[!duplicated(raw_src[[es$code_field]]), , drop = FALSE]
   names(raw_dict) <- c("source_code", "label_text")
-  merged <- merge(base_terms[, c("source_code", "frequency", "domain_hint")], raw_dict, by = "source_code", all.x = TRUE)
+  merged <- merge(freq_tbl[, c("source_code", "frequency")], raw_dict, by = "source_code", all.x = TRUE)
   merged$source_label <- ifelse(!is.na(merged$label_text) & nzchar(trimws(merged$label_text)), merged$label_text, merged$source_code)
-  merged <- merged[, c("source_code", "source_label", "frequency", "domain_hint")]
+  merged$domain_hint <- es$domain
+  merged$cloud_omophub_eligible <- merged$frequency >= 10L
+  merged <- merged[order(-merged$frequency, merged$source_code), c("source_code", "source_label", "frequency", "domain_hint", "cloud_omophub_eligible"), drop = FALSE]
   utils::write.csv(merged, file.path(s2_dir, sprintf("terms_%s.csv", es$table)), row.names = FALSE, na = "")
 }
 t2_end <- proc.time()[["elapsed"]]

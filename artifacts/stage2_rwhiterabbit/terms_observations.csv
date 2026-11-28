@@ -1,114 +1,126 @@
-"source_code","source_label","frequency","domain_hint"
-"10230-1","Left ventricular Ejection fraction",226,"Measurement"
-"10834-0","Globulin [Mass/volume] in Serum by calculation",1927,"Measurement"
-"14959-1","Microalbumin Creatinine Ratio",2265,"Measurement"
-"1742-6","Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma",1927,"Measurement"
-"1751-7","Albumin [Mass/volume] in Serum or Plasma",1927,"Measurement"
-"18262-6","Low Density Lipoprotein Cholesterol",5264,"Measurement"
-"1920-8","Aspartate aminotransferase [Enzymatic activity/volume] in Serum or Plasma",1927,"Measurement"
-"1975-2","Bilirubin.total [Mass/volume] in Serum or Plasma",1927,"Measurement"
-"19926-5","FEV1/FVC",285,"Measurement"
-"20454-5","Protein [Presence] in Urine by Test strip",716,"Measurement"
-"20505-4","Bilirubin.total [Mass/volume] in Urine by Test strip",716,"Measurement"
-"20565-8","Carbon Dioxide",6515,"Measurement"
-"20570-8","Hematocrit [Volume Fraction] of Blood",87,"Measurement"
-"2069-3","Chloride",6515,"Measurement"
-"2085-9","High Density Lipoprotein Cholesterol",5264,"Measurement"
-"2093-3","Total Cholesterol",5264,"Measurement"
-"21000-5","Erythrocyte distribution width [Entitic volume] by Automated count",2639,"Measurement"
-"21905-5","Primary tumor.clinical [Class] Cancer",11,"Measurement"
-"21906-3","Regional lymph nodes.clinical [Class] Cancer",11,"Measurement"
-"21907-1","Distant metastases.clinical [Class] Cancer",11,"Measurement"
-"21908-9","Stage group.clinical Cancer",21,"Measurement"
-"2339-0","Glucose",6515,"Measurement"
-"2514-8","Ketones [Presence] in Urine by Test strip",716,"Measurement"
-"25428-4","Glucose [Presence] in Urine by Test strip",716,"Measurement"
-"2571-8","Triglycerides",5264,"Measurement"
-"2708-6","Oxygen saturation in Arterial blood",61,"Measurement"
-"28245-9","Abuse Status [OMAHA]",83,"Measurement"
-"2857-1","Prostate specific Ag [Mass/volume] in Serum or Plasma",135,"Measurement"
-"2885-2","Protein [Mass/volume] in Serum or Plasma",1927,"Measurement"
-"29463-7","Body Weight",12552,"Measurement"
-"2947-0","Sodium",6515,"Measurement"
-"32167-9","Clarity of Urine",716,"Measurement"
-"32207-3","Platelet distribution width [Entitic volume] in Blood by Automated count",2639,"Measurement"
-"32465-7","Physical findings of Prostate",135,"Measurement"
-"32623-1","Platelet mean volume [Entitic volume] in Blood by Automated count",2639,"Measurement"
-"33728-7","Size.maximum dimension in Tumor",11,"Measurement"
-"33756-8","Polyp size greatest dimension by CAP cancer protocols",61,"Measurement"
-"33762-6","NT-proBNP",57,"Measurement"
-"33914-3","Glomerular filtration rate/1.73 sq M.predicted",4210,"Measurement"
-"38265-5","DXA [T-score] Bone density",84,"Measurement"
-"38483-4","Creatinine",6515,"Measurement"
-"39156-5","Body Mass Index",11451,"Measurement"
-"44667-4","Site of distant metastasis in Breast tumor",10,"Measurement"
-"4544-3","Hematocrit [Volume Fraction] of Blood by Automated count",2558,"Measurement"
-"4548-4","Hemoglobin A1c/Hemoglobin.total in Blood",4519,"Measurement"
-"46240-8","History of Hospitalizations+Outpatient visits",83,"Measurement"
-"46288-7","US Guidance for biopsy of Prostate",37,"Measurement"
-"49765-1","Calcium",6515,"Measurement"
-"55277-8","HIV status",83,"Measurement"
-"5767-9","Appearance of Urine",1432,"Measurement"
-"5770-3","Bilirubin.total [Presence] in Urine by Test strip",716,"Measurement"
-"5778-6","Color of Urine",716,"Measurement"
-"57905-2","Hemoglobin.gastrointestinal [Presence] in Stool by Immunologic method",61,"Measurement"
-"5792-7","Glucose [Mass/volume] in Urine by Test strip",716,"Measurement"
-"5794-3","Hemoglobin [Presence] in Urine by Test strip",716,"Measurement"
-"5797-6","Ketones [Mass/volume] in Urine by Test strip",716,"Measurement"
-"5799-2","Leukocyte esterase [Presence] in Urine by Test strip",716,"Measurement"
-"5802-4","Nitrite [Presence] in Urine by Test strip",716,"Measurement"
-"5803-2","pH of Urine by Test strip",716,"Measurement"
-"5804-0","Protein [Mass/volume] in Urine by Test strip",716,"Measurement"
-"5811-5","Specific gravity of Urine by Test strip",716,"Measurement"
-"59557-9","Treatment status Cancer",10,"Measurement"
-"59576-9","Body mass index (BMI) [Percentile] Per age and gender",2900,"Measurement"
-"6075-6","Cladosporium herbarum IgE Ab in Serum",78,"Measurement"
-"6082-2","Codfish IgE Ab in Serum",78,"Measurement"
-"6085-5","Common Ragweed IgE Ab in Serum",78,"Measurement"
-"6095-4","American house dust mite IgE Ab in Serum",78,"Measurement"
-"6106-9","Egg white IgE Ab in Serum",78,"Measurement"
-"6158-0","Latex IgE Ab in Serum",78,"Measurement"
-"6189-5","White oak IgE Ab in Serum",78,"Measurement"
-"6206-7","Peanut IgE Ab in Serum",78,"Measurement"
-"6246-3","Shrimp IgE Ab in Serum",78,"Measurement"
-"6248-9","Soybean IgE Ab in Serum",78,"Measurement"
-"6273-7","Walnut IgE Ab in Serum",78,"Measurement"
-"6276-0","Wheat IgE Ab in Serum",78,"Measurement"
-"6298-4","Potassium",6515,"Measurement"
-"6299-2","Urea Nitrogen",6515,"Measurement"
-"63513-6","Are you covered by health insurance or some other kind of health care plan [PhenX]",83,"Measurement"
-"6690-2","Leukocytes [#/volume] in Blood by Automated count",2639,"Measurement"
-"6768-6","Alkaline phosphatase [Enzymatic activity/volume] in Serum or Plasma",1927,"Measurement"
-"6833-8","Cat dander IgE Ab in Serum",78,"Measurement"
-"6844-5","Honey bee IgE Ab in Serum",78,"Measurement"
-"69453-9","Cause of Death [US Standard Certificate of Death]",16,"Measurement"
-"718-7","Hemoglobin [Mass/volume] in Blood",2645,"Measurement"
-"71802-3","Housing status",83,"Measurement"
-"72106-8","Total score [MMSE]",77,"Measurement"
-"72166-2","Tobacco smoking status NHIS",12552,"Measurement"
-"72514-3","Pain severity - 0-10 verbal numeric rating [Score] - Reported",16820,"Measurement"
-"7258-7","Cow milk IgE Ab in Serum",78,"Measurement"
-"74006-8","Weight difference [Mass difference] --pre dialysis - post dialysis",3388,"Measurement"
-"75443-2","Mental health Outpatient Note",51,"Measurement"
-"76690-7","Sexual orientation",83,"Measurement"
-"77606-2","Weight-for-length Per age and sex",1615,"Measurement"
-"777-3","Platelets [#/volume] in Blood by Automated count",2639,"Measurement"
-"785-6","MCH [Entitic mass] by Automated count",2639,"Measurement"
-"786-4","MCHC [Mass/volume] by Automated count",2639,"Measurement"
-"787-2","MCV [Entitic volume] by Automated count",2639,"Measurement"
-"789-8","Erythrocytes [#/volume] in Blood by Automated count",2639,"Measurement"
-"8302-2","Body Height",12552,"Measurement"
-"8310-5","Body temperature",799,"Measurement"
-"8462-4","Diastolic Blood Pressure",12963,"Measurement"
-"8480-6","Systolic Blood Pressure",12963,"Measurement"
-"85318-4","HER2 [Presence] in Breast cancer specimen by FISH",11,"Measurement"
-"85319-2","HER2 [Presence] in Breast cancer specimen by Immune stain",11,"Measurement"
-"85337-4","Estrogen receptor Ag [Presence] in Breast cancer specimen by Immune stain",11,"Measurement"
-"85339-0","Progesterone receptor Ag [Presence] in Breast cancer specimen by Immune stain",11,"Measurement"
-"88040-1","Response to cancer treatment",55,"Measurement"
-"8867-4","Heart rate",12552,"Measurement"
-"9279-1","Respiratory rate",12552,"Measurement"
-"9843-4","Head Occipital-frontal circumference",1615,"Measurement"
-"DALY","DALY",10121,"Measurement"
-"QALY","QALY",10121,"Measurement"
-"QOLS","QOLS",10121,"Measurement"
+"source_code","source_label","frequency","domain_hint","cloud_omophub_eligible"
+"72514-3","Pain severity - 0-10 verbal numeric rating [Score] - Reported",16820,"Measurement",TRUE
+"8462-4","Diastolic Blood Pressure",12963,"Measurement",TRUE
+"8480-6","Systolic Blood Pressure",12963,"Measurement",TRUE
+"29463-7","Body Weight",12552,"Measurement",TRUE
+"72166-2","Tobacco smoking status NHIS",12552,"Measurement",TRUE
+"8302-2","Body Height",12552,"Measurement",TRUE
+"8867-4","Heart rate",12552,"Measurement",TRUE
+"9279-1","Respiratory rate",12552,"Measurement",TRUE
+"39156-5","Body Mass Index",11451,"Measurement",TRUE
+"DALY","DALY",10121,"Measurement",TRUE
+"QALY","QALY",10121,"Measurement",TRUE
+"QOLS","QOLS",10121,"Measurement",TRUE
+"20565-8","Carbon Dioxide",6515,"Measurement",TRUE
+"2069-3","Chloride",6515,"Measurement",TRUE
+"2339-0","Glucose",6515,"Measurement",TRUE
+"2947-0","Sodium",6515,"Measurement",TRUE
+"38483-4","Creatinine",6515,"Measurement",TRUE
+"49765-1","Calcium",6515,"Measurement",TRUE
+"6298-4","Potassium",6515,"Measurement",TRUE
+"6299-2","Urea Nitrogen",6515,"Measurement",TRUE
+"18262-6","Low Density Lipoprotein Cholesterol",5264,"Measurement",TRUE
+"2085-9","High Density Lipoprotein Cholesterol",5264,"Measurement",TRUE
+"2093-3","Total Cholesterol",5264,"Measurement",TRUE
+"2571-8","Triglycerides",5264,"Measurement",TRUE
+"4548-4","Hemoglobin A1c/Hemoglobin.total in Blood",4519,"Measurement",TRUE
+"33914-3","Glomerular filtration rate/1.73 sq M.predicted",4210,"Measurement",TRUE
+"74006-8","Weight difference [Mass difference] --pre dialysis - post dialysis",3388,"Measurement",TRUE
+"59576-9","Body mass index (BMI) [Percentile] Per age and gender",2900,"Measurement",TRUE
+"718-7","Hemoglobin [Mass/volume] in Blood",2645,"Measurement",TRUE
+"21000-5","Erythrocyte distribution width [Entitic volume] by Automated count",2639,"Measurement",TRUE
+"32207-3","Platelet distribution width [Entitic volume] in Blood by Automated count",2639,"Measurement",TRUE
+"32623-1","Platelet mean volume [Entitic volume] in Blood by Automated count",2639,"Measurement",TRUE
+"6690-2","Leukocytes [#/volume] in Blood by Automated count",2639,"Measurement",TRUE
+"777-3","Platelets [#/volume] in Blood by Automated count",2639,"Measurement",TRUE
+"785-6","MCH [Entitic mass] by Automated count",2639,"Measurement",TRUE
+"786-4","MCHC [Mass/volume] by Automated count",2639,"Measurement",TRUE
+"787-2","MCV [Entitic volume] by Automated count",2639,"Measurement",TRUE
+"789-8","Erythrocytes [#/volume] in Blood by Automated count",2639,"Measurement",TRUE
+"4544-3","Hematocrit [Volume Fraction] of Blood by Automated count",2558,"Measurement",TRUE
+"14959-1","Microalbumin Creatinine Ratio",2265,"Measurement",TRUE
+"10834-0","Globulin [Mass/volume] in Serum by calculation",1927,"Measurement",TRUE
+"1742-6","Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma",1927,"Measurement",TRUE
+"1751-7","Albumin [Mass/volume] in Serum or Plasma",1927,"Measurement",TRUE
+"1920-8","Aspartate aminotransferase [Enzymatic activity/volume] in Serum or Plasma",1927,"Measurement",TRUE
+"1975-2","Bilirubin.total [Mass/volume] in Serum or Plasma",1927,"Measurement",TRUE
+"2885-2","Protein [Mass/volume] in Serum or Plasma",1927,"Measurement",TRUE
+"6768-6","Alkaline phosphatase [Enzymatic activity/volume] in Serum or Plasma",1927,"Measurement",TRUE
+"77606-2","Weight-for-length Per age and sex",1615,"Measurement",TRUE
+"9843-4","Head Occipital-frontal circumference",1615,"Measurement",TRUE
+"5767-9","Appearance of Urine",1432,"Measurement",TRUE
+"8310-5","Body temperature",799,"Measurement",TRUE
+"20454-5","Protein [Presence] in Urine by Test strip",716,"Measurement",TRUE
+"20505-4","Bilirubin.total [Mass/volume] in Urine by Test strip",716,"Measurement",TRUE
+"2514-8","Ketones [Presence] in Urine by Test strip",716,"Measurement",TRUE
+"25428-4","Glucose [Presence] in Urine by Test strip",716,"Measurement",TRUE
+"32167-9","Clarity of Urine",716,"Measurement",TRUE
+"5770-3","Bilirubin.total [Presence] in Urine by Test strip",716,"Measurement",TRUE
+"5778-6","Color of Urine",716,"Measurement",TRUE
+"5792-7","Glucose [Mass/volume] in Urine by Test strip",716,"Measurement",TRUE
+"5794-3","Hemoglobin [Presence] in Urine by Test strip",716,"Measurement",TRUE
+"5797-6","Ketones [Mass/volume] in Urine by Test strip",716,"Measurement",TRUE
+"5799-2","Leukocyte esterase [Presence] in Urine by Test strip",716,"Measurement",TRUE
+"5802-4","Nitrite [Presence] in Urine by Test strip",716,"Measurement",TRUE
+"5803-2","pH of Urine by Test strip",716,"Measurement",TRUE
+"5804-0","Protein [Mass/volume] in Urine by Test strip",716,"Measurement",TRUE
+"5811-5","Specific gravity of Urine by Test strip",716,"Measurement",TRUE
+"19926-5","FEV1/FVC",285,"Measurement",TRUE
+"10230-1","Left ventricular Ejection fraction",226,"Measurement",TRUE
+"2857-1","Prostate specific Ag [Mass/volume] in Serum or Plasma",135,"Measurement",TRUE
+"32465-7","Physical findings of Prostate",135,"Measurement",TRUE
+"20570-8","Hematocrit [Volume Fraction] of Blood",87,"Measurement",TRUE
+"38265-5","DXA [T-score] Bone density",84,"Measurement",TRUE
+"28245-9","Abuse Status [OMAHA]",83,"Measurement",TRUE
+"46240-8","History of Hospitalizations+Outpatient visits",83,"Measurement",TRUE
+"55277-8","HIV status",83,"Measurement",TRUE
+"63513-6","Are you covered by health insurance or some other kind of health care plan [PhenX]",83,"Measurement",TRUE
+"71802-3","Housing status",83,"Measurement",TRUE
+"76690-7","Sexual orientation",83,"Measurement",TRUE
+"6075-6","Cladosporium herbarum IgE Ab in Serum",78,"Measurement",TRUE
+"6082-2","Codfish IgE Ab in Serum",78,"Measurement",TRUE
+"6085-5","Common Ragweed IgE Ab in Serum",78,"Measurement",TRUE
+"6095-4","American house dust mite IgE Ab in Serum",78,"Measurement",TRUE
+"6106-9","Egg white IgE Ab in Serum",78,"Measurement",TRUE
+"6158-0","Latex IgE Ab in Serum",78,"Measurement",TRUE
+"6189-5","White oak IgE Ab in Serum",78,"Measurement",TRUE
+"6206-7","Peanut IgE Ab in Serum",78,"Measurement",TRUE
+"6246-3","Shrimp IgE Ab in Serum",78,"Measurement",TRUE
+"6248-9","Soybean IgE Ab in Serum",78,"Measurement",TRUE
+"6273-7","Walnut IgE Ab in Serum",78,"Measurement",TRUE
+"6276-0","Wheat IgE Ab in Serum",78,"Measurement",TRUE
+"6833-8","Cat dander IgE Ab in Serum",78,"Measurement",TRUE
+"6844-5","Honey bee IgE Ab in Serum",78,"Measurement",TRUE
+"7258-7","Cow milk IgE Ab in Serum",78,"Measurement",TRUE
+"72106-8","Total score [MMSE]",77,"Measurement",TRUE
+"2708-6","Oxygen saturation in Arterial blood",61,"Measurement",TRUE
+"33756-8","Polyp size greatest dimension by CAP cancer protocols",61,"Measurement",TRUE
+"57905-2","Hemoglobin.gastrointestinal [Presence] in Stool by Immunologic method",61,"Measurement",TRUE
+"33762-6","NT-proBNP",57,"Measurement",TRUE
+"88040-1","Response to cancer treatment",55,"Measurement",TRUE
+"75443-2","Mental health Outpatient Note",51,"Measurement",TRUE
+"46288-7","US Guidance for biopsy of Prostate",37,"Measurement",TRUE
+"21908-9","Stage group.clinical Cancer",21,"Measurement",TRUE
+"69453-9","Cause of Death [US Standard Certificate of Death]",16,"Measurement",TRUE
+"21905-5","Primary tumor.clinical [Class] Cancer",11,"Measurement",TRUE
+"21906-3","Regional lymph nodes.clinical [Class] Cancer",11,"Measurement",TRUE
+"21907-1","Distant metastases.clinical [Class] Cancer",11,"Measurement",TRUE
+"33728-7","Size.maximum dimension in Tumor",11,"Measurement",TRUE
+"85318-4","HER2 [Presence] in Breast cancer specimen by FISH",11,"Measurement",TRUE
+"85319-2","HER2 [Presence] in Breast cancer specimen by Immune stain",11,"Measurement",TRUE
+"85337-4","Estrogen receptor Ag [Presence] in Breast cancer specimen by Immune stain",11,"Measurement",TRUE
+"85339-0","Progesterone receptor Ag [Presence] in Breast cancer specimen by Immune stain",11,"Measurement",TRUE
+"44667-4","Site of distant metastasis in Breast tumor",10,"Measurement",TRUE
+"59557-9","Treatment status Cancer",10,"Measurement",TRUE
+"3016-3","Thyrotropin [Units/volume] in Serum or Plasma",7,"Measurement",FALSE
+"3024-7","Thyroxine (T4) free [Mass/volume] in Serum or Plasma",7,"Measurement",FALSE
+"66519-0","Percentage area affected by eczema Head and Neck",5,"Measurement",FALSE
+"66524-0","Percentage area affected by eczema Upper extremitiy - bilateral",5,"Measurement",FALSE
+"66529-9","Percentage area affected by eczema Trunk",5,"Measurement",FALSE
+"66534-9","Percentage area affected by eczema Lower extremitiy - bilateral",5,"Measurement",FALSE
+"85352-3","Lymph nodes with isolated tumor cells [#] in Cancer specimen by Light microscopy",5,"Measurement",FALSE
+"85343-2","Lymph nodes with macrometastases [#] in Cancer specimen by Light microscopy",4,"Measurement",FALSE
+"10480-2","Estrogen+Progesterone receptor Ag [Presence] in Tissue by Immune stain",3,"Measurement",FALSE
+"85344-0","Lymph nodes with micrometastases [#] in Cancer specimen by Light microscopy",2,"Measurement",FALSE
+"21924-6","Tumor marker Cancer",1,"Measurement",FALSE
+"417181009","Estrogen+Progesterone receptor Ag [Presence] in Tissue by Immune stain",1,"Measurement",FALSE
