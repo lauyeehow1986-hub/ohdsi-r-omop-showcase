@@ -39,19 +39,24 @@ cov$pct_mapped <- round(100.0 * cov$mapped_rows / cov$n_rows, 2)
 tot_rows_all   <- sum(cov$n_rows)
 tot_after_all  <- sum(cov$mapped_rows)
 
-# 1. Chart 1: Stage-by-Stage Pure-R Pipeline Timings
-png(file.path(cht_dir, "fig1_stage_timings.png"), width = 1080, height = 620, res = 144)
-op <- par(mar = c(5.2, 5.0, 3.2, 1.5), bty = "l")
-st_names <- c("1. Vault\n(HMAC)", "2. rwhiterabbit\n(Safe Scan)", "4. rusagi\n(Offline)", "5. rrabbit + Stitch\n(CDM Load)", "6. DQD +\nACHILLES", "7. Cohort\nPhenotypes")
+# 1. Chart 1: Stage-by-Stage Pure-R Pipeline Timings + Official OHDSI DQD Runtime
+png(file.path(cht_dir, "fig1_stage_timings.png"), width = 1160, height = 640, res = 144)
+op <- par(mar = c(5.6, 5.0, 4.2, 1.5), bty = "l")
+st_names <- c("1. Vault\n(HMAC)", "2. rwhiterabbit\n(Safe Scan)", "4. rusagi\n(Offline)", "5. rrabbit + Stitch\n(CDM Load)", "6a. Fast Gate\n+ ACHILLES", "6b. Official\nOHDSI DQD", "7. Cohort\nPhenotypes")
 st_secs <- c(m$timings_sec$stage1_vault, m$timings_sec$stage2_rwhiterabbit,
              m$timings_sec$stage4_rusagi, m$timings_sec$stage5_rrabbit_cdm,
-             m$timings_sec$stage6_dqd_achilles, m$timings_sec$stage7_cohorts)
-bp <- barplot(st_secs, names.arg = st_names, col = "#1b4965", border = NA, ylim = c(0, max(st_secs) * 1.25),
-              ylab = "Elapsed Time (seconds)", main = "8-Stage OHDSI Pure-R Pipeline Execution (Stages 1,2,4,5,6,7)",
-              cex.names = 0.85, cex.main = 1.05)
+             m$timings_sec$stage6_dqd_achilles, dqd_off$runtime_sec[[1L]], m$timings_sec$stage7_cohorts)
+st_cols <- c(rep("#1b4965", 5L), "#2a9d8f", "#1b4965")
+bp <- barplot(st_secs, names.arg = rep("", length(st_secs)), col = st_cols, border = NA,
+              ylim = c(0, max(st_secs) * 1.22), ylab = "Elapsed Time (seconds)", cex.main = 1.05)
 grid(nx = NA, ny = NULL, lty = "dotted", col = "#d9d9d9")
-barplot(st_secs, col = "#1b4965", border = NA, axes = FALSE, add = TRUE)
-text(bp, st_secs + max(st_secs) * 0.04, labels = sprintf("%.2fs", st_secs), cex = 0.86, font = 2)
+barplot(st_secs, col = st_cols, border = NA, axes = FALSE, add = TRUE)
+mtext(st_names, side = 1, at = bp, line = 1.6, cex = 0.76)
+text(bp, st_secs + max(st_secs) * 0.035, labels = sprintf("%.2fs", st_secs), cex = 0.80, font = 2)
+title(main = "OHDSI Pure-R ETL vs. Official OHDSI DataQualityDashboard Runtime", line = 2.1, cex.main = 1.04)
+mtext(sprintf("Core Pure-R ETL (Stages 1,2,4,5,6a,7): %.1fs | Full Official OHDSI DQD v%s (%s checks): %.1fs",
+              sum(st_secs[-6L]), dqd_off$dqd_version[[1L]], format(dqd_off$total_checks[[1L]], big.mark=","), dqd_off$runtime_sec[[1L]]),
+      side = 3, line = 0.6, cex = 0.78, col = "#475569")
 par(op)
 dev.off()
 
@@ -77,18 +82,19 @@ par(op)
 dev.off()
 
 # 3. Chart 3: Clinical Governance, Quarantine & Privacy Guards
-png(file.path(cht_dir, "fig3_governance_guards.png"), width = 1080, height = 620, res = 144)
-op <- par(mar = c(5.5, 5.2, 3.2, 1.5), bty = "l")
-g_vals <- c(64, 52, 564, 3177, m$stage6_dqd_summary$n_checks, sum(grepl("<10", t1_sup$person_count, fixed = TRUE)))
-g_labs <- c("PII Fields\nRedacted", "Drug Rows\nQuarantined", "Lab Rows\nQuarantined", "Visits\nCollapsed (24h)", "DQD Checks\nPassed", "Small Cells\nMasked (<10)")
-g_cols <- c("#1b4965", "#e76f51", "#e76f51", "#2a9d8f", "#2a9d8f", "#f4a261")
-bp <- barplot(log10(g_vals + 1), names.arg = g_labs, col = g_cols, border = NA,
+png(file.path(cht_dir, "fig3_governance_guards.png"), width = 1160, height = 640, res = 144)
+op <- par(mar = c(5.6, 5.2, 3.6, 1.5), bty = "l")
+g_vals <- c(64, 52, 564, 3177, m$stage6_dqd_summary$n_checks, dqd_off$passed_checks[[1L]], sum(grepl("<10", t1_sup$person_count, fixed = TRUE)))
+g_labs <- c("PII Fields\nRedacted", "Drug Rows\nQuarantined", "Lab Rows\nQuarantined", "Visits\nStitched", "Fast Gate\nDQD Pass", "OHDSI DQD\nPassed", "Small Cells\nMasked (<10)")
+g_cols <- c("#1b4965", "#e76f51", "#e76f51", "#2a9d8f", "#2a9d8f", "#0f766e", "#f4a261")
+bp <- barplot(log10(g_vals + 1), names.arg = rep("", length(g_vals)), col = g_cols, border = NA,
               ylim = c(0, 4.3), ylab = "Count (log10 scale)",
-              main = "End-to-End Clinical Safety, Cleaning, Visit Stitch & PDPA Suppression",
-              cex.names = 0.84, cex.main = 1.02)
+              main = "End-to-End Clinical Safety, Cleaning, Visit Stitch, DQD & PDPA Suppression",
+              cex.main = 1.00)
 grid(nx = NA, ny = NULL, lty = "dotted", col = "#d9d9d9")
 barplot(log10(g_vals + 1), col = g_cols, border = NA, axes = FALSE, add = TRUE)
-text(bp, log10(g_vals + 1) + 0.16, labels = format(g_vals, big.mark = ","), cex = 0.88, font = 2)
+mtext(g_labs, side = 1, at = bp, line = 1.6, cex = 0.76)
+text(bp, log10(g_vals + 1) + 0.16, labels = format(g_vals, big.mark = ","), cex = 0.86, font = 2)
 par(op)
 dev.off()
 
