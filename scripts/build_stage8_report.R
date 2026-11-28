@@ -39,20 +39,23 @@ par(op)
 dev.off()
 
 # 2. Chart 2: Before vs After (+ Live Tier-3 OMOPHub MCP) Row-Level Coverage
-png(file.path(cht_dir, "fig2_domain_coverage.png"), width = 1140, height = 640, res = 144)
-op <- par(mar = c(5.6, 5.0, 3.6, 1.5), bty = "l")
+png(file.path(cht_dir, "fig2_domain_coverage.png"), width = 1140, height = 660, res = 144)
+op <- par(mar = c(5.4, 5.0, 5.2, 1.5), bty = "l")
 lbls <- c("Condition\n(8,377)", "Drug\n(42,937)", "Procedure\n(34,981)", "Measurement\n(299,133)", "MI-CDM Image\n(855)")
 mat_pct <- rbind(cov_cmp$pct_before, cov_cmp$pct_after)
 bp <- barplot(mat_pct, beside = TRUE, names.arg = lbls, col = c("#94a3b8", "#2a9d8f"),
-              border = NA, ylim = c(0, 118), ylab = "Rows Mapped to Standard OMOP Concept (%)",
-              main = "Hybrid Mapping Lift: Offline rusagi vs. + Live Tier-3 OMOPHub MCP",
-              cex.names = 0.88, cex.main = 1.04)
-grid(nx = NA, ny = NULL, lty = "dotted", col = "#d9d9d9")
+              border = NA, ylim = c(0, 118), yaxt = "n",
+              ylab = "Rows Mapped to Standard OMOP Concept (%)",
+              cex.names = 0.88)
+axis(2, at = seq(0, 100, by = 20), labels = paste0(seq(0, 100, by = 20), "%"), las = 1)
+abline(h = seq(0, 100, by = 20), lty = "dotted", col = "#d9d9d9")
 barplot(mat_pct, beside = TRUE, col = c("#94a3b8", "#2a9d8f"), border = NA, axes = FALSE, add = TRUE)
-text(bp[1L, ], mat_pct[1L, ] + 3.0, labels = sprintf("%.1f%%", mat_pct[1L, ]), cex = 0.78, col = "#475569", font = 2)
-text(bp[2L, ], mat_pct[2L, ] + 3.0, labels = sprintf("%.1f%%", mat_pct[2L, ]), cex = 0.82, col = "#0f766e", font = 2)
-legend("bottomright", legend = c("Before: Offline rusagi (Eunomia)", "After: + Live Tier-3 OMOPHub MCP"),
-       fill = c("#94a3b8", "#2a9d8f"), bty = "n", cex = 0.88)
+text(bp[1L, ], mat_pct[1L, ] + 3.5, labels = sprintf("%.1f%%", mat_pct[1L, ]), cex = 0.78, col = "#475569", font = 2)
+text(bp[2L, ], mat_pct[2L, ] + 3.5, labels = sprintf("%.1f%%", mat_pct[2L, ]), cex = 0.82, col = "#0f766e", font = 2)
+title(main = "Hybrid Mapping Lift: Offline rusagi vs. + Live Tier-3 OMOPHub MCP", line = 2.6, cex.main = 1.08)
+legend("top", inset = c(0, -0.14), xpd = TRUE, horiz = TRUE,
+       legend = c("Before: Offline rusagi (Eunomia)", "After: + Live Tier-3 OMOPHub MCP"),
+       fill = c("#94a3b8", "#2a9d8f"), border = NA, bty = "n", cex = 0.90)
 par(op)
 dev.off()
 
