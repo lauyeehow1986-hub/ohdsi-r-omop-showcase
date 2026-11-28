@@ -102,6 +102,8 @@
       </div>
       <div class="btn-row">
         <a class="btn" href="https://github.com/lauyeehow1986-hub/ohdsi-r-omop-showcase" target="_blank" rel="noopener">GitHub Repository</a>
+        <a class="btn secondary" href="https://github.com/lauyeehow1986-hub/ohdsi-r-omop-showcase/tree/main/data" target="_blank" rel="noopener">Unmapped &amp; Mapped Datasets</a>
+        <a class="btn secondary" href="https://github.com/lauyeehow1986-hub/ohdsi-r-omop-showcase/blob/main/data/verification/source_to_cdm_code_audit.csv" target="_blank" rel="noopener">524-Code Mapping Audit CSV</a>
         <a class="btn secondary" href="scan_report.html">Stage 2 Safe Scan Report</a>
         <a class="btn secondary" href="etl_doc.html">Stage 5 Compiled ETL Docs</a>
         <a class="btn secondary" href="https://github.com/lauyeehow1986-hub/ohdsi-r-omop-showcase/blob/main/artifacts/stage8_exports/healthdcat_ap_release8.jsonld" target="_blank" rel="noopener">HealthDCAT-AP JSON-LD</a>
@@ -176,6 +178,17 @@
           <tr><td><code>SYNTHEA_MEAS</code></td><td><code>QOLS</code></td><td>QOLS</td><td><strong>4169330</strong></td><td>Quality of life scale</td><td>SNOMED / Measurement</td><td><code>search_concepts+semantic_search</code></td></tr>
         </tbody>
       </table>
+    </div>
+
+    <h2>Verify the Source Data &amp; OMOP Mappings Yourself</h2>
+    <div class="note">
+      <strong>Full Open-Data Reproducibility (Zero Black Boxes):</strong> Both the unmapped synthetic Synthea CSVs (16 files) and all 17 mapped OMOP CDM v5.4 tables (<code>14.5 MB</code> gzipped) are published in the repository alongside a base-R verification script (<code>Rscript scripts/verify_mapping.R</code>). Every single one of the remaining <code>799</code> unmapped rows (<code>0.21%</code>) is explicitly accounted for as <code>unmapped_k_anon_lt10</code> (suppressed below Stage 2's <code>min_cell_count = 10</code> PDPA threshold).
+      <br><br>
+      <a href="https://github.com/lauyeehow1986-hub/ohdsi-r-omop-showcase/blob/main/data/verification/source_to_cdm_code_audit.csv" target="_blank" rel="noopener"><strong>Inspect 524-Code Reconciliation CSV</strong></a> &middot;
+      <a href="https://github.com/lauyeehow1986-hub/ohdsi-r-omop-showcase/blob/main/data/verification/sample_mapped_records.csv" target="_blank" rel="noopener"><strong>Inspect Sample Mapped Rows</strong></a> &middot;
+      <a href="https://github.com/lauyeehow1986-hub/ohdsi-r-omop-showcase/tree/main/data/source_synthea" target="_blank" rel="noopener"><strong>Unmapped Synthea Source</strong></a> &middot;
+      <a href="https://github.com/lauyeehow1986-hub/ohdsi-r-omop-showcase/tree/main/data/mapped_omop_cdm" target="_blank" rel="noopener"><strong>Mapped OMOP CDM v5.4 Tables</strong></a> &middot;
+      <a href="https://github.com/lauyeehow1986-hub/ohdsi-r-omop-showcase/blob/main/scripts/verify_mapping.R" target="_blank" rel="noopener"><strong>Run verify_mapping.R</strong></a>
     </div>
 
     <h2>Disclosure-Controlled Cohort Table 1 (<code>min_cell_count = 10</code> PDPA/TRUST)</h2>

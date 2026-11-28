@@ -1,13 +1,12 @@
-# Local clinical / raw / intermediate staging directories (never push)
+# Local clinical re-identification vault & raw unsuppressed cohort outputs (never push)
 stage1_vault/
 *pseudonym_vault*
 *_raw.csv
 stage3_clean/
 staging_clean/
 stage5_cdm/staging_clean/
-data/
 
-# DuckDB binaries & journals
+# DuckDB binaries & journals (exported transparently as .csv.gz under data/)
 *.duckdb
 *.wal
 *.tmp

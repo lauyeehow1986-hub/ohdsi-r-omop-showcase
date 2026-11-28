@@ -46,6 +46,18 @@ An end-to-end, privacy-governed **OMOP CDM v5.4** (and **MI-CDM `image_occurrenc
 
 ## Reproducing Locally
 
+### Option 1: Verify the Committed Source & Mapped Datasets (3 Seconds)
+
+Both the **16 unmapped Synthea CSVs** ([`data/source_synthea/`](data/source_synthea/)) and all **17 mapped OMOP CDM v5.4 tables** ([`data/mapped_omop_cdm/`](data/mapped_omop_cdm/)) are included directly in this repo (`14.5 MB` total `.csv.gz`), along with a browser-readable reconciliation across all `524` unique source codes ([`data/verification/source_to_cdm_code_audit.csv`](data/verification/source_to_cdm_code_audit.csv)):
+
+```bash
+Rscript scripts/verify_mapping.R
+```
+
+*Why are `799` rows (`0.21%`) still `concept_id = 0`?* Every single residual unmapped row corresponds to rare codes below Stage 2's PDPA **`min_cell_count = 10` k-anonymity threshold** (`unmapped_k_anon_lt10` in the audit CSV), intentionally withheld from terminology extraction.
+
+### Option 2: Re-run the Full 8-Stage ETL from Scratch
+
 Install the three pure-R packages from GitHub (`pak::pak(c("lauyeehow1986-hub/rwhiterabbit", "lauyeehow1986-hub/rusagi", "lauyeehow1986-hub/rrabbit"))`), point environment variables to your local Synthea CSVs and Eunomia ATHENA vocabulary directory, and run the scripts under [`scripts/`](scripts/):
 
 ```bash
