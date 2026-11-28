@@ -10,8 +10,8 @@
   ],
   "obs_period_years": [
     {
-      "mean_years": 27.52,
-      "median_years": 21.39
+      "mean_years": 27.74,
+      "median_years": 21.62
     }
   ],
   "visit_stitching": {
@@ -21,15 +21,15 @@
   },
   "ucum_measurement_coverage": [
     {
-      "total_rows": 299133,
+      "total_rows": 293678,
       "ucum_mapped_rows": 148217
     }
   ],
   "domain_mapping_coverage": [
     {
       "table_name": "condition_occurrence",
-      "n_rows": 8377,
-      "mapped_rows": 8377
+      "n_rows": 7761,
+      "mapped_rows": 7761
     },
     {
       "table_name": "drug_exposure",
@@ -38,13 +38,18 @@
     },
     {
       "table_name": "procedure_occurrence",
-      "n_rows": 34981,
-      "mapped_rows": 34981
+      "n_rows": 27246,
+      "mapped_rows": 27246
     },
     {
       "table_name": "measurement",
-      "n_rows": 299133,
-      "mapped_rows": 289033
+      "n_rows": 293678,
+      "mapped_rows": 283578
+    },
+    {
+      "table_name": "observation",
+      "n_rows": 13809,
+      "mapped_rows": 13809
     },
     {
       "table_name": "image_occurrence",

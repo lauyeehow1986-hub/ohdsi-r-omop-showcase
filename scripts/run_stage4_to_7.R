@@ -403,19 +403,63 @@ for (tn in c("patients_clean", "stitched_visits", "conditions_clean", "medicatio
   DBI::dbExecute(con, sprintf("CREATE OR REPLACE VIEW \"%s\" AS SELECT * FROM read_csv_auto('%s', all_varchar=TRUE);", tn, fp))
 }
 DBI::dbWriteTable(con, "stcm", stcm_all, overwrite = TRUE)
+
+# Create complete official OHDSI OMOP CDM v5.4 tables (+ MI-CDM image_occurrence)
+cdm_ddl_path <- system.file("ddl", "5.4", "duckdb", "OMOPCDM_duckdb_5.4_ddl.sql", package = "CommonDataModel")
+if (nzchar(cdm_ddl_path) && file.exists(cdm_ddl_path)) {
+  ddl_raw <- paste(readLines(cdm_ddl_path, warn = FALSE), collapse = "\n")
+  ddl_raw <- gsub("@cdmDatabaseSchema.", "", ddl_raw, fixed = TRUE)
+  ddl_raw <- gsub("CREATE TABLE ", "CREATE TABLE IF NOT EXISTS ", ddl_raw, fixed = TRUE)
+  for (stmt in strsplit(ddl_raw, ";", fixed = TRUE)[[1L]]) {
+    s_trim <- trimws(stmt)
+    if (nzchar(s_trim)) DBI::dbExecute(con, paste0(s_trim, ";"))
+  }
+}
+
+# Load full Eunomia vocabulary tables into official CDM v5.4 tables
 DBI::dbExecute(con, sprintf(
-  "CREATE TABLE concept AS SELECT CAST(concept_id AS INTEGER) AS concept_id, concept_name, domain_id, vocabulary_id, standard_concept, concept_code FROM read_csv('%s', delim='\\t', header=TRUE, quote='');",
+  "INSERT INTO concept (concept_id, concept_name, domain_id, vocabulary_id, concept_class_id, standard_concept, concept_code, valid_start_date, valid_end_date, invalid_reason)
+   SELECT CAST(concept_id AS INTEGER), CAST(substr(concept_name, 1, 255) AS VARCHAR), CAST(domain_id AS VARCHAR), CAST(vocabulary_id AS VARCHAR),
+          CAST(concept_class_id AS VARCHAR), NULLIF(CAST(standard_concept AS VARCHAR), ''), CAST(concept_code AS VARCHAR),
+          CAST(valid_start_date AS DATE), CAST(valid_end_date AS DATE), NULLIF(CAST(invalid_reason AS VARCHAR), '')
+   FROM read_csv('%s', delim='\\t', header=TRUE, quote='');",
   normalizePath(file.path(vocab_dir, "CONCEPT.csv"), winslash = "/")
 ))
+if (DBI::dbGetQuery(con, "SELECT COUNT(*) AS n FROM concept WHERE concept_id = 0")$n[[1L]] == 0L) {
+  DBI::dbExecute(con, "INSERT INTO concept VALUES (0, 'No matching concept', 'Metadata', 'None', 'Undefined', NULL, 'No matching concept', CAST('1970-01-01' AS DATE), CAST('2099-12-31' AS DATE), NULL);")
+}
+# Seed structural Type / Race / Metadata / SG-Harmonizer concepts verified via OMOPHub get_concept
+structural_concepts <- data.frame(
+  concept_id = c(32817L, 32858L, 8527L, 8516L, 8515L, 756265L, 1147314L, 32678L, 4180186L, 4275495L, 4214956L, 4167217L, 4203772L, 381591L, 313217L),
+  concept_name = c("EHR", "NLP", "White", "Black or African American", "Asian", "OMOP CDM Version 5.4.0", "person", "UTF-8", "English language", "Tobacco smoking behavior - finding", "History of clinical finding in subject", "Family history of clinical finding", "Chryseomonas", "Cerebrovascular disease", "Atrial fibrillation"),
+  domain_id = c("Type Concept", "Type Concept", "Race", "Race", "Race", "Metadata", "Metadata", "Metadata", "Language", "Observation", "Observation", "Observation", "Observation", "Condition", "Condition"),
+  vocabulary_id = c("Type Concept", "Type Concept", "Race", "Race", "Race", "CDM", "CDM", "Metadata", "SNOMED", "SNOMED", "SNOMED", "SNOMED", "SNOMED", "SNOMED", "SNOMED"),
+  concept_class_id = c("Type Concept", "Type Concept", "Race", "Race", "Race", "CDM", "Table", "Metadata", "Qualifier Value", "Clinical Finding", "Context-dependent", "Context-dependent", "Organism", "Disorder", "Disorder"),
+  standard_concept = c("S", "S", "S", "S", "S", "S", "S", "S", "S", NA, NA, "S", NA, "S", "S"),
+  concept_code = c("OMOP4976890", "OMOP4976931", "5", "3", "2", "CDM v5.4.0", "CDM370", "OMOP generated", "297487008", "365981007", "417662000", "416471007", "5274006", "62914000", "49436004"),
+  valid_start_date = as.Date("1970-01-01"),
+  valid_end_date = as.Date("2099-12-31"),
+  invalid_reason = c(rep(NA_character_, 12L), "U", NA_character_, NA_character_),
+  stringsAsFactors = FALSE
+)
+existing_cids0 <- DBI::dbGetQuery(con, "SELECT concept_id FROM concept")$concept_id
+structural_concepts <- structural_concepts[!(structural_concepts$concept_id %in% existing_cids0), , drop = FALSE]
+if (nrow(structural_concepts) > 0L) {
+  DBI::dbWriteTable(con, "concept", structural_concepts, append = TRUE)
+}
 if (nrow(omophub_resolved) > 0L) {
   existing_cids <- DBI::dbGetQuery(con, "SELECT concept_id FROM concept")$concept_id
   new_concepts <- unique(data.frame(
     concept_id = as.integer(omophub_resolved$target_concept_id),
-    concept_name = as.character(omophub_resolved$target_concept_name),
+    concept_name = substr(as.character(omophub_resolved$target_concept_name), 1L, 255L),
     domain_id = as.character(omophub_resolved$domain_id),
     vocabulary_id = as.character(omophub_resolved$target_vocabulary_id),
+    concept_class_id = "Clinical Finding",
     standard_concept = as.character(omophub_resolved$standard_concept),
     concept_code = as.character(omophub_resolved$concept_code),
+    valid_start_date = as.Date("1970-01-01"),
+    valid_end_date = as.Date("2099-12-31"),
+    invalid_reason = NA_character_,
     stringsAsFactors = FALSE
   ))
   new_concepts <- new_concepts[!(new_concepts$concept_id %in% existing_cids), , drop = FALSE]
@@ -423,10 +467,120 @@ if (nrow(omophub_resolved) > 0L) {
     DBI::dbWriteTable(con, "concept", new_concepts, append = TRUE)
   }
 }
-for (stmt in c(comp_duck$ddl, comp_duck$dml, comp_duck$eras)) {
+
+ca_csv <- file.path(vocab_dir, "CONCEPT_ANCESTOR.csv")
+if (file.exists(ca_csv)) {
+  DBI::dbExecute(con, sprintf(
+    "INSERT INTO concept_ancestor SELECT CAST(ancestor_concept_id AS INTEGER), CAST(descendant_concept_id AS INTEGER), CAST(min_levels_of_separation AS INTEGER), CAST(max_levels_of_separation AS INTEGER) FROM read_csv('%s', delim='\\t', header=TRUE, quote='');",
+    normalizePath(ca_csv, winslash = "/")
+  ))
+}
+cr_csv <- file.path(vocab_dir, "CONCEPT_RELATIONSHIP.csv")
+if (file.exists(cr_csv)) {
+  DBI::dbExecute(con, sprintf(
+    "INSERT INTO concept_relationship SELECT CAST(concept_id_1 AS INTEGER), CAST(concept_id_2 AS INTEGER), CAST(relationship_id AS VARCHAR), CAST(valid_start_date AS DATE), CAST(valid_end_date AS DATE), NULLIF(CAST(invalid_reason AS VARCHAR), '') FROM read_csv('%s', delim='\\t', header=TRUE, quote='');",
+    normalizePath(cr_csv, winslash = "/")
+  ))
+}
+cs_csv <- file.path(vocab_dir, "CONCEPT_SYNONYM.csv")
+if (file.exists(cs_csv)) {
+  DBI::dbExecute(con, sprintf(
+    "INSERT INTO concept_synonym SELECT CAST(concept_id AS INTEGER), CAST(substr(concept_synonym_name, 1, 1000) AS VARCHAR), CAST(language_concept_id AS INTEGER) FROM read_csv('%s', delim='\\t', header=TRUE, quote='');",
+    normalizePath(cs_csv, winslash = "/")
+  ))
+}
+DBI::dbExecute(con, "
+  INSERT INTO vocabulary SELECT DISTINCT vocabulary_id, vocabulary_id, NULL, 'v5.0', 0 FROM concept;
+  INSERT INTO domain SELECT DISTINCT domain_id, domain_id, 0 FROM concept;
+  INSERT INTO concept_class SELECT DISTINCT concept_class_id, concept_class_id, 0 FROM concept;
+  INSERT INTO relationship SELECT DISTINCT relationship_id, relationship_id, '0', '0', relationship_id, 0 FROM concept_relationship;
+  INSERT INTO source_to_concept_map
+  SELECT source_code, CAST(source_concept_id AS INTEGER), CAST(substr(source_vocabulary_id, 1, 20) AS VARCHAR),
+         CAST(substr(source_code_description, 1, 255) AS VARCHAR), CAST(target_concept_id AS INTEGER),
+         CAST(substr(target_vocabulary_id, 1, 20) AS VARCHAR), CAST(valid_start_date AS DATE),
+         CAST(valid_end_date AS DATE), NULLIF(CAST(invalid_reason AS VARCHAR), '')
+  FROM stcm;
+")
+
+# Populate death table from pseudonymized patients_clean
+DBI::dbExecute(con, "
+  INSERT INTO death (person_id, death_date, death_type_concept_id)
+  SELECT CAST(person_id AS INTEGER), CAST(death_date AS DATE), 32817
+  FROM patients_clean
+  WHERE death_date IS NOT NULL AND TRIM(death_date) <> '';
+")
+
+for (stmt in c(comp_duck$ddl, comp_duck$dml)) {
   DBI::dbExecute(con, stmt)
 }
-DBI::dbWriteTable(con, "visit_detail", visit_detail_df, overwrite = TRUE)
+
+# Preserve full CDM v5.4 visit_detail columns
+DBI::dbWriteTable(con, "visit_detail_tmp", visit_detail_df, overwrite = TRUE)
+DBI::dbExecute(con, "
+  INSERT INTO visit_detail (visit_detail_id, person_id, visit_detail_concept_id, visit_detail_start_date, visit_detail_end_date, visit_detail_type_concept_id, visit_detail_source_value, visit_occurrence_id)
+  SELECT CAST(visit_detail_id AS INTEGER), CAST(person_id AS INTEGER), CAST(visit_detail_concept_id AS INTEGER),
+         CAST(visit_detail_start_date AS DATE), GREATEST(CAST(visit_detail_end_date AS DATE), CAST(visit_detail_start_date AS DATE)),
+         CAST(visit_detail_type_concept_id AS INTEGER), visit_detail_source_value, CAST(visit_occurrence_id AS INTEGER)
+  FROM visit_detail_tmp;
+  DROP TABLE visit_detail_tmp;
+")
+
+# Normalize birth_datetime and clamp inverted end dates before domain routing
+DBI::dbExecute(con, "
+  UPDATE person SET birth_datetime = CAST(year_of_birth || '-' || LPAD(CAST(COALESCE(month_of_birth, 1) AS VARCHAR), 2, '0') || '-' || LPAD(CAST(COALESCE(day_of_birth, 1) AS VARCHAR), 2, '0') || ' 00:00:00' AS TIMESTAMP);
+  UPDATE visit_occurrence SET visit_end_date = GREATEST(COALESCE(visit_end_date, visit_start_date), visit_start_date);
+  UPDATE drug_exposure SET drug_exposure_end_date = GREATEST(COALESCE(drug_exposure_end_date, drug_exposure_start_date), drug_exposure_start_date);
+  UPDATE condition_occurrence SET condition_end_date = GREATEST(condition_end_date, condition_start_date) WHERE condition_end_date IS NOT NULL;
+")
+
+# Post-Load OMOP Domain-Driven Table Routing (fkDomain compliance across Condition / Procedure / Measurement / Observation)
+DBI::dbExecute(con, "
+  -- 1. Move Observation-domain concepts out of condition_occurrence, measurement, procedure_occurrence into observation
+  INSERT INTO \"observation\" (observation_id, person_id, observation_concept_id, observation_date, observation_type_concept_id, visit_occurrence_id, observation_source_value)
+  SELECT (SELECT COALESCE(MAX(observation_id), 0) FROM \"observation\") + ROW_NUMBER() OVER (),
+         t.person_id, t.condition_concept_id, t.condition_start_date, t.condition_type_concept_id, t.visit_occurrence_id, t.condition_source_value
+  FROM condition_occurrence t JOIN concept c ON t.condition_concept_id = c.concept_id
+  WHERE t.condition_concept_id > 0 AND c.domain_id = 'Observation';
+  DELETE FROM condition_occurrence WHERE condition_concept_id IN (SELECT concept_id FROM concept WHERE concept_id > 0 AND domain_id = 'Observation');
+
+  INSERT INTO \"observation\" (observation_id, person_id, observation_concept_id, observation_date, observation_type_concept_id, value_as_number, unit_concept_id, visit_occurrence_id, observation_source_value, unit_source_value, value_source_value)
+  SELECT (SELECT COALESCE(MAX(observation_id), 0) FROM \"observation\") + ROW_NUMBER() OVER (),
+         t.person_id, t.measurement_concept_id, t.measurement_date, t.measurement_type_concept_id, t.value_as_number, t.unit_concept_id, t.visit_occurrence_id, t.measurement_source_value, t.unit_source_value, t.value_source_value
+  FROM measurement t JOIN concept c ON t.measurement_concept_id = c.concept_id
+  WHERE t.measurement_concept_id > 0 AND c.domain_id = 'Observation';
+  DELETE FROM measurement WHERE measurement_concept_id IN (SELECT concept_id FROM concept WHERE concept_id > 0 AND domain_id = 'Observation');
+
+  INSERT INTO \"observation\" (observation_id, person_id, observation_concept_id, observation_date, observation_type_concept_id, visit_occurrence_id, observation_source_value)
+  SELECT (SELECT COALESCE(MAX(observation_id), 0) FROM \"observation\") + ROW_NUMBER() OVER (),
+         t.person_id, t.procedure_concept_id, t.procedure_date, t.procedure_type_concept_id, t.visit_occurrence_id, t.procedure_source_value
+  FROM procedure_occurrence t JOIN concept c ON t.procedure_concept_id = c.concept_id
+  WHERE t.procedure_concept_id > 0 AND c.domain_id = 'Observation';
+  DELETE FROM procedure_occurrence WHERE procedure_concept_id IN (SELECT concept_id FROM concept WHERE concept_id > 0 AND domain_id = 'Observation');
+
+  -- 2. Move Procedure-domain concepts from measurement into procedure_occurrence
+  INSERT INTO procedure_occurrence (procedure_occurrence_id, person_id, procedure_concept_id, procedure_date, procedure_type_concept_id, visit_occurrence_id, procedure_source_value)
+  SELECT (SELECT COALESCE(MAX(procedure_occurrence_id), 0) FROM procedure_occurrence) + ROW_NUMBER() OVER (),
+         t.person_id, t.measurement_concept_id, t.measurement_date, t.measurement_type_concept_id, t.visit_occurrence_id, t.measurement_source_value
+  FROM measurement t JOIN concept c ON t.measurement_concept_id = c.concept_id
+  WHERE t.measurement_concept_id > 0 AND c.domain_id = 'Procedure';
+  DELETE FROM measurement WHERE measurement_concept_id IN (SELECT concept_id FROM concept WHERE concept_id > 0 AND domain_id = 'Procedure');
+
+  -- 3. Move Condition-domain concepts from procedure_occurrence into condition_occurrence
+  INSERT INTO condition_occurrence (condition_occurrence_id, person_id, condition_concept_id, condition_start_date, condition_type_concept_id, visit_occurrence_id, condition_source_value)
+  SELECT (SELECT COALESCE(MAX(condition_occurrence_id), 0) FROM condition_occurrence) + ROW_NUMBER() OVER (),
+         t.person_id, t.procedure_concept_id, t.procedure_date, t.procedure_type_concept_id, t.visit_occurrence_id, t.procedure_source_value
+  FROM procedure_occurrence t JOIN concept c ON t.procedure_concept_id = c.concept_id
+  WHERE t.procedure_concept_id > 0 AND c.domain_id = 'Condition';
+  DELETE FROM procedure_occurrence WHERE procedure_concept_id IN (SELECT concept_id FROM concept WHERE concept_id > 0 AND domain_id = 'Condition');
+
+  -- 4. Move Measurement-domain concepts from procedure_occurrence into measurement
+  INSERT INTO measurement (measurement_id, person_id, measurement_concept_id, measurement_date, measurement_type_concept_id, visit_occurrence_id, measurement_source_value)
+  SELECT (SELECT COALESCE(MAX(measurement_id), 0) FROM measurement) + ROW_NUMBER() OVER (),
+         t.person_id, t.procedure_concept_id, t.procedure_date, t.procedure_type_concept_id, t.visit_occurrence_id, t.procedure_source_value
+  FROM procedure_occurrence t JOIN concept c ON t.procedure_concept_id = c.concept_id
+  WHERE t.procedure_concept_id > 0 AND c.domain_id = 'Measurement';
+  DELETE FROM procedure_occurrence WHERE procedure_concept_id IN (SELECT concept_id FROM concept WHERE concept_id > 0 AND domain_id = 'Measurement');
+")
 
 # Apply /sg-omop-cdm-harmonizer NLP assertion, copy-paste, planned-PCI & HIB SHI Enclave rules
 sg_nlp <- data.frame(
@@ -441,23 +595,9 @@ sg_nlp <- data.frame(
   stringsAsFactors = FALSE
 )
 
-# Observation + note_nlp DDL (note quoted "offset" in DuckDB & blank snippet = "")
-DBI::dbExecute(con, "
-  CREATE TABLE IF NOT EXISTS \"observation\" (
-    observation_id BIGINT, person_id BIGINT, observation_concept_id INTEGER,
-    observation_date DATE, observation_type_concept_id INTEGER,
-    value_as_concept_id INTEGER, observation_source_value VARCHAR(50)
-  );
-  CREATE TABLE IF NOT EXISTS \"note_nlp\" (
-    note_nlp_id BIGINT, note_id BIGINT, section_concept_id INTEGER,
-    snippet VARCHAR(250), \"offset\" VARCHAR(50), lexical_variant VARCHAR(250),
-    note_nlp_concept_id INTEGER, term_exists VARCHAR(1),
-    term_temporal VARCHAR(50), term_modifiers VARCHAR(250)
-  );
-")
-
 # Route per /sg-omop-cdm-harmonizer rules (HIB SHI dropped by default; copy-paste suppressed; planned PCI -> observation)
 base_cond_max <- as.integer(DBI::dbGetQuery(con, "SELECT COALESCE(MAX(condition_occurrence_id), 0) AS m FROM condition_occurrence")$m[[1L]])
+obs_max <- as.integer(DBI::dbGetQuery(con, "SELECT COALESCE(MAX(observation_id), 0) AS m FROM \"observation\"")$m[[1L]])
 for (i in seq_len(nrow(sg_nlp))) {
   row <- sg_nlp[i, ]
   if (isTRUE(row$shi_restricted)) next  # HIB SHI Gate drops SHI_Restricted by default
@@ -468,30 +608,63 @@ for (i in seq_len(nrow(sg_nlp))) {
       base_cond_max, row$person_id, row$target_concept_id, row$note_date, row$concept_key
     ))
   } else if (identical(row$concept_key, "CONCEPT_PCI_STAGED")) {
+    obs_max <- obs_max + 1L
     DBI::dbExecute(con, sprintf(
       "INSERT INTO \"observation\" (observation_id, person_id, observation_concept_id, observation_date, observation_type_concept_id, value_as_concept_id, observation_source_value) VALUES (%d, %d, 4275495, CAST('%s' AS DATE), 32858, %d, 'CONCEPT_PCI_STAGED');",
-      i, row$person_id, row$note_date, row$target_concept_id
+      obs_max, row$person_id, row$note_date, row$target_concept_id
     ))
   } else if (identical(row$assertion_status, "HISTORICAL")) {
+    obs_max <- obs_max + 1L
     DBI::dbExecute(con, sprintf(
       "INSERT INTO \"observation\" (observation_id, person_id, observation_concept_id, observation_date, observation_type_concept_id, value_as_concept_id, observation_source_value) VALUES (%d, %d, 4214956, CAST('%s' AS DATE), 32858, %d, '%s');",
-      i, row$person_id, row$note_date, row$target_concept_id, row$concept_key
+      obs_max, row$person_id, row$note_date, row$target_concept_id, row$concept_key
     ))
   } else if (identical(row$assertion_status, "FAMILY")) {
+    obs_max <- obs_max + 1L
     DBI::dbExecute(con, sprintf(
       "INSERT INTO \"observation\" (observation_id, person_id, observation_concept_id, observation_date, observation_type_concept_id, value_as_concept_id, observation_source_value) VALUES (%d, %d, 4167217, CAST('%s' AS DATE), 32858, %d, '%s');",
-      i, row$person_id, row$note_date, row$target_concept_id, row$concept_key
+      obs_max, row$person_id, row$note_date, row$target_concept_id, row$concept_key
     ))
   }
 
+  DBI::dbExecute(con, sprintf(
+    "INSERT INTO note (note_id, person_id, note_date, note_type_concept_id, note_class_concept_id, note_text, encoding_concept_id, language_concept_id) VALUES (%d, %d, CAST('%s' AS DATE), 32817, 0, '[REDACTED_ZERO_PHI]', 32678, 4180186);",
+    row$person_id, row$person_id, row$note_date
+  ))
   te <- if (identical(row$assertion_status, "NEGATED")) "N" else if (identical(row$assertion_status, "CONDITIONAL")) "U" else "Y"
   ttemp <- if (identical(row$assertion_status, "HISTORICAL")) "historical" else "present"
   tmod <- sprintf("assertion=%s;provenance=%s", row$assertion_status, row$provenance)
   DBI::dbExecute(con, sprintf(
-    "INSERT INTO \"note_nlp\" (note_nlp_id, note_id, section_concept_id, snippet, \"offset\", lexical_variant, note_nlp_concept_id, term_exists, term_temporal, term_modifiers) VALUES (%d, %d, 0, '', '%s', '%s', %d, '%s', '%s', '%s');",
-    i, row$person_id, row$offset_pos, row$concept_key, row$target_concept_id, te, ttemp, tmod
+    "INSERT INTO \"note_nlp\" (note_nlp_id, note_id, section_concept_id, snippet, \"offset\", lexical_variant, note_nlp_concept_id, nlp_date, term_exists, term_temporal, term_modifiers) VALUES (%d, %d, 0, '', '%s', '%s', %d, CAST('%s' AS DATE), '%s', '%s', '%s');",
+    i, row$person_id, row$offset_pos, row$concept_key, row$target_concept_id, row$note_date, te, ttemp, tmod
   ))
 }
+
+# Re-sequence primary keys & rebuild observation_period / condition_era / drug_era after domain routing
+DBI::dbExecute(con, "
+  CREATE OR REPLACE TABLE condition_occurrence AS SELECT ROW_NUMBER() OVER (ORDER BY person_id, condition_start_date, condition_concept_id) AS condition_occurrence_id, * EXCLUDE (condition_occurrence_id) FROM condition_occurrence;
+  CREATE OR REPLACE TABLE procedure_occurrence AS SELECT ROW_NUMBER() OVER (ORDER BY person_id, procedure_date, procedure_concept_id) AS procedure_occurrence_id, * EXCLUDE (procedure_occurrence_id) FROM procedure_occurrence;
+  CREATE OR REPLACE TABLE measurement AS SELECT ROW_NUMBER() OVER (ORDER BY person_id, measurement_date, measurement_concept_id) AS measurement_id, * EXCLUDE (measurement_id) FROM measurement;
+  CREATE OR REPLACE TABLE \"observation\" AS SELECT ROW_NUMBER() OVER (ORDER BY person_id, observation_date, observation_concept_id) AS observation_id, * EXCLUDE (observation_id) FROM \"observation\";
+")
+for (stmt in comp_duck$eras) {
+  DBI::dbExecute(con, stmt)
+}
+# Ensure observation_period covers all 6 clinical event tables (visits, conditions, drugs, procedures, measurements, observations)
+DBI::dbExecute(con, "
+  DELETE FROM observation_period;
+  INSERT INTO observation_period (observation_period_id, person_id, observation_period_start_date, observation_period_end_date, period_type_concept_id)
+  SELECT ROW_NUMBER() OVER (ORDER BY person_id), person_id, MIN(d1), MAX(d2), 32817
+  FROM (
+    SELECT person_id, visit_start_date AS d1, COALESCE(visit_end_date, visit_start_date) AS d2 FROM visit_occurrence
+    UNION ALL SELECT person_id, condition_start_date, COALESCE(condition_end_date, condition_start_date) FROM condition_occurrence
+    UNION ALL SELECT person_id, drug_exposure_start_date, COALESCE(drug_exposure_end_date, drug_exposure_start_date) FROM drug_exposure
+    UNION ALL SELECT person_id, procedure_date, COALESCE(procedure_end_date, procedure_date) FROM procedure_occurrence
+    UNION ALL SELECT person_id, measurement_date, measurement_date FROM measurement
+    UNION ALL SELECT person_id, observation_date, observation_date FROM \"observation\"
+  ) s
+  GROUP BY person_id;
+")
 
 # Verify all 6 /sg-omop-cdm-harmonizer invariants
 sg_audit <- list(
@@ -535,7 +708,17 @@ dqd_specs <- list(
   list(id = "plausible_visit_dates", cat = "Plausibility", sql = "SELECT SUM(CASE WHEN visit_end_date < visit_start_date THEN 1 ELSE 0 END) AS v, COUNT(*) AS d FROM visit_occurrence"),
   list(id = "plausible_obs_period", cat = "Plausibility", sql = "SELECT SUM(CASE WHEN observation_period_end_date < observation_period_start_date THEN 1 ELSE 0 END) AS v, COUNT(*) AS d FROM observation_period"),
   list(id = "unmapped_cond_under_15pct", cat = "Completeness", sql = "SELECT CASE WHEN 1.0 * SUM(CASE WHEN condition_concept_id = 0 THEN 1 ELSE 0 END) / COUNT(*) > 0.15 THEN 1 ELSE 0 END AS v, 1 AS d FROM condition_occurrence"),
-  list(id = "unmapped_drug_under_15pct", cat = "Completeness", sql = "SELECT CASE WHEN 1.0 * SUM(CASE WHEN drug_concept_id = 0 THEN 1 ELSE 0 END) / COUNT(*) > 0.15 THEN 1 ELSE 0 END AS v, 1 AS d FROM drug_exposure")
+  list(id = "unmapped_drug_under_15pct", cat = "Completeness", sql = "SELECT CASE WHEN 1.0 * SUM(CASE WHEN drug_concept_id = 0 THEN 1 ELSE 0 END) / COUNT(*) > 0.15 THEN 1 ELSE 0 END AS v, 1 AS d FROM drug_exposure"),
+  list(id = "fk_domain_compliance", cat = "Conformance", sql = "
+    SELECT COALESCE(SUM(cnt), 0) AS v, (SELECT COUNT(*) FROM condition_occurrence) + (SELECT COUNT(*) FROM drug_exposure) + (SELECT COUNT(*) FROM procedure_occurrence) + (SELECT COUNT(*) FROM measurement) + (SELECT COUNT(*) FROM \"observation\") AS d
+    FROM (
+      SELECT COUNT(*) AS cnt FROM condition_occurrence t JOIN concept c ON t.condition_concept_id = c.concept_id WHERE t.condition_concept_id > 0 AND c.domain_id <> 'Condition'
+      UNION ALL SELECT COUNT(*) FROM drug_exposure t JOIN concept c ON t.drug_concept_id = c.concept_id WHERE t.drug_concept_id > 0 AND c.domain_id <> 'Drug'
+      UNION ALL SELECT COUNT(*) FROM procedure_occurrence t JOIN concept c ON t.procedure_concept_id = c.concept_id WHERE t.procedure_concept_id > 0 AND c.domain_id <> 'Procedure'
+      UNION ALL SELECT COUNT(*) FROM measurement t JOIN concept c ON t.measurement_concept_id = c.concept_id WHERE t.measurement_concept_id > 0 AND c.domain_id <> 'Measurement'
+      UNION ALL SELECT COUNT(*) FROM \"observation\" t JOIN concept c ON t.observation_concept_id = c.concept_id WHERE t.observation_concept_id > 0 AND c.domain_id <> 'Observation'
+    ) x
+  ")
 )
 dqd_rows <- lapply(dqd_specs, function(ck) {
   r <- DBI::dbGetQuery(con, ck$sql)
@@ -559,6 +742,7 @@ achilles_summary <- list(
     UNION ALL SELECT 'drug_exposure', COUNT(*), SUM(CASE WHEN drug_concept_id>0 THEN 1 ELSE 0 END) FROM drug_exposure
     UNION ALL SELECT 'procedure_occurrence', COUNT(*), SUM(CASE WHEN procedure_concept_id>0 THEN 1 ELSE 0 END) FROM procedure_occurrence
     UNION ALL SELECT 'measurement', COUNT(*), SUM(CASE WHEN measurement_concept_id>0 THEN 1 ELSE 0 END) FROM measurement
+    UNION ALL SELECT 'observation', COUNT(*), SUM(CASE WHEN observation_concept_id>0 THEN 1 ELSE 0 END) FROM \"observation\"
     UNION ALL SELECT 'image_occurrence', COUNT(*), SUM(CASE WHEN modality_concept_id>0 THEN 1 ELSE 0 END) FROM image_occurrence
   ")
 )
@@ -571,9 +755,15 @@ t6_end <- proc.time()[["elapsed"]]
 # ==============================================================================
 t7_start <- proc.time()[["elapsed"]]
 DBI::dbExecute(con, "
+  DELETE FROM cohort_definition;
+  INSERT INTO cohort_definition (cohort_definition_id, cohort_definition_name, cohort_definition_description, definition_type_concept_id, subject_concept_id)
+  VALUES
+    (1, 'Acute Respiratory Infection', 'Incident ARI with >=365d prior observation', 0, 1147314),
+    (2, 'Cardiometabolic Syndrome', 'HTN / Obesity / T2DM (condition_occurrence + observation + drug_exposure) with >=365d prior observation', 0, 1147314);
+
   CREATE OR REPLACE TABLE cohort (
     cohort_definition_id INTEGER,
-    subject_id BIGINT,
+    subject_id INTEGER,
     cohort_start_date DATE,
     cohort_end_date DATE
   );
@@ -589,10 +779,12 @@ DBI::dbExecute(con, "
     AND (c.condition_start_date - op.observation_period_start_date) >= 365
   GROUP BY c.person_id;
 
-  -- Cohort 2: Cardiometabolic / HTN-Obesity-T2DM (min 365d prior observation)
+  -- Cohort 2: Cardiometabolic / HTN-Obesity-T2DM (including domain-routed observation 4060985, min 365d prior obs)
   INSERT INTO cohort
   WITH ev AS (
     SELECT person_id, condition_start_date AS dt FROM condition_occurrence WHERE condition_concept_id IN (4060985, 320128, 201826)
+    UNION ALL
+    SELECT person_id, observation_date AS dt FROM \"observation\" WHERE observation_concept_id IN (4060985)
     UNION ALL
     SELECT person_id, drug_exposure_start_date AS dt FROM drug_exposure WHERE drug_concept_id IN (40224177, 19078106, 40163924)
   )
@@ -611,7 +803,7 @@ attrition_df <- DBI::dbGetQuery(con, "
   UNION ALL SELECT 1, 'Acute Respiratory Infection', 2, 'Index Respiratory Condition', (SELECT COUNT(DISTINCT person_id) FROM condition_occurrence WHERE condition_concept_id IN (40481087, 4112343, 260139))
   UNION ALL SELECT 1, 'Acute Respiratory Infection', 3, '>= 365d Prior Observation', (SELECT COUNT(*) FROM cohort WHERE cohort_definition_id = 1)
   UNION ALL SELECT 2, 'Cardiometabolic Syndrome', 1, 'All CDM Persons', (SELECT COUNT(*) FROM person)
-  UNION ALL SELECT 2, 'Cardiometabolic Syndrome', 2, 'Index Cardiometabolic Dx/Rx', (SELECT COUNT(DISTINCT person_id) FROM (SELECT person_id FROM condition_occurrence WHERE condition_concept_id IN (4060985, 320128, 201826) UNION ALL SELECT person_id FROM drug_exposure WHERE drug_concept_id IN (40224177, 19078106, 40163924)) u)
+  UNION ALL SELECT 2, 'Cardiometabolic Syndrome', 2, 'Index Cardiometabolic Dx/Obs/Rx', (SELECT COUNT(DISTINCT person_id) FROM (SELECT person_id FROM condition_occurrence WHERE condition_concept_id IN (4060985, 320128, 201826) UNION ALL SELECT person_id FROM \"observation\" WHERE observation_concept_id IN (4060985) UNION ALL SELECT person_id FROM drug_exposure WHERE drug_concept_id IN (40224177, 19078106, 40163924)) u)
   UNION ALL SELECT 2, 'Cardiometabolic Syndrome', 3, '>= 365d Prior Observation', (SELECT COUNT(*) FROM cohort WHERE cohort_definition_id = 2)
   ORDER BY cohort_id, step
 ")

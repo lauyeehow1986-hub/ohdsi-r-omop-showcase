@@ -2,9 +2,9 @@
   "timings_sec": {
     "stage1_vault": 29.48,
     "stage2_rwhiterabbit": 22.85,
-    "stage4_rusagi": 1.48,
-    "stage5_rrabbit_cdm": 33.21,
-    "stage6_dqd_achilles": 0.15,
+    "stage4_rusagi": 1.53,
+    "stage5_rrabbit_cdm": 38,
+    "stage6_dqd_achilles": 0.2,
     "stage7_cohorts": 0.13
   },
   "stage1_2": {
@@ -456,7 +456,7 @@
   "stage5_dry_run_passed": true,
   "stage5_total_cdm_rows": 450939,
   "stage6_dqd_summary": {
-    "n_checks": 15,
+    "n_checks": 16,
     "all_passed": true
   },
   "stage6_achilles": {
@@ -471,8 +471,8 @@
     ],
     "obs_period_years": [
       {
-        "mean_years": 27.52,
-        "median_years": 21.39
+        "mean_years": 27.74,
+        "median_years": 21.62
       }
     ],
     "visit_stitching": {
@@ -482,15 +482,15 @@
     },
     "ucum_measurement_coverage": [
       {
-        "total_rows": 299133,
+        "total_rows": 293678,
         "ucum_mapped_rows": 148217
       }
     ],
     "domain_mapping_coverage": [
       {
         "table_name": "condition_occurrence",
-        "n_rows": 8377,
-        "mapped_rows": 8377
+        "n_rows": 7761,
+        "mapped_rows": 7761
       },
       {
         "table_name": "drug_exposure",
@@ -499,13 +499,18 @@
       },
       {
         "table_name": "procedure_occurrence",
-        "n_rows": 34981,
-        "mapped_rows": 34981
+        "n_rows": 27246,
+        "mapped_rows": 27246
       },
       {
         "table_name": "measurement",
-        "n_rows": 299133,
-        "mapped_rows": 289033
+        "n_rows": 293678,
+        "mapped_rows": 283578
+      },
+      {
+        "table_name": "observation",
+        "n_rows": 13809,
+        "mapped_rows": 13809
       },
       {
         "table_name": "image_occurrence",
@@ -534,7 +539,7 @@
       "cohort_name": "Acute Respiratory Infection",
       "step": 3,
       "criterion": ">= 365d Prior Observation",
-      "n_persons": 994
+      "n_persons": 997
     },
     {
       "cohort_id": 2,
@@ -547,7 +552,7 @@
       "cohort_id": 2,
       "cohort_name": "Cardiometabolic Syndrome",
       "step": 2,
-      "criterion": "Index Cardiometabolic Dx/Rx",
+      "criterion": "Index Cardiometabolic Dx/Obs/Rx",
       "n_persons": 620
     },
     {
@@ -555,25 +560,25 @@
       "cohort_name": "Cardiometabolic Syndrome",
       "step": 3,
       "criterion": ">= 365d Prior Observation",
-      "n_persons": 456
+      "n_persons": 459
     }
   ],
   "stage7_outcomes": [
     {
       "cohort_name": "Acute Respiratory",
-      "n_subjects": 994,
-      "n_with_ip_or_er": 567,
-      "total_person_years": 6143.6,
-      "incidence_per_1000_py": 92.29
+      "n_subjects": 997,
+      "n_with_ip_or_er": 575,
+      "total_person_years": 6391.3,
+      "incidence_per_1000_py": 89.97
     },
     {
       "cohort_name": "Cardiometabolic",
-      "n_subjects": 456,
-      "n_with_ip_or_er": 325,
-      "total_person_years": 11289.7,
-      "incidence_per_1000_py": 28.79
+      "n_subjects": 459,
+      "n_with_ip_or_er": 328,
+      "total_person_years": 11361.6,
+      "incidence_per_1000_py": 28.87
     }
   ],
-  "stage7_cohort_overlap": 408,
-  "duckdb_size_mb": 7.012
+  "stage7_cohort_overlap": 411,
+  "duckdb_size_mb": 18.012
 }

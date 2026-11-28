@@ -10,9 +10,9 @@ This reproducible showcase runs all 8 stages of [`/ohdsi-r-omop-orchestrator`](h
 | **2. Safe Profile** | `rwhiterabbit` (`wr_pii_profile('sg')`, `min_cell=10`) | `16` tables (`471,836` rows) scanned in `22.85s`; `64` PII fields redacted; `SSN` extraction refused |
 | **3. Clean & UCUM Normalize** | MCP `clean_and_audit_clinical_csv` | Drugs `42,989 -> 42,937` (`52` quarantined: `44` supplies, `8` dupes); Labs `299,697 -> 299,133` (`564` quarantined: `63` post-death >60d, `59` negative, `442` dupes; `148,653` UCUM normalized) |
 | **4. Hybrid Automap (Offline `rusagi` + Live `omophub` MCP)** | `rusagi` (`sg` preset, `0.70` gate) + Tier-3 `omophub` MCP | Term coverage lifted **`516/526` (`98.1%`) -> `525/526` (`99.8%`)** across all 5 vocabularies; `S1234567A` NRIC -> `PHI_BLOCKED` (zero PHI sent to OMOPHub) |
-| **5. Visit Stitch, CDM v5.4 & SG Harmonizer** | `rrabbit` + 24h Stitch + `/sg-omop-cdm-harmonizer` | `53,346` encounters -> `50,169` stitched visits (`3,177` collapsed); `450,939` CDM dry-run rows (`0` NULL / `0` orphans); all 6 SG assertion & HIB SHI enclave checks passed (`33.21s`) |
-| **6. DQD + ACHILLES + Drift** | Blocking 15-check DQD + DuckDB ACHILLES | **`15 / 15` DQD checks passed**; row coverage **`376,183 / 386,283` (`97.4%`)** (up from `88.5%`); `148,217` UCUM labs; persistent DB `7.012 MB` (`0.15s`) |
-| **7. Phenotype & Cohorts** | Computable 365d Prior Obs Cohorts | Acute Respiratory `n = 994` (`92.29 / 1,000 PY`); Cardiometabolic `n = 456` (`28.79 / 1,000 PY`); overlap `n = 408` (`0.13s`) |
+| **5. Visit Stitch, CDM v5.4 & SG Harmonizer** | `rrabbit` + 24h Stitch + `/sg-omop-cdm-harmonizer` | `53,346` encounters -> `50,169` stitched visits (`3,177` collapsed); `450,939` CDM dry-run rows (`0` NULL / `0` orphans); all 6 SG assertion & HIB SHI enclave checks passed (`38.00s`) |
+| **6. DQD + ACHILLES + Drift** | Blocking 16-check DQD + Official **OHDSI `DataQualityDashboard` 2.9.1** | **16 / 16 blocking PASS**; Official OHDSI DQD **`1,168 / 1,186` (`98.48%` evaluated, `99.24%` overall, `0` errors, `0` `fkDomain` violations)** in `222.3s`; persistent DB `18.012 MB` |
+| **7. Phenotype & Cohorts** | Computable 365d Prior Obs Cohorts | Acute Respiratory `n = 997` (`89.97 / 1,000 PY`); Cardiometabolic `n = 459` (`28.87 / 1,000 PY`); overlap `n = 411` (`0.13s`) |
 | **8. Disclosure & HealthDCAT-AP** | MCP `apply_small_cell_suppression(10)` + `generate_healthdcat_ap` | **`4` small strata (`5`, `8`) masked to `<10`** in `cohort_table1_suppressed.csv`; EHDS HealthDCAT-AP Release 8 JSON-LD emitted |
 
 ## Hybrid Tier-3 `omophub` MCP Escalations & Clinician HITL Overrides (20 Terms)
@@ -42,34 +42,58 @@ This reproducible showcase runs all 8 stages of [`/ohdsi-r-omop-orchestrator`](h
 | `hitl_override_fuzzy_drift` | `SYNTHEA_PROC` | `66348005` | Childbirth | **`4128030`** | Delivery procedure | SNOMED / Procedure | `search_concepts` |
 | `hitl_override_fuzzy_drift` | `SYNTHEA_PROC` | `433236007` | Transthoracic echocardiography | **`4335825`** | Transthoracic echocardiography | SNOMED / Procedure | `get_concept_by_code` |
 
-## Before vs. After Row-Level Standard Concept Coverage
+## Before vs. After Source-Domain Standard Concept Coverage
 
-| CDM Table | Total Clean Rows | Before (Offline `rusagi`) | After (+ Live `omophub` MCP) | Newly Mapped Rows |
+| Synthea Source Domain | Total Clean Rows | Before (Clinically Valid Offline) | After (+ Live `omophub` MCP & HITL) | Newly Mapped Rows |
 | :--- | ---: | ---: | ---: | ---: |
 | `condition_occurrence` | 8,377 | 8,060 (`96.2%`) | **8,377 (`100.0%`)** | **+317** |
 | `drug_exposure` | 42,937 | 35,056 (`81.7%`) | **42,937 (`100.0%`)** | **+7,881** |
 | `procedure_occurrence` | 34,981 | 33,618 (`96.1%`) | **34,981 (`100.0%`)** | **+1,363** |
 | `measurement` | 299,133 | 264,625 (`88.5%`) | **289,033 (`96.6%`)** | **+24,408** |
 | `image_occurrence` | 855 | 328 (`38.4%`) | **855 (`100.0%`)** | **+527** |
-| **Total Across 5 Domains** | **386,283** | **341,687 (`88.5%`)** | **376,183 (`97.4%`)** | **+34,496** |
+| **Total Across 5 Source Domains** | **386,283** | **341,687 (`88.5%`)** | **376,183 (`97.4%`)** | **+34,496** |
+
+## Post-`fkDomain` Routing OMOP CDM v5.4 Table Distribution
+
+> Every clinical event was routed to its strict OMOP concept `domain_id` table (`0` `fkDomain` cross-domain violations across 386,286 rows; `13,809` Observation-domain findings moved cleanly into `observation`, incl. `3` SG-MEDIATOR harmonizer rows).
+
+| OMOP CDM v5.4 Table | Post-Routing Rows | Mapped (`concept_id > 0`) | Coverage |
+| :--- | ---: | ---: | ---: |
+| `condition_occurrence` | 7,761 | 7,761 | **`100.00%`** |
+| `drug_exposure` | 42,937 | 42,937 | **`100.00%`** |
+| `procedure_occurrence` | 27,246 | 27,246 | **`100.00%`** |
+| `measurement` | 293,678 | 283,578 | **`96.56%`** |
+| `observation` | 13,809 | 13,809 | **`100.00%`** |
+| `image_occurrence` | 855 | 855 | **`100.00%`** |
+| **Total Across 6 Clinical/Imaging Tables** | **386,286** | **376,186** | **`97.39%`** |
+
+## Official OHDSI `DataQualityDashboard` v2.9.1 Verification (CDM v5.4, `222.33s`)
+
+- **Overall Evaluated Score:** **`1,168 / 1,186` (`98.48%`)** passed (`99.24%` incl. `1,198` N/A checks) with **`0` SQL execution errors** and **`0` `fkDomain` / PK / FK / required-column violations**.
+
+| Category | Total | Evaluated | Passed | Failed | Not Applicable | Errors | Pass % (Evaluated) |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Completeness** | 502 | 287 | 286 | 1 | 215 | 0 | **`99.65%`** |
+| **Conformance** | 1,069 | 714 | 710 | 4 | 355 | 0 | **`99.44%`** |
+| **Plausibility** | 813 | 185 | 172 | 13 | 628 | 0 | **`92.97%`** |
 
 ## Disclosure-Controlled Cohort Table 1 (`min_cell_count = 10` PDPA/TRUST)
 
 | Cohort | Sex | Race | Person Count (Suppressed) | Mean Age |
 | :--- | :--- | :--- | :--- | :--- |
-| Acute Respiratory | Female | White | **420** | 36.7 |
-| Acute Respiratory | Male | White | **394** | 36.2 |
-| Acute Respiratory | Male | Black | **46** | 39.3 |
+| Acute Respiratory | Female | White | **422** | 36.6 |
+| Acute Respiratory | Male | White | **394** | 36.1 |
+| Acute Respiratory | Male | Black | **47** | 38.9 |
 | Acute Respiratory | Female | Black | **43** | 34.3 |
 | Acute Respiratory | Male | Asian | **40** | 36.1 |
 | Acute Respiratory | Female | Asian | **38** | 41.3 |
 | Acute Respiratory | Male | Other | **<10** | 54.5 |
 | Acute Respiratory | Female | Other | **<10** | 34.6 |
-| Cardiometabolic | Female | White | **207** | 26.3 |
-| Cardiometabolic | Male | White | **154** | 26.3 |
+| Cardiometabolic | Female | White | **208** | 26.3 |
+| Cardiometabolic | Male | White | **156** | 26.4 |
 | Cardiometabolic | Female | Asian | **24** | 33.0 |
 | Cardiometabolic | Female | Black | **22** | 23.5 |
-| Cardiometabolic | Male | Asian | **21** | 26.0 |
+| Cardiometabolic | Male | Asian | **21** | 25.9 |
 | Cardiometabolic | Male | Black | **15** | 25.9 |
 | Cardiometabolic | Male | Other | **<10** | 29.6 |
 | Cardiometabolic | Female | Other | **<10** | 29.0 |

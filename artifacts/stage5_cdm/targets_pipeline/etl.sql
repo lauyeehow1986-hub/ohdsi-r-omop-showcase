@@ -309,4 +309,4 @@ WHERE drug_concept_id > 0
 GROUP BY person_id, drug_concept_id;
 
 INSERT INTO "cdm_source" (cdm_source_name, cdm_source_abbreviation, cdm_holder, source_description, cdm_etl_reference, source_release_date, cdm_release_date, cdm_version, cdm_version_concept_id, vocabulary_version)
-SELECT 'showcase_sg_synthea_cdm_v54', 'RRABBIT', 'OHDSI Pure-R Toolchain', 'Compiled by rrabbit 0.1.0', 'https://github.com/lauyeehow1986-hub/rrabbit', CAST('2026-11-28' AS DATE), CAST('2026-11-28' AS DATE), 'v5.4', 756265, 'v5.0';
+SELECT 'showcase_sg_synthea_cdm_v54', 'RRABBIT', 'OHDSI Pure-R Toolchain', 'Compiled by rrabbit 0.1.0', 'https://github.com/lauyeehow1986-hub/rrabbit', CAST('2026-11-29' AS DATE), CAST('2026-11-29' AS DATE), 'v5.4', 756265, 'v5.0';

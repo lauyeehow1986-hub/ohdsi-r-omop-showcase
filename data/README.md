@@ -7,7 +7,7 @@ All files in this directory are exported directly from the 8-stage showcase pipe
 ## Quick Verification
 
 - **In your browser (GitHub CSV viewer):**
-  - Full Code Reconciliation across all `524` unique source codes (`offline_rusagi` vs `omophub_mcp_tier3` vs `unmapped_k_anon_lt10`): [`verification/source_to_cdm_code_audit.csv`](verification/source_to_cdm_code_audit.csv)
+  - Full Code Reconciliation across all `527` unique source codes (`offline_rusagi`, `omophub_mcp_tier3`, `sg_harmonizer_nlp_affirmed`, `unmapped_no_omop_standard`): [`verification/source_to_cdm_code_audit.csv`](verification/source_to_cdm_code_audit.csv)
   - Representative Mapped Rows (`25` joined rows across Condition, Drug, Procedure, Measurement, Image): [`verification/sample_mapped_records.csv`](verification/sample_mapped_records.csv)
 - **Locally in 1 command (base R only, zero extra packages required):**
   ```bash
@@ -40,19 +40,19 @@ All files in this directory are exported directly from the 8-stage showcase pipe
 | CDM Table | Rows | Compressed Size | Notes |
 | :--- | ---: | ---: | :--- |
 | [`person.csv.gz`](mapped_omop_cdm/person.csv.gz) | 1,171 | 0.01 MB | Pseudonymized integer `person_id` only |
-| [`observation_period.csv.gz`](mapped_omop_cdm/observation_period.csv.gz) | 1,171 | 0.01 MB | Mean span `27.52` yrs (`median 21.39` yrs) |
+| [`observation_period.csv.gz`](mapped_omop_cdm/observation_period.csv.gz) | 1,171 | 0.01 MB | Mean span `27.74` yrs (`median 21.62` yrs) |
 | [`visit_occurrence.csv.gz`](mapped_omop_cdm/visit_occurrence.csv.gz) | 50,169 | 0.45 MB | `53,346` raw encounters stitched across 24h gaps (`3,177` collapsed) |
-| [`visit_detail.csv.gz`](mapped_omop_cdm/visit_detail.csv.gz) | 53,346 | 0.58 MB | Preserves 1:1 encounter granularity |
-| [`condition_occurrence.csv.gz`](mapped_omop_cdm/condition_occurrence.csv.gz) | 8,377 | 0.14 MB | **`8,377` mapped (`100.0%`)** (including rare `<10` codes mapped locally in air-gapped enclave) |
-| [`condition_era.csv.gz`](mapped_omop_cdm/condition_era.csv.gz) | 7,165 | 0.08 MB | Built from mapped conditions (`> 0`) |
+| [`visit_detail.csv.gz`](mapped_omop_cdm/visit_detail.csv.gz) | 53,346 | 0.62 MB | Preserves 1:1 encounter granularity |
+| [`condition_occurrence.csv.gz`](mapped_omop_cdm/condition_occurrence.csv.gz) | 7,761 | 0.12 MB | **`7,761` mapped (`100.0%`)** after strict `fkDomain` routing (`0` cross-domain mismatches) |
+| [`condition_era.csv.gz`](mapped_omop_cdm/condition_era.csv.gz) | 6,545 | 0.07 MB | Built from `fkDomain`-verified conditions (`> 0`) |
 | [`drug_exposure.csv.gz`](mapped_omop_cdm/drug_exposure.csv.gz) | 42,937 | 0.47 MB | `52` consumables/dupes removed; **`42,937` mapped (`100.0%`)** including `Terfenadine 60 MG` (`141918 -> 1150837`) |
 | [`drug_era.csv.gz`](mapped_omop_cdm/drug_era.csv.gz) | 4,980 | 0.06 MB | Built from mapped drugs (`> 0`) |
-| [`procedure_occurrence.csv.gz`](mapped_omop_cdm/procedure_occurrence.csv.gz) | 34,981 | 0.43 MB | **`34,981` mapped (`100.0%`)** including 17-digit `16335031000119103` HRCT (`328` rows -> `36713048`) |
-| [`measurement.csv.gz`](mapped_omop_cdm/measurement.csv.gz) | 299,133 | 3.75 MB | `564` bad labs removed; `289,033` mapped (`96.62%`); `10,100` `DALY` unmapped (`no OMOP standard`); `148,217` UCUM-linked |
+| [`procedure_occurrence.csv.gz`](mapped_omop_cdm/procedure_occurrence.csv.gz) | 27,246 | 0.25 MB | **`27,246` mapped (`100.0%`)** after `fkDomain` routing (incl. 17-digit `16335031000119103` HRCT -> `36713048`) |
+| [`measurement.csv.gz`](mapped_omop_cdm/measurement.csv.gz) | 293,678 | 3.75 MB | `564` bad labs removed; `283,578` mapped (`96.56%`); `10,100` `DALY` unmapped (`no OMOP standard`); `148,217` UCUM-linked |
+| [`observation.csv.gz`](mapped_omop_cdm/observation.csv.gz) | 13,809 | 0.14 MB | **`13,809` mapped (`100.0%`)**: `639` from conditions + `12,917` from measurements + `250` from procedures routed by strict `fkDomain` + `3` SG Harmonizer rows (`4275495` planned/staged PCI + historical/family) |
 | [`image_occurrence.csv.gz`](mapped_omop_cdm/image_occurrence.csv.gz) | 855 | 0.03 MB | **`855` mapped (`100.0%`)**: `CT` `4300757`, `DX` `4178367`, `US` `4037672`, `CR` `4056681` |
-| [`observation.csv.gz`](mapped_omop_cdm/observation.csv.gz) | 3 | 0.0002 MB | SG Harmonizer planned/staged PCI (`4275495`) + historical/family routing |
 | [`note_nlp.csv.gz`](mapped_omop_cdm/note_nlp.csv.gz) | 7 | 0.0004 MB | Assertion tags preserved with `snippet = ""` (zero PHI leakage) |
-| [`concept.csv.gz`](mapped_omop_cdm/concept.csv.gz) | 2,509 | 0.04 MB | `2,490` Eunomia + `19` live OMOPHub Standard concepts |
+| [`concept.csv.gz`](mapped_omop_cdm/concept.csv.gz) | 2,523 | 0.05 MB | Eunomia + live OMOPHub Standard & structural concepts |
 | [`stcm.csv.gz`](mapped_omop_cdm/stcm.csv.gz) | 525 | 0.01 MB | `506` local offline `rusagi` + `19` live `omophub` MCP (`DALY` explicitly unmapped) |
-| [`cohort.csv.gz`](mapped_omop_cdm/cohort.csv.gz) | 1,450 | 0.01 MB | Acute Respiratory (`994`) + Cardiometabolic (`456`) |
+| [`cohort.csv.gz`](mapped_omop_cdm/cohort.csv.gz) | 1,456 | 0.01 MB | Acute Respiratory (`997`) + Cardiometabolic (`459`) |
 | [`cdm_source.csv.gz`](mapped_omop_cdm/cdm_source.csv.gz) | 1 | 0.0002 MB | ETL provenance metadata |

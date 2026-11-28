@@ -1,7 +1,7 @@
 #mapping_set_id: https://example.org/mappings/rusagi
 #mapping_set_title: "rusagi OMOP terminology mappings"
 #license: https://creativecommons.org/publicdomain/zero/1.0/
-#mapping_date: "2026-11-28"
+#mapping_date: "2026-11-29"
 #curie_map:
 #  OMOP: https://athena.ohdsi.org/search-terms/terms/
 #  LOCAL: https://example.org/mappings/rusagi/

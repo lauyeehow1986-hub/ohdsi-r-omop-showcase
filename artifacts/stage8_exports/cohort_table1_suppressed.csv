@@ -1,17 +1,17 @@
 cohort_name,sex,race,person_count,mean_age_at_index
-Acute Respiratory,Female,White,420,36.7
-Acute Respiratory,Male,White,394,36.2
-Acute Respiratory,Male,Black,46,39.3
+Acute Respiratory,Female,White,422,36.6
+Acute Respiratory,Male,White,394,36.1
+Acute Respiratory,Male,Black,47,38.9
 Acute Respiratory,Female,Black,43,34.3
 Acute Respiratory,Male,Asian,40,36.1
 Acute Respiratory,Female,Asian,38,41.3
 Acute Respiratory,Male,Other,<10,54.5
 Acute Respiratory,Female,Other,<10,34.6
-Cardiometabolic,Female,White,207,26.3
-Cardiometabolic,Male,White,154,26.3
+Cardiometabolic,Female,White,208,26.3
+Cardiometabolic,Male,White,156,26.4
 Cardiometabolic,Female,Asian,24,33
 Cardiometabolic,Female,Black,22,23.5
-Cardiometabolic,Male,Asian,21,26
+Cardiometabolic,Male,Asian,21,25.9
 Cardiometabolic,Male,Black,15,25.9
 Cardiometabolic,Male,Other,<10,29.6
 Cardiometabolic,Female,Other,<10,29
