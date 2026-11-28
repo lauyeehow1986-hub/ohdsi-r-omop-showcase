@@ -64,9 +64,9 @@ omophub_sg_cache <- data.frame(
 )
 utils::write.csv(omophub_sg_cache, file.path(s4_dir, "uncoded_sg_omophub_resolutions.csv"), row.names = FALSE)
 
-# 50 messy, ZERO-CODE Singapore / Commonwealth free-text clinical strings + 2 safety guards
+# 51 messy, ZERO-CODE Singapore / Commonwealth free-text clinical strings + 3 safety guards
 bench <- data.frame(
-  source_code = sprintf("SG_%02d", 1:50),
+  source_code = sprintf("SG_%02d", 1:51),
   source_label = c(
     # 1..21 Conditions (abbreviations, Commonwealth spellings, local jargon)
     "HTN",
@@ -120,9 +120,10 @@ bench <- data.frame(
     "12-lead ECG",
     "PCI coronary stent",
     "CABG surgery",
-    # 49..50 Clinical Safety & Abstention Guards
+    # 49..51 Clinical Safety & Abstention Guards (incl. inline NRIC vs pure NRIC)
     "S1234567A HTN",
-    "DALY_SG_METRIC"
+    "DALY_SG_METRIC",
+    "S1234567A"
   ),
   domain_hint = c(
     rep("Condition", 21L),
@@ -130,7 +131,8 @@ bench <- data.frame(
     rep("Measurement", 7L),
     rep("Procedure", 4L),
     "Condition",
-    "Measurement"
+    "Measurement",
+    "Condition"
   ),
   # Pipe-delimited accepted Standard OMOP concept IDs (primary or ingredient/clinical-drug equivalent)
   accepted_ids = c(
@@ -143,7 +145,7 @@ bench <- data.frame(
     "1332419|1332418", "19059056|1112807", "923645", "1539411|1539403", "1310149|40163554",
     "3004410", "3004249", "3012888", "37208635", "4132152", "37398230", "4197602",
     "4058286|4163872", "4145308", "4216130", "4336464",
-    "PHI_BLOCKED", "UNMAPPED"
+    "PHI_BLOCKED", "UNMAPPED", "PHI_BLOCKED"
   ),
   stringsAsFactors = FALSE
 )
@@ -224,18 +226,42 @@ t3 <- proc.time()[["elapsed"]]
 res_hyb <- usg_map_terms(bench[, c("source_code", "source_label", "domain_hint")], idx, profile = prof_sg, escalator = sg_escalator)
 t3_sec <- round(proc.time()[["elapsed"]] - t3, 3)
 
+# Strategy 4: Opt-in phi_action = "redact_and_map" (rusagi v0.2.1) — scrubs inline NRIC locally before air-gapped map
+prof_sg_red <- usg_match_profile(
+  "sg",
+  expand_abbreviations = TRUE,
+  normalize_commonwealth = TRUE,
+  strip_dosage_noise = TRUE,
+  review_threshold = 0.72,
+  abstain_below = 0.65,
+  phi_action = "redact_and_map"
+)
+res_red <- usg_map_terms(bench[, c("source_code", "source_label", "domain_hint")], idx, profile = prof_sg_red, escalator = sg_escalator)
+
+# Strictly verify both default "block" and opt-in "redact_and_map" invariants
+stopifnot(
+  identical(res_hyb$mappings$mapping_status[[49L]], "PHI_BLOCKED"),
+  identical(res_red$mappings$source_label[[49L]], "HTN"),
+  !grepl("S1234567A", res_red$mappings$source_label[[49L]], fixed = TRUE),
+  identical(as.integer(res_red$mappings$concept_id[[49L]]), 320128L),
+  identical(res_hyb$mappings$mapping_status[[51L]], "PHI_BLOCKED"),
+  identical(res_red$mappings$mapping_status[[51L]], "PHI_BLOCKED")
+)
+
 ok_raw <- eval_mapping(res_raw$mappings, bench)
 ok_off <- eval_mapping(res_off$mappings, bench)
 ok_hyb <- eval_mapping(res_hyb$mappings, bench)
 
-# Summary across 48 clinical free-text strings + all 50 (incl. PHI & abstain)
+# Summary across 48 clinical free-text strings + all 51 (incl. inline PHI, abstain, pure NRIC)
 clin_idx <- 1:48
+n_tot_bench <- nrow(bench)
 summary_df <- data.frame(
-  strategy = c("Raw Lexical Baseline (Usagi-style)", "Offline rusagi v0.2.0 (SG Air-Gapped)", "Hybrid rusagi v0.2.0 + OMOPHub MCP"),
+  strategy = c("Raw Lexical Baseline (Usagi-style)", "Offline rusagi v0.2.1 (SG Air-Gapped)", "Hybrid rusagi v0.2.1 + OMOPHub MCP"),
   clinical_correct_48 = c(sum(ok_raw[clin_idx]), sum(ok_off[clin_idx]), sum(ok_hyb[clin_idx])),
   clinical_accuracy_pct = round(100.0 * c(sum(ok_raw[clin_idx]), sum(ok_off[clin_idx]), sum(ok_hyb[clin_idx])) / 48.0, 1),
-  guards_correct_50 = c(sum(ok_raw), sum(ok_off), sum(ok_hyb)),
-  total_accuracy_pct = round(100.0 * c(sum(ok_raw), sum(ok_off), sum(ok_hyb)) / 50.0, 1),
+  guards_correct_total = c(sum(ok_raw), sum(ok_off), sum(ok_hyb)),
+  total_terms = rep(n_tot_bench, 3L),
+  total_accuracy_pct = round(100.0 * c(sum(ok_raw), sum(ok_off), sum(ok_hyb)) / n_tot_bench, 1),
   runtime_sec = c(t1_sec, t2_sec, t3_sec),
   stringsAsFactors = FALSE
 )
@@ -258,11 +284,17 @@ out_detail <- data.frame(
   hybrid_method = res_hyb$mappings$match_method,
   hybrid_status = res_hyb$mappings$mapping_status,
   hybrid_correct = ok_hyb,
+  redact_map_label = res_red$mappings$source_label,
+  redact_map_concept_id = res_red$mappings$concept_id,
+  redact_map_concept_name = res_red$mappings$concept_name,
+  redact_map_status = res_red$mappings$mapping_status,
   stringsAsFactors = FALSE
 )
 utils::write.csv(out_detail, file.path(out_ver, "uncoded_sg_freetext_benchmark.csv"), row.names = FALSE, na = "")
 
 print(summary_df, row.names = FALSE)
+cat("\n=== Safety & phi_action Side-by-Side (SG_49..SG_51) ===\n")
+print(out_detail[49:51, c("source_code", "source_label", "hybrid_status", "redact_map_label", "redact_map_concept_id", "redact_map_concept_name", "redact_map_status")], row.names = FALSE)
 if (any(!ok_hyb)) {
   cat("\nHybrid misses:\n")
   print(out_detail[!ok_hyb, c("source_code", "source_label", "accepted_ids", "hybrid_concept_id", "hybrid_status")], row.names = FALSE)

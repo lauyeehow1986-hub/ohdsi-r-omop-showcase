@@ -9,7 +9,7 @@ All files in this directory are exported directly from the 8-stage showcase pipe
 - **In your browser (GitHub CSV viewer):**
   - Full Code Reconciliation across all `527` unique source codes (`offline_rusagi`, `omophub_mcp_tier3`, `sg_harmonizer_nlp_affirmed`, `unmapped_no_omop_standard`): [`verification/source_to_cdm_code_audit.csv`](verification/source_to_cdm_code_audit.csv)
   - Representative Mapped Rows (`25` joined rows across Condition, Drug, Procedure, Measurement, Image): [`verification/sample_mapped_records.csv`](verification/sample_mapped_records.csv)
-  - 50-Term Uncoded Free-Text SG Benchmark (`18.8%` Raw Baseline -> `83.3%` Offline `rusagi` `v0.2.0` -> `95.8%` Hybrid + `omophub` MCP): [`verification/uncoded_sg_freetext_benchmark.csv`](verification/uncoded_sg_freetext_benchmark.csv)
+  - 51-Term Uncoded Free-Text SG Benchmark (`18.8%` Raw Baseline -> `83.3%` Offline `rusagi` `v0.2.1` -> `95.8%` Hybrid + `omophub` MCP, incl. side-by-side `phi_action = "block"` vs `"redact_and_map"` on `SG_49..SG_51`): [`verification/uncoded_sg_freetext_benchmark.csv`](verification/uncoded_sg_freetext_benchmark.csv)
 - **Locally in 1 command (base R only, zero extra packages required):**
   ```bash
   Rscript scripts/verify_mapping.R

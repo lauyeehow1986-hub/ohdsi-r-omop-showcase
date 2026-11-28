@@ -120,7 +120,7 @@ if (!is.null(sg_bench) && nrow(sg_bench) >= 3L) {
   png(file.path(cht_dir, "fig5_uncoded_sg_benchmark.png"), width = 1140, height = 620, res = 144)
   op <- par(mar = c(5.4, 5.0, 4.2, 1.5), bty = "l")
   b_pct <- sg_bench$clinical_accuracy_pct
-  b_labs <- c("Raw Lexical\n(Usagi-Style Baseline)", "Offline rusagi v0.2.0\n(SG Air-Gapped)", "Hybrid rusagi v0.2.0\n+ Live OMOPHub MCP")
+  b_labs <- c("Raw Lexical\n(Usagi-Style Baseline)", "Offline rusagi v0.2.1\n(SG Air-Gapped)", "Hybrid rusagi v0.2.1\n+ Live OMOPHub MCP")
   b_cols <- c("#94a3b8", "#1b4965", "#2a9d8f")
   bp <- barplot(b_pct, names.arg = rep("", length(b_pct)), col = b_cols, border = NA,
                 ylim = c(0, 118), yaxt = "n", ylab = "Top-1 Accuracy on 48 Uncoded Terms (%)")
@@ -130,7 +130,7 @@ if (!is.null(sg_bench) && nrow(sg_bench) >= 3L) {
   mtext(b_labs, side = 1, at = bp, line = 1.6, cex = 0.85)
   text(bp, b_pct + 4.5, labels = sprintf("%.1f%% (%d/48)", b_pct, sg_bench$clinical_correct_48), cex = 0.90, font = 2)
   title(main = "Uncoded Clinical Free-Text Benchmark (Zero Source Codes)", line = 2.1, cex.main = 1.06)
-  mtext("50 messy SG ward/formulary strings: 48 clinical terms + 1 NRIC PHI blocker + 1 DALY abstain guard",
+  mtext("51 messy SG ward/formulary strings: 48 clinical terms + 2 NRIC PHI controls (block vs redact_and_map) + 1 abstain guard",
         side = 3, line = 0.6, cex = 0.78, col = "#475569")
   par(op)
   dev.off()
@@ -229,15 +229,15 @@ md <- c(
   }, character(1L)),
   "",
   if (!is.null(sg_bench)) c(
-    "## 50-Term Uncoded Free-Text SG Benchmark (Zero Source Codes)",
+    "## 51-Term Uncoded Free-Text SG Benchmark (Zero Source Codes + `phi_action` Comparison)",
     "",
-    "| Strategy | Clinical Correct (48) | Clinical Accuracy | Total incl. Guards (50) | Runtime |",
+    "| Strategy | Clinical Correct (48) | Clinical Accuracy | Total incl. Guards (51) | Runtime |",
     "| :--- | ---: | ---: | ---: | ---: |",
     vapply(seq_len(nrow(sg_bench)), function(i) {
-      sprintf("| **%s** | %d / 48 | **`%.1f%%`** | %d / 50 (`%.1f%%`) | `%.2fs` |",
+      sprintf("| **%s** | %d / 48 | **`%.1f%%`** | %d / %d (`%.1f%%`) | `%.2fs` |",
               sg_bench$strategy[[i]], sg_bench$clinical_correct_48[[i]],
-              sg_bench$clinical_accuracy_pct[[i]], sg_bench$guards_correct_50[[i]],
-              sg_bench$total_accuracy_pct[[i]], sg_bench$runtime_sec[[i]])
+              sg_bench$clinical_accuracy_pct[[i]], sg_bench$guards_correct_total[[i]],
+              sg_bench$total_terms[[i]], sg_bench$total_accuracy_pct[[i]], sg_bench$runtime_sec[[i]])
     }, character(1L)),
     ""
   ) else character(0),
@@ -283,9 +283,9 @@ dqd_cat_html_rows <- vapply(seq_len(nrow(dqd_cat)), function(i) {
 }, character(1L))
 
 sg_bench_html_rows <- if (!is.null(sg_bench)) vapply(seq_len(nrow(sg_bench)), function(i) {
-  sprintf("<tr><td><strong>%s</strong></td><td>%d / 48</td><td><strong>%.1f%%</strong></td><td>%d / 50 (%.1f%%)</td><td>%.2fs</td></tr>",
+  sprintf("<tr><td><strong>%s</strong></td><td>%d / 48</td><td><strong>%.1f%%</strong></td><td>%d / %d (%.1f%%)</td><td>%.2fs</td></tr>",
           sg_bench$strategy[[i]], sg_bench$clinical_correct_48[[i]], sg_bench$clinical_accuracy_pct[[i]],
-          sg_bench$guards_correct_50[[i]], sg_bench$total_accuracy_pct[[i]], sg_bench$runtime_sec[[i]])
+          sg_bench$guards_correct_total[[i]], sg_bench$total_terms[[i]], sg_bench$total_accuracy_pct[[i]], sg_bench$runtime_sec[[i]])
 }, character(1L)) else character(0)
 
 html_rows <- vapply(seq_len(nrow(t1_sup)), function(i) {
@@ -344,8 +344,8 @@ html <- paste(c(
   paste(dqd_cat_html_rows, collapse = "\n"),
   "</tbody></table>",
   if (!is.null(sg_bench)) c(
-    "<h2>50-Term Uncoded Free-Text SG Benchmark (Zero Source Codes)</h2>",
-    "<table><thead><tr><th>Strategy</th><th>Clinical Correct (48)</th><th>Top-1 Accuracy</th><th>Total incl. Guards (50)</th><th>Runtime</th></tr></thead><tbody>",
+    "<h2>51-Term Uncoded Free-Text SG Benchmark (Zero Source Codes)</h2>",
+    "<table><thead><tr><th>Strategy</th><th>Clinical Correct (48)</th><th>Top-1 Accuracy</th><th>Total incl. Guards (51)</th><th>Runtime</th></tr></thead><tbody>",
     paste(sg_bench_html_rows, collapse = "\n"),
     "</tbody></table>"
   ) else character(0),

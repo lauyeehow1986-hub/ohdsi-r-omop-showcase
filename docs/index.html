@@ -195,18 +195,18 @@
     </div>
     <div class="note"><strong>Transparent Breakdown of the 15 DQD Failures:</strong> 0 <code>fkDomain</code>, <code>isForeignKey</code>, <code>isStandardValidConcept</code>, PK, required-column, temporal, or post-death failures. All 13 Plausibility flags are <code>plausibleValueLow</code> from genuine pre-1970 Synthea historical encounters (<code>min_yob = 1909</code>); the remaining 2 are unitless <code>MEASUREMENT.UNIT_CONCEPT_ID</code> rows and <code>DRUG_ERA</code> <code>fkClass</code> (Clinical Drugs without full ATHENA <code>concept_ancestor</code>) (<a href="https://github.com/lauyeehow1986-hub/ohdsi-r-omop-showcase/blob/main/artifacts/stage6_validation/ohdsi_dqd_failures_errors.csv" target="_blank" rel="noopener">Inspect Failures CSV</a>).</div>
 
-    <h2>Uncoded Free-Text SG Benchmark (50 Messy Clinical Strings, Zero Source Codes)</h2>
+    <h2>Uncoded Free-Text SG Benchmark (51 Messy Clinical Strings + <code>phi_action</code> Comparison)</h2>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Mapping Strategy</th><th>Clinical Correct (48)</th><th>Top-1 Accuracy</th><th>Total incl. Guards (50)</th><th>Runtime</th></tr></thead>
+        <thead><tr><th>Mapping Strategy</th><th>Clinical Correct (48)</th><th>Top-1 Accuracy</th><th>Total incl. Guards (51)</th><th>Runtime</th></tr></thead>
         <tbody>
-          <tr><td>Raw Lexical Baseline (Usagi-style)</td><td>9 / 48</td><td>18.8%</td><td>11 / 50 (22.0%)</td><td>0.14s</td></tr>
-          <tr><td><strong>Offline <code>rusagi</code> v0.2.0 (SG Air-Gapped)</strong></td><td><strong>40 / 48</strong></td><td><strong>83.3%</strong></td><td><strong>42 / 50 (84.0%)</strong></td><td><strong>0.11s</strong></td></tr>
-          <tr><td><strong>Hybrid <code>rusagi</code> v0.2.0 + Zero-PHI <code>omophub</code> MCP</strong></td><td><strong>46 / 48</strong></td><td><strong>95.8%</strong></td><td><strong>48 / 50 (96.0%)</strong></td><td><strong>0.14s</strong></td></tr>
+          <tr><td>Raw Lexical Baseline (Usagi-style)</td><td>9 / 48</td><td>18.8%</td><td>12 / 51 (23.5%)</td><td>0.14s</td></tr>
+          <tr><td><strong>Offline <code>rusagi</code> v0.2.1 (SG Air-Gapped)</strong></td><td><strong>40 / 48</strong></td><td><strong>83.3%</strong></td><td><strong>43 / 51 (84.3%)</strong></td><td><strong>0.11s</strong></td></tr>
+          <tr><td><strong>Hybrid <code>rusagi</code> v0.2.1 + Zero-PHI <code>omophub</code> MCP</strong></td><td><strong>46 / 48</strong></td><td><strong>95.8%</strong></td><td><strong>49 / 51 (96.1%)</strong></td><td><strong>0.14s</strong></td></tr>
         </tbody>
       </table>
     </div>
-    <div class="note"><strong>Uncoded Benchmark Audit:</strong> Evaluates 48 messy SG ward/formulary strings (<code>T. Panadol 500mg TDS PRN</code>, <code>Glucophage 850mg BD PO</code>, <code>NSTEMI</code>, <code>HLD</code>, <code>CXR AP erect</code>, <code>eGFR serum Cr</code>) + 1 NRIC PHI test (<code>S1234567A HTN</code> &rarr; 100% blocked) + 1 <code>DALY_SG_METRIC</code> abstain guard (<a href="https://github.com/lauyeehow1986-hub/ohdsi-r-omop-showcase/blob/main/data/verification/uncoded_sg_freetext_benchmark.csv" target="_blank" rel="noopener">Inspect 50-Term Benchmark CSV</a>).</div>
+    <div class="note"><strong>Side-by-Side <code>phi_action</code> Audit (<code>rusagi</code> v0.2.1):</strong> Evaluates 48 messy SG ward/formulary strings + 3 safety controls: under default <code>phi_action = "block"</code>, <code>SG_49</code> (<code>S1234567A HTN</code>) fails closed as <code>PHI_BLOCKED</code>; under opt-in <code>phi_action = "redact_and_map"</code>, <code>S1234567A</code> is scrubbed locally to <code>HTN</code> and mapped to <strong>320128 (Essential hypertension)</strong>, while pure-NRIC <code>SG_51</code> (<code>S1234567A</code>) remains <code>PHI_BLOCKED</code> in both modes (<a href="https://github.com/lauyeehow1986-hub/ohdsi-r-omop-showcase/blob/main/data/verification/uncoded_sg_freetext_benchmark.csv" target="_blank" rel="noopener">Inspect 51-Term Benchmark CSV</a>).</div>
 
     <div class="table-wrap">
       <table>

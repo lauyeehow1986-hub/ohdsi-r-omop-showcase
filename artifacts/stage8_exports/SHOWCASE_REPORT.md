@@ -77,13 +77,13 @@ This reproducible showcase runs all 8 stages of [`/ohdsi-r-omop-orchestrator`](h
 | **Conformance** | 1,069 | 714 | 713 | 1 | 355 | 0 | **`99.86%`** |
 | **Plausibility** | 813 | 185 | 172 | 13 | 628 | 0 | **`92.97%`** |
 
-## 50-Term Uncoded Free-Text SG Benchmark (Zero Source Codes)
+## 51-Term Uncoded Free-Text SG Benchmark (Zero Source Codes + `phi_action` Comparison)
 
-| Strategy | Clinical Correct (48) | Clinical Accuracy | Total incl. Guards (50) | Runtime |
+| Strategy | Clinical Correct (48) | Clinical Accuracy | Total incl. Guards (51) | Runtime |
 | :--- | ---: | ---: | ---: | ---: |
-| **Raw Lexical Baseline (Usagi-style)** | 9 / 48 | **`18.8%`** | 11 / 50 (`22.0%`) | `0.14s` |
-| **Offline rusagi v0.2.0 (SG Air-Gapped)** | 40 / 48 | **`83.3%`** | 42 / 50 (`84.0%`) | `0.11s` |
-| **Hybrid rusagi v0.2.0 + OMOPHub MCP** | 46 / 48 | **`95.8%`** | 48 / 50 (`96.0%`) | `0.14s` |
+| **Raw Lexical Baseline (Usagi-style)** | 9 / 48 | **`18.8%`** | 12 / 51 (`23.5%`) | `0.14s` |
+| **Offline rusagi v0.2.1 (SG Air-Gapped)** | 40 / 48 | **`83.3%`** | 43 / 51 (`84.3%`) | `0.11s` |
+| **Hybrid rusagi v0.2.1 + OMOPHub MCP** | 46 / 48 | **`95.8%`** | 49 / 51 (`96.1%`) | `0.15s` |
 
 ## Disclosure-Controlled Cohort Table 1 (`min_cell_count = 10` PDPA/TRUST)
 

@@ -64,15 +64,17 @@ Executed directly against the Stage 5 DuckDB database using official [`OHDSI/Dat
 
 > **Transparent breakdown of the `15` DQD failures ([`ohdsi_dqd_failures_errors.csv`](artifacts/stage6_validation/ohdsi_dqd_failures_errors.csv)):** `0` `fkDomain`, `isForeignKey`, `isStandardValidConcept`, PK, required-column, temporal-order, or post-death failures. All `13` Plausibility flags are `plausibleValueLow` from genuine pre-1970 Synthea historical encounters (`min_yob = 1909`). The remaining `2` are unitless `MEASUREMENT.UNIT_CONCEPT_ID` rows (`0.4819` vs default DQD threshold) and `DRUG_ERA.DRUG_CONCEPT_ID` `fkClass` (Clinical Drugs retained without full ATHENA `concept_ancestor` roll-up to Ingredient).
 
-### Uncoded Free-Text SG Benchmark (50 Messy Clinical Strings, Zero Source Codes)
+### Uncoded Free-Text SG Benchmark (51 Messy Clinical Strings + `phi_action` Comparison)
 
-Synthea carries SNOMED/RxNorm/LOINC codes; real clinical repositories often do not. Using [`scripts/run_uncoded_sg_benchmark.R`](scripts/run_uncoded_sg_benchmark.R) across `48` messy zero-code Singapore/Commonwealth ward strings (e.g., `T. Panadol 500mg TDS PRN`, `Glucophage 850mg BD PO`, `NSTEMI`, `HLD`, `CXR AP erect`, `eGFR serum Cr`, `FBC blood test`) plus `1` NRIC PHI probe (`S1234567A HTN`) and `1` unmappable metric (`DALY_SG_METRIC`, [CSV](data/verification/uncoded_sg_freetext_benchmark.csv)):
+Synthea carries SNOMED/RxNorm/LOINC codes; real clinical repositories often do not. Using [`scripts/run_uncoded_sg_benchmark.R`](scripts/run_uncoded_sg_benchmark.R) across `48` messy zero-code Singapore/Commonwealth ward strings (e.g., `T. Panadol 500mg TDS PRN`, `Glucophage 850mg BD PO`, `NSTEMI`, `HLD`, `CXR AP erect`, `eGFR serum Cr`, `FBC blood test`) plus `3` safety/abstention controls (`SG_49`: `"S1234567A HTN"`, `SG_50`: `"DALY_SG_METRIC"`, `SG_51`: `"S1234567A"` pure NRIC) evaluated under both `phi_action = "block"` and `phi_action = "redact_and_map"` ([CSV](data/verification/uncoded_sg_freetext_benchmark.csv)):
 
-| Strategy | Clinical Correct (48) | Top-1 Accuracy | Total incl. Safety Guards (50) | Runtime |
+| Strategy | Clinical Correct (48) | Top-1 Accuracy | Total incl. Safety Guards (51) | Runtime |
 | :--- | ---: | ---: | ---: | ---: |
-| Raw Lexical Baseline (Usagi-style) | 9 / 48 | `18.8%` | 11 / 50 (`22.0%`) | `0.14s` |
-| **Offline `rusagi` `v0.2.0` (SG Air-Gapped)** | **40 / 48** | **`83.3%`** | **42 / 50 (`84.0%`)** | **`0.11s`** |
-| **Hybrid `rusagi` `v0.2.0` + Zero-PHI `omophub` MCP** | **46 / 48** | **`95.8%`** | **48 / 50 (`96.0%`, `100%` PHI/abstain)** | **`0.14s`** |
+| Raw Lexical Baseline (Usagi-style) | 9 / 48 | `18.8%` | 12 / 51 (`23.5%`) | `0.14s` |
+| **Offline `rusagi` `v0.2.1` (SG Air-Gapped)** | **40 / 48** | **`83.3%`** | **43 / 51 (`84.3%`)** | **`0.11s`** |
+| **Hybrid `rusagi` `v0.2.1` + Zero-PHI `omophub` MCP** | **46 / 48** | **`95.8%`** | **49 / 51 (`96.1%`, `100%` PHI/abstain)** | **`0.14s`** |
+
+> **Side-by-Side `phi_action` Proof (`rusagi v0.2.1`):** Under default `phi_action = "block"`, `SG_49` (`"S1234567A HTN"`) fails closed as `PHI_BLOCKED` so no NRIC enters shared crosswalks. Under opt-in `phi_action = "redact_and_map"`, `S1234567A` is stripped cleanly to `"HTN"` and mapped locally to **`320128` (`Essential hypertension`)**, while pure-NRIC `SG_51` (`"S1234567A"`) remains `PHI_BLOCKED` in both modes.
 
 ### Head-to-Head Comparison vs. Open-Source OHDSI Automated Mapping & ETL Pipelines
 
