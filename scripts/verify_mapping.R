@@ -41,7 +41,10 @@ stopifnot(
   all(proc$person_id %in% person$person_id),
   all(meas$person_id %in% person$person_id),
   all(img$person_id %in% person$person_id),
-  nrow(stcm) == 412L
+  nrow(stcm) == 411L,
+  identical(as.integer(stcm$target_concept_id[stcm$source_vocabulary_id == "SYNTHEA_MOD" & stcm$source_code == "US"]), 4037672L),
+  identical(as.integer(stcm$target_concept_id[stcm$source_vocabulary_id == "SYNTHEA_MOD" & stcm$source_code == "CR"]), 4056681L),
+  sum(meas$measurement_source_value == "DALY" & meas$measurement_concept_id > 0L, na.rm = TRUE) == 0L
 )
 
 # Standard concept coverage across clinical/imaging tables (Synthea rows, excl. 1 SG harmonizer demo row)

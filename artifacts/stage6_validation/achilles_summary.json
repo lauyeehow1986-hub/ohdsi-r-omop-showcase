@@ -44,7 +44,7 @@
     {
       "table_name": "measurement",
       "n_rows": 299133,
-      "mapped_rows": 299083
+      "mapped_rows": 288983
     },
     {
       "table_name": "image_occurrence",

@@ -54,7 +54,7 @@ text(bp[1L, ], mat_pct[1L, ] + 3.5, labels = sprintf("%.1f%%", mat_pct[1L, ]), c
 text(bp[2L, ], mat_pct[2L, ] + 3.5, labels = sprintf("%.1f%%", mat_pct[2L, ]), cex = 0.82, col = "#0f766e", font = 2)
 title(main = "Hybrid Mapping Lift: Offline rusagi vs. + Live Tier-3 OMOPHub MCP", line = 2.6, cex.main = 1.08)
 legend("top", inset = c(0, -0.14), xpd = TRUE, horiz = TRUE,
-       legend = c("Before: Offline rusagi (Eunomia)", "After: + Live Tier-3 OMOPHub MCP"),
+       legend = c("Before: Clinically Valid Offline", "After: + Live OMOPHub MCP & HITL"),
        fill = c("#94a3b8", "#2a9d8f"), border = NA, bty = "n", cex = 0.90)
 par(op)
 dev.off()
@@ -113,18 +113,18 @@ md <- c(
   sprintf("| **4. Hybrid Automap (Offline `rusagi` + Live `omophub` MCP)** | `rusagi` (`sg` preset, `0.70` gate) + Tier-3 `omophub` MCP | Term coverage lifted **`%d/%d` (`%.1f%%`) -> `%d/%d` (`%.1f%%`)** across all 5 vocabularies; `S1234567A` NRIC -> `PHI_BLOCKED` (zero PHI sent to OMOPHub) |", n_terms_off, n_terms_tot, 100.0 * n_terms_off / n_terms_tot, n_terms_hyb, n_terms_tot, 100.0 * n_terms_hyb / n_terms_tot),
   sprintf("| **5. Visit Stitch, CDM v5.4 & SG Harmonizer** | `rrabbit` + 24h Stitch + `/sg-omop-cdm-harmonizer` | `%s` encounters -> `%s` stitched visits (`%s` collapsed); `%s` CDM dry-run rows (`0` NULL / `0` orphans); all 6 SG assertion & HIB SHI enclave checks passed (`%.2fs`) |", format(m$stage5_visit_stitching$raw_encounters, big.mark=","), format(m$stage5_visit_stitching$stitched_visits, big.mark=","), format(m$stage5_visit_stitching$collapsed_episodes, big.mark=","), format(m$stage5_total_cdm_rows, big.mark=","), m$timings_sec$stage5_rrabbit_cdm),
   sprintf("| **6. DQD + ACHILLES + Drift** | Blocking 15-check DQD + DuckDB ACHILLES | **`15 / 15` DQD checks passed**; row coverage **`%s / %s` (`%.1f%%`)** (up from `%.1f%%`); `%s` UCUM labs; persistent DB `%.3f MB` (`%.2fs`) |", format(tot_after_all, big.mark=","), format(tot_rows_all, big.mark=","), pct_tot_after, pct_tot_before, format(m$stage6_achilles$ucum_measurement_coverage$ucum_mapped_rows, big.mark=","), m$duckdb_size_mb, m$timings_sec$stage6_dqd_achilles),
-  sprintf("| **7. Phenotype & Cohorts** | Computable 365d Prior Obs Cohorts | Acute Respiratory `n = 994` (`92.29 / 1,000 PY`); Cardiometabolic `n = 506` (`29.33 / 1,000 PY`); overlap `n = %d` (`%.2fs`) |", m$stage7_cohort_overlap, m$timings_sec$stage7_cohorts),
+  sprintf("| **7. Phenotype & Cohorts** | Computable 365d Prior Obs Cohorts | %s `n = %s` (`%.2f / 1,000 PY`); %s `n = %s` (`%.2f / 1,000 PY`); overlap `n = %d` (`%.2fs`) |", out_sup$cohort_name[[1L]], out_sup$n_subjects[[1L]], out_sup$incidence_per_1000_py[[1L]], out_sup$cohort_name[[2L]], out_sup$n_subjects[[2L]], out_sup$incidence_per_1000_py[[2L]], m$stage7_cohort_overlap, m$timings_sec$stage7_cohorts),
   sprintf("| **8. Disclosure & HealthDCAT-AP** | MCP `apply_small_cell_suppression(10)` + `generate_healthdcat_ap` | **`%d` small strata (`5`, `8`) masked to `<10`** in `cohort_table1_suppressed.csv`; EHDS HealthDCAT-AP Release 8 JSON-LD emitted |", n_masked),
   "",
-  "## Hybrid Tier-3 `omophub` MCP Escalation (10 Residual Non-PHI Terms)",
+  sprintf("## Hybrid Tier-3 `omophub` MCP Escalations & Clinician HITL Overrides (%d Terms)", nrow(omop_res)),
   "",
-  "> **Zero-PHI Outbound DLP & k-Anonymity Guarantee:** Only aggregate non-PHI `source_code` and `source_label` strings surviving Stage 2 `min_cell_count = 10` (plus residual Synthea concept catalog codes) were sent to `omophub` MCP. Zero patient IDs, zero dates, zero NRICs (`S1234567A` blocked at Stage 4), and zero clinical notes left local storage. Non-standard OMOP source concepts (`4` of `10`) were followed along `Maps to` relationships so every inserted `target_concept_id` is a verified Standard concept (`standard_concept = 'S'`).",
+  "> **Zero-PHI Outbound DLP & k-Anonymity Guarantee:** Only aggregate non-PHI `source_code` and `source_label` strings surviving Stage 2 `min_cell_count = 10` were sent to `omophub` MCP. Zero patient IDs, zero dates, zero NRICs (`S1234567A` blocked at Stage 4), and zero clinical notes left local storage. Non-standard OMOP source concepts traversed `Maps to` relationships to verified Standard concepts (`standard_concept = 'S'`), while Clinician HITL review overrode compact-Eunomia fuzzy mismatches (`US`, `CR`, `metoprolol`, `Childbirth`, `DALY`).",
   "",
-  "| Source Vocab | Source Code | Source Label | Target Concept ID | Standard OMOP Name | Vocab / Domain | Resolution Method |",
-  "| :--- | :--- | :--- | ---: | :--- | :--- | :--- |",
+  "| Reason | Source Vocab | Source Code | Source Label | Target Concept ID | Standard OMOP Name | Vocab / Domain | Method |",
+  "| :--- | :--- | :--- | :--- | ---: | :--- | :--- | :--- |",
   vapply(seq_len(nrow(omop_res)), function(i) {
-    sprintf("| `%s` | `%s` | %s | **`%s`** | %s | %s / %s | `%s` |",
-            omop_res$source_vocabulary_id[[i]], omop_res$source_code[[i]], omop_res$source_code_description[[i]],
+    sprintf("| `%s` | `%s` | `%s` | %s | **`%s`** | %s | %s / %s | `%s` |",
+            omop_res$escalation_reason[[i]], omop_res$source_vocabulary_id[[i]], omop_res$source_code[[i]], omop_res$source_code_description[[i]],
             omop_res$target_concept_id[[i]], omop_res$target_concept_name[[i]],
             omop_res$target_vocabulary_id[[i]], omop_res$domain_id[[i]], omop_res$resolution_method[[i]])
   }, character(1L)),

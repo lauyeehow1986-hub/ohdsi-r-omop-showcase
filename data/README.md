@@ -46,13 +46,13 @@ All files in this directory are exported directly from the 8-stage showcase pipe
 | [`condition_occurrence.csv.gz`](mapped_omop_cdm/condition_occurrence.csv.gz) | 8,377 | 0.13 MB | `8,213` mapped (`98.0%`); `164` suppressed by k-anon `<10` |
 | [`condition_era.csv.gz`](mapped_omop_cdm/condition_era.csv.gz) | 7,001 | 0.07 MB | Built from mapped conditions (`> 0`) |
 | [`drug_exposure.csv.gz`](mapped_omop_cdm/drug_exposure.csv.gz) | 42,937 | 0.47 MB | `52` consumables/dupes removed; `42,818` mapped (`99.7%`); `119` k-anon `<10` |
-| [`drug_era.csv.gz`](mapped_omop_cdm/drug_era.csv.gz) | 4,864 | 0.05 MB | Built from mapped drugs (`> 0`) |
+| [`drug_era.csv.gz`](mapped_omop_cdm/drug_era.csv.gz) | 4,868 | 0.05 MB | Built from mapped drugs (`> 0`) |
 | [`procedure_occurrence.csv.gz`](mapped_omop_cdm/procedure_occurrence.csv.gz) | 34,981 | 0.43 MB | `34,515` mapped (`98.7%`); `466` k-anon `<10` |
-| [`measurement.csv.gz`](mapped_omop_cdm/measurement.csv.gz) | 299,133 | 3.75 MB | `564` bad labs removed; `299,083` mapped (`99.98%`); `148,217` UCUM-linked |
-| [`image_occurrence.csv.gz`](mapped_omop_cdm/image_occurrence.csv.gz) | 855 | 0.03 MB | `855` mapped (`100.0%`) including DICOM `DX` via OMOPHub |
+| [`measurement.csv.gz`](mapped_omop_cdm/measurement.csv.gz) | 299,133 | 3.75 MB | `564` bad labs removed; `288,983` mapped (`96.6%`); `10,100` `DALY` unmapped (`no OMOP standard`); `50` k-anon `<10`; `148,217` UCUM-linked |
+| [`image_occurrence.csv.gz`](mapped_omop_cdm/image_occurrence.csv.gz) | 855 | 0.03 MB | `855` mapped (`100.0%`): `CT` `4300757`, `DX` `4178367`, `US` `4037672`, `CR` `4056681` |
 | [`observation.csv.gz`](mapped_omop_cdm/observation.csv.gz) | 3 | 0.0002 MB | SG Harmonizer planned/staged PCI (`4275495`) + historical/family routing |
 | [`note_nlp.csv.gz`](mapped_omop_cdm/note_nlp.csv.gz) | 7 | 0.0004 MB | Assertion tags preserved with `snippet = ""` (zero PHI leakage) |
-| [`concept.csv.gz`](mapped_omop_cdm/concept.csv.gz) | 2,500 | 0.04 MB | `2,490` Eunomia + `10` live OMOPHub Standard concepts |
-| [`stcm.csv.gz`](mapped_omop_cdm/stcm.csv.gz) | 412 | 0.01 MB | `402` offline `rusagi` + `10` live `omophub` MCP |
-| [`cohort.csv.gz`](mapped_omop_cdm/cohort.csv.gz) | 1,500 | 0.01 MB | Acute Respiratory (`994`) + Cardiometabolic (`506`) |
+| [`concept.csv.gz`](mapped_omop_cdm/concept.csv.gz) | 2,509 | 0.04 MB | `2,490` Eunomia + `19` live OMOPHub Standard concepts |
+| [`stcm.csv.gz`](mapped_omop_cdm/stcm.csv.gz) | 411 | 0.01 MB | `392` retained offline `rusagi` + `19` live `omophub` MCP (`DALY` explicitly unmapped) |
+| [`cohort.csv.gz`](mapped_omop_cdm/cohort.csv.gz) | 1,450 | 0.01 MB | Acute Respiratory (`994`) + Cardiometabolic (`456`) |
 | [`cdm_source.csv.gz`](mapped_omop_cdm/cdm_source.csv.gz) | 1 | 0.0002 MB | ETL provenance metadata |

@@ -127,7 +127,6 @@
 "204892",0,"SYNTHEA_DRUG","clonazePAM 0.25 MG Oral Tablet",19028343,"RxNorm","1970-01-01","2099-12-31",
 "205923",0,"SYNTHEA_DRUG","1 ML Epoetin Alfa 4000 UNT/ML Injection [Epogen]",19030765,"RxNorm","1970-01-01","2099-12-31",
 "2123111",0,"SYNTHEA_DRUG","NDA020503 200 ACTUAT Albuterol 0.09 MG/ACTUAT Metered Dose Inhaler",1511248,"RxNorm","1970-01-01","2099-12-31",
-"235389",0,"SYNTHEA_DRUG","Mestranol / Norethynodrel [Enovid]",1503184,"RxNorm","1970-01-01","2099-12-31",
 "243670",0,"SYNTHEA_DRUG","Aspirin 81 MG Oral Tablet",19059056,"RxNorm","1970-01-01","2099-12-31",
 "259255",0,"SYNTHEA_DRUG","Atorvastatin 80 MG Oral Tablet",1545959,"RxNorm","1970-01-01","2099-12-31",
 "308182",0,"SYNTHEA_DRUG","Amoxicillin 250 MG Oral Capsule",19073183,"RxNorm","1970-01-01","2099-12-31",
@@ -148,7 +147,6 @@
 "313988",0,"SYNTHEA_DRUG","Furosemide 40 MG Oral Tablet",957136,"RxNorm","1970-01-01","2099-12-31",
 "314231",0,"SYNTHEA_DRUG","Simvastatin 10 MG Oral Tablet",1539463,"RxNorm","1970-01-01","2099-12-31",
 "389221",0,"SYNTHEA_DRUG","Etonogestrel 68 MG Drug Implant",1519937,"RxNorm","1970-01-01","2099-12-31",
-"429503",0,"SYNTHEA_DRUG","Hydrochlorothiazide 12.5 MG",40224177,"RxNorm","1970-01-01","2099-12-31",
 "477045",0,"SYNTHEA_DRUG","Chlorpheniramine Maleate 2 MG/ML Oral Solution",19112599,"RxNorm","1970-01-01","2099-12-31",
 "562251",0,"SYNTHEA_DRUG","Amoxicillin 250 MG / Clavulanate 125 MG Oral Tablet",1713671,"RxNorm","1970-01-01","2099-12-31",
 "583214",0,"SYNTHEA_DRUG","Paclitaxel 100 MG Injection",1378388,"RxNorm","1970-01-01","2099-12-31",
@@ -176,7 +174,6 @@
 "860975",0,"SYNTHEA_DRUG","24 HR Metformin hydrochloride 500 MG Extended Release Oral Tablet",40163924,"RxNorm","1970-01-01","2099-12-31",
 "861467",0,"SYNTHEA_DRUG","Meperidine Hydrochloride 50 MG Oral Tablet",40165015,"RxNorm","1970-01-01","2099-12-31",
 "865098",0,"SYNTHEA_DRUG","Insulin Lispro 100 UNT/ML Injectable Solution [Humalog]",40166274,"RxNorm","1970-01-01","2099-12-31",
-"866414",0,"SYNTHEA_DRUG","24 HR metoprolol succinate 100 MG Extended Release Oral Tablet [Toprol]",40163924,"RxNorm","1970-01-01","2099-12-31",
 "895994",0,"SYNTHEA_DRUG","120 ACTUAT Fluticasone propionate 0.044 MG/ACTUAT Metered Dose Inhaler",40169216,"RxNorm","1970-01-01","2099-12-31",
 "896209",0,"SYNTHEA_DRUG","60 ACTUAT Fluticasone propionate 0.25 MG/ACTUAT / salmeterol 0.05 MG/ACTUAT Dry Powder Inhaler",40169281,"RxNorm","1970-01-01","2099-12-31",
 "897718",0,"SYNTHEA_DRUG","Verapamil Hydrochloride 40 MG",40171902,"RxNorm","1970-01-01","2099-12-31",
@@ -184,7 +181,6 @@
 "966222",0,"SYNTHEA_DRUG","Levothyroxine Sodium 0.075 MG Oral Tablet",40174880,"RxNorm","1970-01-01","2099-12-31",
 "978950",0,"SYNTHEA_DRUG","Natazia 28 Day Pack",40221415,"RxNorm","1970-01-01","2099-12-31",
 "997488",0,"SYNTHEA_DRUG","Fexofenadine hydrochloride 30 MG Oral Tablet",40223821,"RxNorm","1970-01-01","2099-12-31",
-"999967",0,"SYNTHEA_DRUG","amLODIPine 5 MG / Hydrochlorothiazide 12.5 MG / Olmesartan medoxomil 20 MG Oral Tablet",40224177,"RxNorm","1970-01-01","2099-12-31",
 "10383002",0,"SYNTHEA_PROC","Counseling for termination of pregnancy",4015590,"SNOMED","1970-01-01","2099-12-31",
 "104091002",0,"SYNTHEA_PROC","Hemoglobin / Hematocrit / Platelet count",4015052,"SNOMED","1970-01-01","2099-12-31",
 "104326007",0,"SYNTHEA_PROC","Measurement of Varicella-zoster virus antibody",4018595,"SNOMED","1970-01-01","2099-12-31",
@@ -202,7 +198,6 @@
 "15081005",0,"SYNTHEA_PROC","Pulmonary rehabilitation (regime/therapy)",4035793,"SNOMED","1970-01-01","2099-12-31",
 "162676008",0,"SYNTHEA_PROC","Brief general examination (procedure)",4037675,"SNOMED","1970-01-01","2099-12-31",
 "165829005",0,"SYNTHEA_PROC","Gonorrhea infection test",4014117,"SNOMED","1970-01-01","2099-12-31",
-"167271000",0,"SYNTHEA_PROC","Urine protein test",3014051,"LOINC","1970-01-01","2099-12-31",
 "168594001",0,"SYNTHEA_PROC","Clavicle X-ray",4058899,"SNOMED","1970-01-01","2099-12-31",
 "169230002",0,"SYNTHEA_PROC","Ultrasound scan for fetal viability",4060626,"SNOMED","1970-01-01","2099-12-31",
 "169553002",0,"SYNTHEA_PROC","Insertion of subcutaneous contraceptive",4059978,"SNOMED","1970-01-01","2099-12-31",
@@ -261,7 +256,6 @@
 "43075005",0,"SYNTHEA_PROC","Partial resection of colon",4181781,"SNOMED","1970-01-01","2099-12-31",
 "433112001",0,"SYNTHEA_PROC","Percutaneous mechanical thrombectomy of portal vein using fluoroscopic guidance",4202451,"SNOMED","1970-01-01","2099-12-31",
 "433114000",0,"SYNTHEA_PROC","Human epidermal growth factor receptor 2 gene detection by immunohistochemistry (procedure)",4161390,"SNOMED","1970-01-01","2099-12-31",
-"433236007",0,"SYNTHEA_PROC","Transthoracic echocardiography",4181730,"SNOMED","1970-01-01","2099-12-31",
 "434363004",0,"SYNTHEA_PROC","Human epidermal growth factor receptor 2 gene detection by fluorescence in situ hybridization (procedure)",4200764,"SNOMED","1970-01-01","2099-12-31",
 "443529005",0,"SYNTHEA_PROC","Screening for chromosomal aneuploidy in prenatal amniotic fluid",40481948,"SNOMED","1970-01-01","2099-12-31",
 "44608003",0,"SYNTHEA_PROC","Blood typing  RH typing",4258677,"SNOMED","1970-01-01","2099-12-31",
@@ -275,7 +269,6 @@
 "65200003",0,"SYNTHEA_PROC","Insertion of intrauterine contraceptive device",4275113,"SNOMED","1970-01-01","2099-12-31",
 "65546002",0,"SYNTHEA_PROC","Extraction of wisdom tooth",4276519,"SNOMED","1970-01-01","2099-12-31",
 "65575008",0,"SYNTHEA_PROC","Biopsy of prostate",4278515,"SNOMED","1970-01-01","2099-12-31",
-"66348005",0,"SYNTHEA_PROC","Childbirth",4132649,"SNOMED","1970-01-01","2099-12-31",
 "68254000",0,"SYNTHEA_PROC","Removal of intrauterine device",4238715,"SNOMED","1970-01-01","2099-12-31",
 "698354004",0,"SYNTHEA_PROC","Magnetic resonance imaging for measurement of brain volume (procedure)",44784284,"SNOMED","1970-01-01","2099-12-31",
 "699253003",0,"SYNTHEA_PROC","Surgical manipulation of joint of knee",44783196,"SNOMED","1970-01-01","2099-12-31",
@@ -397,10 +390,7 @@
 "8867-4",0,"SYNTHEA_MEAS","Heart rate",3027018,"LOINC","1970-01-01","2099-12-31",
 "9279-1",0,"SYNTHEA_MEAS","Respiratory rate",3024171,"LOINC","1970-01-01","2099-12-31",
 "9843-4",0,"SYNTHEA_MEAS","Head Occipital-frontal circumference",3000053,"LOINC","1970-01-01","2099-12-31",
-"DALY",0,"SYNTHEA_MEAS","DALY",44786664,"LOINC","1970-01-01","2099-12-31",
-"CR",0,"SYNTHEA_MOD","Computed Radiography",4300757,"SNOMED","1970-01-01","2099-12-31",
 "CT",0,"SYNTHEA_MOD","Computed Tomography",4300757,"SNOMED","1970-01-01","2099-12-31",
-"US",0,"SYNTHEA_MOD","Ultrasound",4060626,"SNOMED","1970-01-01","2099-12-31",
 "15777000",0,"SYNTHEA_COND","Prediabetes",37018196,"SNOMED","1970-01-01","2099-12-31",""
 "746030",0,"SYNTHEA_DRUG","Atenolol 50 MG / Chlorthalidone 25 MG Oral Tablet",19127663,"RxNorm","1970-01-01","2099-12-31",""
 "16335031000119103",0,"SYNTHEA_PROC","16335031000119103",36713048,"SNOMED","1970-01-01","2099-12-31",""
@@ -411,3 +401,12 @@
 "DX",0,"SYNTHEA_MOD","Digital Radiography",4178367,"SNOMED","1970-01-01","2099-12-31",""
 "QALY",0,"SYNTHEA_MEAS","QALY",4158643,"SNOMED","1970-01-01","2099-12-31",""
 "QOLS",0,"SYNTHEA_MEAS","QOLS",4169330,"SNOMED","1970-01-01","2099-12-31",""
+"US",0,"SYNTHEA_MOD","Ultrasound",4037672,"SNOMED","1970-01-01","2099-12-31",""
+"CR",0,"SYNTHEA_MOD","Computed Radiography",4056681,"SNOMED","1970-01-01","2099-12-31",""
+"999967",0,"SYNTHEA_DRUG","amlodipine 5 MG / hydrochlorothiazide 12.5 MG / olmesartan medoxomil 20 MG Oral Tablet",40224172,"RxNorm","1970-01-01","2099-12-31",""
+"429503",0,"SYNTHEA_DRUG","Hydrochlorothiazide 12.5 MG",19106768,"RxNorm","1970-01-01","2099-12-31",""
+"866414",0,"SYNTHEA_DRUG","24 HR metoprolol succinate 100 MG Extended Release Oral Tablet",40166825,"RxNorm","1970-01-01","2099-12-31",""
+"235389",0,"SYNTHEA_DRUG","Mestranol / Norethynodrel [Enovid]",40062928,"RxNorm","1970-01-01","2099-12-31",""
+"167271000",0,"SYNTHEA_PROC","Urine protein test",4211845,"SNOMED","1970-01-01","2099-12-31",""
+"66348005",0,"SYNTHEA_PROC","Childbirth",4128030,"SNOMED","1970-01-01","2099-12-31",""
+"433236007",0,"SYNTHEA_PROC","Transthoracic echocardiography",4335825,"SNOMED","1970-01-01","2099-12-31",""

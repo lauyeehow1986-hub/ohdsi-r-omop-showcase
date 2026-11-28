@@ -88,12 +88,17 @@ usg_close_index(idx)
 stcm_all <- do.call(rbind, stcm_parts)
 rownames(stcm_all) <- NULL
 
-# Hybrid Tier-3 OMOPHub MCP escalation merge (zero PHI: only de-identified source codes/labels)
+# Hybrid Tier-3 OMOPHub MCP escalation + Clinician HITL overrides (zero PHI: only de-identified source codes/labels)
 omophub_path <- file.path(s4_dir, "omophub_tier3_resolutions.csv")
 omophub_df <- data.frame()
 omophub_resolved <- data.frame()
 if (file.exists(omophub_path)) {
   omophub_df <- utils::read.csv(omophub_path, stringsAsFactors = FALSE)
+  # Remove any offline rows superseded or explicitly rejected by Tier-3 / Clinician HITL review
+  override_keys <- paste(omophub_df$source_vocabulary_id, omophub_df$source_code, sep = "||")
+  stcm_keys <- paste(stcm_all$source_vocabulary_id, stcm_all$source_code, sep = "||")
+  stcm_all <- stcm_all[!(stcm_keys %in% override_keys), , drop = FALSE]
+
   omophub_resolved <- omophub_df[
     omophub_df$omophub_status == "RESOLVED" &
       !is.na(omophub_df$target_concept_id) &
@@ -102,26 +107,20 @@ if (file.exists(omophub_path)) {
     drop = FALSE
   ]
   if (nrow(omophub_resolved) > 0L) {
-    existing_keys <- paste(stcm_all$source_vocabulary_id, stcm_all$source_code, sep = "||")
-    cand_keys <- paste(omophub_resolved$source_vocabulary_id, omophub_resolved$source_code, sep = "||")
-    keep_idx <- !(cand_keys %in% existing_keys)
-    if (any(keep_idx)) {
-      add_rows <- omophub_resolved[keep_idx, , drop = FALSE]
-      stcm_omophub <- data.frame(
-        source_code = as.character(add_rows$source_code),
-        source_concept_id = 0L,
-        source_vocabulary_id = as.character(add_rows$source_vocabulary_id),
-        source_code_description = as.character(add_rows$source_code_description),
-        target_concept_id = as.integer(add_rows$target_concept_id),
-        target_vocabulary_id = as.character(add_rows$target_vocabulary_id),
-        valid_start_date = "1970-01-01",
-        valid_end_date = "2099-12-31",
-        invalid_reason = "",
-        stringsAsFactors = FALSE
-      )
-      stcm_all <- rbind(stcm_all, stcm_omophub)
-      rownames(stcm_all) <- NULL
-    }
+    stcm_omophub <- data.frame(
+      source_code = as.character(omophub_resolved$source_code),
+      source_concept_id = 0L,
+      source_vocabulary_id = as.character(omophub_resolved$source_vocabulary_id),
+      source_code_description = as.character(omophub_resolved$source_code_description),
+      target_concept_id = as.integer(omophub_resolved$target_concept_id),
+      target_vocabulary_id = as.character(omophub_resolved$target_vocabulary_id),
+      valid_start_date = "1970-01-01",
+      valid_end_date = "2099-12-31",
+      invalid_reason = "",
+      stringsAsFactors = FALSE
+    )
+    stcm_all <- rbind(stcm_all, stcm_omophub)
+    rownames(stcm_all) <- NULL
   }
 }
 
@@ -132,12 +131,12 @@ domain_map_hybrid <- do.call(rbind, lapply(seq_len(nrow(domain_map_offline)), fu
   n_tot <- domain_map_offline$terms_extracted[[i]]
   n_off <- domain_map_offline$approved_mapped[[i]]
   n_all_sv <- sum(stcm_all$source_vocabulary_id == sv)
-  n_tier3 <- max(n_all_sv - n_off, 0L)
+  n_tier3 <- if (nrow(omophub_resolved) > 0L) sum(omophub_resolved$source_vocabulary_id == sv) else 0L
   data.frame(
     source_vocabulary_id = sv,
     terms_extracted = n_tot,
     offline_rusagi_mapped = n_off,
-    omophub_tier3_added = n_tier3,
+    omophub_tier3_resolved = n_tier3,
     total_mapped = n_all_sv,
     pct_offline = domain_map_offline$pct_mapped[[i]],
     pct_hybrid = round(100.0 * n_all_sv / max(n_tot, 1L), 1),
@@ -683,7 +682,7 @@ metrics_all <- list(
   stage4_baseline_row_coverage = data.frame(
     table_name = c("condition_occurrence", "drug_exposure", "procedure_occurrence", "measurement", "image_occurrence"),
     n_rows = c(8377L, 42937L, 34981L, 299133L, 855L),
-    mapped_rows_offline = c(7896L, 39471L, 34079L, 274675L, 577L),
+    mapped_rows_offline = c(7896L, 34937L, 33480L, 264575L, 328L),
     stringsAsFactors = FALSE
   ),
   stage5_visit_stitching = achilles_summary$visit_stitching,

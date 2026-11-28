@@ -1368,12 +1368,6 @@
       "target_vocabulary_id": "RxNorm"
     },
     {
-      "source_code": "235389",
-      "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 1503184,
-      "target_vocabulary_id": "RxNorm"
-    },
-    {
       "source_code": "243670",
       "source_vocabulary_id": "SYNTHEA_DRUG",
       "target_concept_id": 19059056,
@@ -1491,12 +1485,6 @@
       "source_code": "389221",
       "source_vocabulary_id": "SYNTHEA_DRUG",
       "target_concept_id": 1519937,
-      "target_vocabulary_id": "RxNorm"
-    },
-    {
-      "source_code": "429503",
-      "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 40224177,
       "target_vocabulary_id": "RxNorm"
     },
     {
@@ -1662,12 +1650,6 @@
       "target_vocabulary_id": "RxNorm"
     },
     {
-      "source_code": "866414",
-      "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 40163924,
-      "target_vocabulary_id": "RxNorm"
-    },
-    {
       "source_code": "895994",
       "source_vocabulary_id": "SYNTHEA_DRUG",
       "target_concept_id": 40169216,
@@ -1707,12 +1689,6 @@
       "source_code": "997488",
       "source_vocabulary_id": "SYNTHEA_DRUG",
       "target_concept_id": 40223821,
-      "target_vocabulary_id": "RxNorm"
-    },
-    {
-      "source_code": "999967",
-      "source_vocabulary_id": "SYNTHEA_DRUG",
-      "target_concept_id": 40224177,
       "target_vocabulary_id": "RxNorm"
     },
     {
@@ -1816,12 +1792,6 @@
       "source_vocabulary_id": "SYNTHEA_PROC",
       "target_concept_id": 4014117,
       "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "167271000",
-      "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 3014051,
-      "target_vocabulary_id": "LOINC"
     },
     {
       "source_code": "168594001",
@@ -2172,12 +2142,6 @@
       "target_vocabulary_id": "SNOMED"
     },
     {
-      "source_code": "433236007",
-      "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 4181730,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
       "source_code": "434363004",
       "source_vocabulary_id": "SYNTHEA_PROC",
       "target_concept_id": 4200764,
@@ -2253,12 +2217,6 @@
       "source_code": "65575008",
       "source_vocabulary_id": "SYNTHEA_PROC",
       "target_concept_id": 4278515,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "66348005",
-      "source_vocabulary_id": "SYNTHEA_PROC",
-      "target_concept_id": 4132649,
       "target_vocabulary_id": "SNOMED"
     },
     {
@@ -2988,27 +2946,9 @@
       "target_vocabulary_id": "LOINC"
     },
     {
-      "source_code": "DALY",
-      "source_vocabulary_id": "SYNTHEA_MEAS",
-      "target_concept_id": 44786664,
-      "target_vocabulary_id": "LOINC"
-    },
-    {
-      "source_code": "CR",
-      "source_vocabulary_id": "SYNTHEA_MOD",
-      "target_concept_id": 4300757,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
       "source_code": "CT",
       "source_vocabulary_id": "SYNTHEA_MOD",
       "target_concept_id": 4300757,
-      "target_vocabulary_id": "SNOMED"
-    },
-    {
-      "source_code": "US",
-      "source_vocabulary_id": "SYNTHEA_MOD",
-      "target_concept_id": 4060626,
       "target_vocabulary_id": "SNOMED"
     },
     {
@@ -3069,6 +3009,60 @@
       "source_code": "QOLS",
       "source_vocabulary_id": "SYNTHEA_MEAS",
       "target_concept_id": 4169330,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "US",
+      "source_vocabulary_id": "SYNTHEA_MOD",
+      "target_concept_id": 4037672,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "CR",
+      "source_vocabulary_id": "SYNTHEA_MOD",
+      "target_concept_id": 4056681,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "999967",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 40224172,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "429503",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 19106768,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "866414",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 40166825,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "235389",
+      "source_vocabulary_id": "SYNTHEA_DRUG",
+      "target_concept_id": 40062928,
+      "target_vocabulary_id": "RxNorm"
+    },
+    {
+      "source_code": "167271000",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4211845,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "66348005",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4128030,
+      "target_vocabulary_id": "SNOMED"
+    },
+    {
+      "source_code": "433236007",
+      "source_vocabulary_id": "SYNTHEA_PROC",
+      "target_concept_id": 4335825,
       "target_vocabulary_id": "SNOMED"
     }
   ],

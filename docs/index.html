@@ -114,8 +114,8 @@
   <main class="container">
     <div class="grid">
       <div class="card"><strong>Pseudonymized Persons</strong><span>1,171</span></div>
-      <div class="card"><strong>Hybrid Term Coverage</strong><span>412 / 412 (100%)</span></div>
-      <div class="card"><strong>Row Standard Coverage</strong><span>99.8% (from 92.3%)</span></div>
+      <div class="card"><strong>Verified Term Coverage</strong><span>411 / 412 (99.8%)</span></div>
+      <div class="card"><strong>Valid Row Coverage</strong><span>97.2% (from 88.3%)</span></div>
       <div class="card"><strong>Stitched Visits (24h)</strong><span>50,169</span></div>
       <div class="card"><strong>DQD Gate Score</strong><span>15 / 15 PASS</span></div>
       <div class="card"><strong>Small Cells Masked (&lt;10)</strong><span>4 cells</span></div>
@@ -136,10 +136,10 @@
           <tr><td><strong>1. Extract &amp; Pseudonymize</strong></td><td>HMAC-SHA256 Vault (<code>OMOP_HMAC_SALT</code>)</td><td>1,171 patients pseudonymized in 8.24s (re-identification vault excluded from CDM &amp; Git)</td></tr>
           <tr><td><strong>2. Safe Source Profile</strong></td><td><code>rwhiterabbit</code> (<code>wr_pii_profile('sg')</code>, <code>min_cell=10</code>)</td><td>16 tables (471,836 rows) scanned in 4.89s; 64 PII fields redacted; raw <code>SSN</code> extraction refused</td></tr>
           <tr><td><strong>3. Clean &amp; UCUM Normalize</strong></td><td>MCP <code>clean_and_audit_clinical_csv</code></td><td>Drugs 42,989 &rarr; 42,937 (52 quarantined); Labs 299,697 &rarr; 299,133 (564 quarantined; 148,653 UCUM normalized)</td></tr>
-          <tr><td><strong>4. Hybrid Automap + HITL</strong></td><td><code>rusagi</code> (Offline DuckDB) + Live Tier-3 <code>omophub</code> MCP</td><td>Term coverage lifted <strong>402/412 (97.6%) &rarr; 412/412 (100.0%)</strong>; <code>S1234567A</code> NRIC blocked (<code>PHI_BLOCKED</code>)</td></tr>
-          <tr><td><strong>5. Visit Stitch &amp; CDM Load</strong></td><td><code>rrabbit</code> + 24h Stitch + SG Harmonizer</td><td>53,346 encounters &rarr; 50,169 stitched visits (3,177 collapsed); 450,659 CDM rows; 6/6 SG assertion &amp; HIB SHI checks passed</td></tr>
-          <tr><td><strong>6. DQD + ACHILLES + Drift</strong></td><td>15-Check Blocking DQD + DuckDB ACHILLES</td><td><strong>15 / 15 DQD checks passed</strong>; row coverage <strong>385,484 / 386,283 (99.8%)</strong> (from 92.3%); 148,217 UCUM labs</td></tr>
-          <tr><td><strong>7. Phenotype &amp; Cohorts</strong></td><td>365d Prior Observation Cohorts</td><td>Acute Respiratory n = 994 (92.29 / 1,000 PY); Cardiometabolic n = 506 (29.33 / 1,000 PY); overlap n = 453</td></tr>
+          <tr><td><strong>4. Hybrid Automap + HITL</strong></td><td><code>rusagi</code> (Offline DuckDB) + Live Tier-3 <code>omophub</code> MCP</td><td><strong>411/412 (99.8%)</strong> mapped cleanly (10 missing Eunomia codes resolved + 10 fuzzy mismatches fixed/rejected via HITL); <code>S1234567A</code> NRIC blocked</td></tr>
+          <tr><td><strong>5. Visit Stitch &amp; CDM Load</strong></td><td><code>rrabbit</code> + 24h Stitch + SG Harmonizer</td><td>53,346 encounters &rarr; 50,169 stitched visits (3,177 collapsed); 450,663 CDM rows; 6/6 SG assertion &amp; HIB SHI checks passed</td></tr>
+          <tr><td><strong>6. DQD + ACHILLES + Drift</strong></td><td>15-Check Blocking DQD + DuckDB ACHILLES</td><td><strong>15 / 15 DQD checks passed</strong>; clinically valid row coverage <strong>375,384 / 386,283 (97.2%)</strong> (from 88.3%); 148,217 UCUM labs</td></tr>
+          <tr><td><strong>7. Phenotype &amp; Cohorts</strong></td><td>365d Prior Observation Cohorts</td><td>Acute Respiratory n = 994 (92.29 / 1,000 PY); Cardiometabolic n = 456 (28.79 / 1,000 PY); overlap n = 408</td></tr>
           <tr><td><strong>8. Disclosure &amp; FAIR Export</strong></td><td>MCP <code>apply_small_cell_suppression(10)</code> + HealthDCAT-AP</td><td><strong>4 small strata (5, 8) masked to &lt;10</strong>; EHDS HealthDCAT-AP Release 8 JSON-LD emitted</td></tr>
         </tbody>
       </table>
@@ -148,41 +148,51 @@
     <h2>Before vs. After Row-Level Standard Concept Coverage</h2>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>CDM Table</th><th>Total Clean Rows</th><th>Before (Offline <code>rusagi</code>)</th><th>After (+ Live <code>omophub</code> MCP)</th><th>Newly Mapped Rows</th></tr></thead>
+        <thead><tr><th>CDM Table</th><th>Total Clean Rows</th><th>Before (Clinically Valid Offline)</th><th>After (+ Live <code>omophub</code> MCP &amp; HITL)</th><th>Rescued / Fixed Rows</th></tr></thead>
         <tbody>
           <tr><td><code>condition_occurrence</code></td><td>8,377</td><td>7,896 (94.3%)</td><td><strong>8,213 (98.0%)</strong></td><td><strong>+317</strong></td></tr>
-          <tr><td><code>drug_exposure</code></td><td>42,937</td><td>39,471 (91.9%)</td><td><strong>42,818 (99.7%)</strong></td><td><strong>+3,347</strong></td></tr>
-          <tr><td><code>procedure_occurrence</code></td><td>34,981</td><td>34,079 (97.4%)</td><td><strong>34,515 (98.7%)</strong></td><td><strong>+436</strong></td></tr>
-          <tr><td><code>measurement</code></td><td>299,133</td><td>274,675 (91.8%)</td><td><strong>299,083 (100.0%)</strong></td><td><strong>+24,408</strong></td></tr>
-          <tr><td><code>image_occurrence</code></td><td>855</td><td>577 (67.5%)</td><td><strong>855 (100.0%)</strong></td><td><strong>+278</strong></td></tr>
-          <tr><td><strong>Total Across 5 Domains</strong></td><td><strong>386,283</strong></td><td><strong>356,698 (92.3%)</strong></td><td><strong>385,484 (99.8%)</strong></td><td><strong>+28,786</strong></td></tr>
+          <tr><td><code>drug_exposure</code></td><td>42,937</td><td>34,937 (81.4%)</td><td><strong>42,818 (99.7%)</strong></td><td><strong>+7,881</strong></td></tr>
+          <tr><td><code>procedure_occurrence</code></td><td>34,981</td><td>33,480 (95.7%)</td><td><strong>34,515 (98.7%)</strong></td><td><strong>+1,035</strong></td></tr>
+          <tr><td><code>measurement</code></td><td>299,133</td><td>264,575 (88.5%)</td><td><strong>288,983 (96.6%)</strong></td><td><strong>+24,408</strong></td></tr>
+          <tr><td><code>image_occurrence</code></td><td>855</td><td>328 (38.4%)</td><td><strong>855 (100.0%)</strong></td><td><strong>+527</strong></td></tr>
+          <tr><td><strong>Total Across 5 Domains</strong></td><td><strong>386,283</strong></td><td><strong>341,216 (88.3%)</strong></td><td><strong>375,384 (97.2%)</strong></td><td><strong>+34,168</strong></td></tr>
         </tbody>
       </table>
     </div>
 
-    <h2>Tier-3 Live OMOPHub MCP Escalations (10 Residual Non-PHI Terms)</h2>
-    <div class="note"><strong>Zero-PHI Outbound DLP &amp; k-Anonymity Guarantee:</strong> Only aggregate non-PHI <code>source_code</code> / <code>source_label</code> strings surviving Stage 2 <code>min_cell_count = 10</code> were queried on <code>omophub</code> MCP. Zero patient IDs, zero dates, zero NRICs (<code>S1234567A</code> blocked locally at Stage 4), and zero clinical notes left local storage. Non-standard source hits (4 of 10) traversed <code>Maps to</code> relationships so every target concept is a verified Standard OMOP concept (<code>standard_concept = 'S'</code>).</div>
+    <h2>Tier-3 Live OMOPHub MCP Escalations &amp; Clinician HITL Overrides (20 Terms)</h2>
+    <div class="note"><strong>Zero-PHI Outbound DLP &amp; Clinical HITL Governance:</strong> Only aggregate non-PHI <code>source_code</code> / <code>source_label</code> strings surviving Stage 2 <code>min_cell_count = 10</code> were queried on <code>omophub</code> MCP. Non-standard source hits traversed <code>Maps to</code> relationships to verified Standard OMOP concepts (<code>standard_concept = 'S'</code>), while Clinician HITL review caught and overrode compact-Eunomia fuzzy mismatches (<code>US</code> &rarr; <code>Ultrasonography</code>, <code>CR</code> &rarr; <code>Plain X-ray</code>, exact RxNorm codes, <code>Childbirth</code> &rarr; <code>Delivery procedure</code>, and rejected <code>DALY</code> instead of forcing an inaccurate match).</div>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Source Vocab</th><th>Source Code</th><th>Source Label</th><th>Target Concept ID</th><th>Standard OMOP Name</th><th>Vocab / Domain</th><th>Resolution Method</th></tr></thead>
+        <thead><tr><th>Reason</th><th>Source Vocab</th><th>Source Code</th><th>Source Label</th><th>Target Concept ID</th><th>Standard OMOP Name</th><th>Vocab / Domain</th><th>Resolution Method</th></tr></thead>
         <tbody>
-          <tr><td><code>SYNTHEA_COND</code></td><td><code>15777000</code></td><td>Prediabetes</td><td><strong>37018196</strong></td><td>Prediabetes</td><td>SNOMED / Condition</td><td><code>get_concept_by_code+map_concept</code></td></tr>
-          <tr><td><code>SYNTHEA_DRUG</code></td><td><code>746030</code></td><td>Atenolol 50 MG / Chlorthalidone 25 MG Oral Tablet</td><td><strong>19127663</strong></td><td>atenolol 50 MG / chlorthalidone 25 MG Oral Tablet [Tenoretic]</td><td>RxNorm / Drug</td><td><code>get_concept_by_code</code></td></tr>
-          <tr><td><code>SYNTHEA_PROC</code></td><td><code>16335031000119103</code></td><td>16335031000119103</td><td><strong>36713048</strong></td><td>High resolution computed tomography of chest without contrast</td><td>SNOMED / Procedure</td><td><code>get_concept_by_code</code></td></tr>
-          <tr><td><code>SYNTHEA_PROC</code></td><td><code>169690007</code></td><td>Rubella screening</td><td><strong>4195645</strong></td><td>Rubella screening test</td><td>SNOMED / Measurement</td><td><code>get_concept_by_code+map_concept</code></td></tr>
-          <tr><td><code>SYNTHEA_PROC</code></td><td><code>434158009</code></td><td>Transthoracic three dimensional ultrasonography of heart (procedure)</td><td><strong>4199235</strong></td><td>Transthoracic three dimensional ultrasonography of heart</td><td>SNOMED / Procedure</td><td><code>get_concept_by_code</code></td></tr>
-          <tr><td><code>SYNTHEA_PROC</code></td><td><code>65588006</code></td><td>Premature birth of newborn</td><td><strong>36675035</strong></td><td>Prematurity of infant</td><td>SNOMED / Condition</td><td><code>get_concept_by_code+map_concept</code></td></tr>
-          <tr><td><code>SYNTHEA_MEAS</code></td><td><code>33914-3</code></td><td>Glomerular filtration rate/1.73 sq M.predicted</td><td><strong>46236952</strong></td><td>Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (MDRD)/1.73 sq M</td><td>LOINC / Measurement</td><td><code>get_concept_by_code+map_concept</code></td></tr>
-          <tr><td><code>SYNTHEA_MOD</code></td><td><code>DX</code></td><td>Digital Radiography</td><td><strong>4178367</strong></td><td>Radiographic imaging procedure</td><td>SNOMED / Procedure</td><td><code>semantic_search</code></td></tr>
-          <tr><td><code>SYNTHEA_MEAS</code></td><td><code>QALY</code></td><td>QALY</td><td><strong>4158643</strong></td><td>Quality adjusted life years</td><td>SNOMED / Measurement</td><td><code>search_concepts+semantic_search</code></td></tr>
-          <tr><td><code>SYNTHEA_MEAS</code></td><td><code>QOLS</code></td><td>QOLS</td><td><strong>4169330</strong></td><td>Quality of life scale</td><td>SNOMED / Measurement</td><td><code>search_concepts+semantic_search</code></td></tr>
+          <tr><td><code>unmapped_in_eunomia</code></td><td><code>SYNTHEA_COND</code></td><td><code>15777000</code></td><td>Prediabetes</td><td><strong>37018196</strong></td><td>Prediabetes</td><td>SNOMED / Condition</td><td><code>get_concept_by_code+map_concept</code></td></tr>
+          <tr><td><code>unmapped_in_eunomia</code></td><td><code>SYNTHEA_DRUG</code></td><td><code>746030</code></td><td>Atenolol 50 MG / Chlorthalidone 25 MG Oral Tablet</td><td><strong>19127663</strong></td><td>atenolol 50 MG / chlorthalidone 25 MG Oral Tablet [Tenoretic]</td><td>RxNorm / Drug</td><td><code>get_concept_by_code</code></td></tr>
+          <tr><td><code>unmapped_in_eunomia</code></td><td><code>SYNTHEA_PROC</code></td><td><code>16335031000119103</code></td><td>16335031000119103</td><td><strong>36713048</strong></td><td>High resolution computed tomography of chest without contrast</td><td>SNOMED / Procedure</td><td><code>get_concept_by_code</code></td></tr>
+          <tr><td><code>unmapped_in_eunomia</code></td><td><code>SYNTHEA_PROC</code></td><td><code>169690007</code></td><td>Rubella screening</td><td><strong>4195645</strong></td><td>Rubella screening test</td><td>SNOMED / Measurement</td><td><code>get_concept_by_code+map_concept</code></td></tr>
+          <tr><td><code>unmapped_in_eunomia</code></td><td><code>SYNTHEA_PROC</code></td><td><code>434158009</code></td><td>Transthoracic three dimensional ultrasonography of heart (procedure)</td><td><strong>4199235</strong></td><td>Transthoracic three dimensional ultrasonography of heart</td><td>SNOMED / Procedure</td><td><code>get_concept_by_code</code></td></tr>
+          <tr><td><code>unmapped_in_eunomia</code></td><td><code>SYNTHEA_PROC</code></td><td><code>65588006</code></td><td>Premature birth of newborn</td><td><strong>36675035</strong></td><td>Prematurity of infant</td><td>SNOMED / Condition</td><td><code>get_concept_by_code+map_concept</code></td></tr>
+          <tr><td><code>unmapped_in_eunomia</code></td><td><code>SYNTHEA_MEAS</code></td><td><code>33914-3</code></td><td>Glomerular filtration rate/1.73 sq M.predicted</td><td><strong>46236952</strong></td><td>Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (MDRD)/1.73 sq M</td><td>LOINC / Measurement</td><td><code>get_concept_by_code+map_concept</code></td></tr>
+          <tr><td><code>unmapped_in_eunomia</code></td><td><code>SYNTHEA_MOD</code></td><td><code>DX</code></td><td>Digital Radiography</td><td><strong>4178367</strong></td><td>Radiographic imaging procedure</td><td>SNOMED / Procedure</td><td><code>semantic_search</code></td></tr>
+          <tr><td><code>unmapped_in_eunomia</code></td><td><code>SYNTHEA_MEAS</code></td><td><code>QALY</code></td><td>QALY</td><td><strong>4158643</strong></td><td>Quality adjusted life years</td><td>SNOMED / Measurement</td><td><code>search_concepts+semantic_search</code></td></tr>
+          <tr><td><code>unmapped_in_eunomia</code></td><td><code>SYNTHEA_MEAS</code></td><td><code>QOLS</code></td><td>QOLS</td><td><strong>4169330</strong></td><td>Quality of life scale</td><td>SNOMED / Measurement</td><td><code>search_concepts+semantic_search</code></td></tr>
+          <tr><td><code>hitl_override_fuzzy_drift</code></td><td><code>SYNTHEA_MOD</code></td><td><code>US</code></td><td>Ultrasound</td><td><strong>4037672</strong></td><td>Ultrasonography</td><td>SNOMED / Procedure</td><td><code>search_concepts+get_concept</code></td></tr>
+          <tr><td><code>hitl_override_fuzzy_drift</code></td><td><code>SYNTHEA_MOD</code></td><td><code>CR</code></td><td>Computed Radiography</td><td><strong>4056681</strong></td><td>Plain X-ray</td><td>SNOMED / Procedure</td><td><code>search_concepts+get_concept</code></td></tr>
+          <tr><td><code>hitl_override_fuzzy_drift</code></td><td><code>SYNTHEA_MEAS</code></td><td><code>DALY</code></td><td>DALY</td><td><strong>0</strong></td><td>UNMAPPED_NO_OMOP_STANDARD</td><td>&mdash;</td><td><code>search_concepts+semantic_search</code></td></tr>
+          <tr><td><code>hitl_override_fuzzy_drift</code></td><td><code>SYNTHEA_DRUG</code></td><td><code>999967</code></td><td>amlodipine 5 MG / hydrochlorothiazide 12.5 MG / olmesartan medoxomil 20 MG Oral Tablet</td><td><strong>40224172</strong></td><td>amlodipine 5 MG / hydrochlorothiazide 12.5 MG / olmesartan medoxomil 20 MG Oral Tablet</td><td>RxNorm / Drug</td><td><code>get_concept_by_code</code></td></tr>
+          <tr><td><code>hitl_override_fuzzy_drift</code></td><td><code>SYNTHEA_DRUG</code></td><td><code>429503</code></td><td>Hydrochlorothiazide 12.5 MG</td><td><strong>19106768</strong></td><td>hydrochlorothiazide 12.5 MG Oral Tablet</td><td>RxNorm / Drug</td><td><code>get_concept_by_code</code></td></tr>
+          <tr><td><code>hitl_override_fuzzy_drift</code></td><td><code>SYNTHEA_DRUG</code></td><td><code>866414</code></td><td>24 HR metoprolol succinate 100 MG Extended Release Oral Tablet</td><td><strong>40166825</strong></td><td>24 HR metoprolol succinate 100 MG Extended Release Oral Tablet [Toprol]</td><td>RxNorm / Drug</td><td><code>get_concept_by_code</code></td></tr>
+          <tr><td><code>hitl_override_fuzzy_drift</code></td><td><code>SYNTHEA_DRUG</code></td><td><code>235389</code></td><td>Mestranol / Norethynodrel [Enovid]</td><td><strong>40062928</strong></td><td>mestranol / norethynodrel Oral Tablet</td><td>RxNorm / Drug</td><td><code>get_concept_by_code+search_concepts</code></td></tr>
+          <tr><td><code>hitl_override_fuzzy_drift</code></td><td><code>SYNTHEA_PROC</code></td><td><code>167271000</code></td><td>Urine protein test</td><td><strong>4211845</strong></td><td>Urine protein measurement</td><td>SNOMED / Measurement</td><td><code>get_concept_by_code+map_concept</code></td></tr>
+          <tr><td><code>hitl_override_fuzzy_drift</code></td><td><code>SYNTHEA_PROC</code></td><td><code>66348005</code></td><td>Childbirth</td><td><strong>4128030</strong></td><td>Delivery procedure</td><td>SNOMED / Procedure</td><td><code>search_concepts</code></td></tr>
+          <tr><td><code>hitl_override_fuzzy_drift</code></td><td><code>SYNTHEA_PROC</code></td><td><code>433236007</code></td><td>Transthoracic echocardiography</td><td><strong>4335825</strong></td><td>Transthoracic echocardiography</td><td>SNOMED / Procedure</td><td><code>get_concept_by_code</code></td></tr>
         </tbody>
       </table>
     </div>
 
     <h2>Verify the Source Data &amp; OMOP Mappings Yourself</h2>
     <div class="note">
-      <strong>Full Open-Data Reproducibility (Zero Black Boxes):</strong> Both the unmapped synthetic Synthea CSVs (16 files) and all 17 mapped OMOP CDM v5.4 tables (<code>14.5 MB</code> gzipped) are published in the repository alongside a base-R verification script (<code>Rscript scripts/verify_mapping.R</code>). Every single one of the remaining <code>799</code> unmapped rows (<code>0.21%</code>) is explicitly accounted for as <code>unmapped_k_anon_lt10</code> (suppressed below Stage 2's <code>min_cell_count = 10</code> PDPA threshold).
+      <strong>Full Open-Data Reproducibility (Zero Black Boxes):</strong> Both the unmapped synthetic Synthea CSVs (16 files) and all 17 mapped OMOP CDM v5.4 tables (<code>14.5 MB</code> gzipped) are published in the repository alongside a base-R verification script (<code>Rscript scripts/verify_mapping.R</code>). Every residual unmapped row (<code>2.82%</code>) is explicitly explained in the code audit CSV: <code>10,100</code> Synthea <code>DALY</code> rows (<code>unmapped_no_omop_standard</code>, rejected by HITL rather than forcing a bad match) plus <code>799</code> rare rows (<code>0.21%</code>) suppressed below Stage 2's <code>min_cell_count = 10</code> PDPA threshold (<code>unmapped_k_anon_lt10</code>).
       <br><br>
       <a href="https://github.com/lauyeehow1986-hub/ohdsi-r-omop-showcase/blob/main/data/verification/source_to_cdm_code_audit.csv" target="_blank" rel="noopener"><strong>Inspect 524-Code Reconciliation CSV</strong></a> &middot;
       <a href="https://github.com/lauyeehow1986-hub/ohdsi-r-omop-showcase/blob/main/data/verification/sample_mapped_records.csv" target="_blank" rel="noopener"><strong>Inspect Sample Mapped Rows</strong></a> &middot;
@@ -204,14 +214,14 @@
           <tr><td>Acute Respiratory</td><td>Female</td><td>Asian</td><td><strong>38</strong></td><td>41.3</td></tr>
           <tr><td>Acute Respiratory</td><td>Male</td><td>Other</td><td><strong>&lt;10</strong></td><td>54.5</td></tr>
           <tr><td>Acute Respiratory</td><td>Female</td><td>Other</td><td><strong>&lt;10</strong></td><td>34.6</td></tr>
-          <tr><td>Cardiometabolic</td><td>Female</td><td>White</td><td><strong>227</strong></td><td>26.8</td></tr>
-          <tr><td>Cardiometabolic</td><td>Male</td><td>White</td><td><strong>177</strong></td><td>27.2</td></tr>
-          <tr><td>Cardiometabolic</td><td>Female</td><td>Asian</td><td><strong>26</strong></td><td>33.8</td></tr>
-          <tr><td>Cardiometabolic</td><td>Female</td><td>Black</td><td><strong>24</strong></td><td>26.7</td></tr>
-          <tr><td>Cardiometabolic</td><td>Male</td><td>Asian</td><td><strong>23</strong></td><td>25.8</td></tr>
-          <tr><td>Cardiometabolic</td><td>Male</td><td>Black</td><td><strong>16</strong></td><td>29.5</td></tr>
-          <tr><td>Cardiometabolic</td><td>Male</td><td>Other</td><td><strong>&lt;10</strong></td><td>28.8</td></tr>
-          <tr><td>Cardiometabolic</td><td>Female</td><td>Other</td><td><strong>&lt;10</strong></td><td>28.8</td></tr>
+          <tr><td>Cardiometabolic</td><td>Female</td><td>White</td><td><strong>207</strong></td><td>26.3</td></tr>
+          <tr><td>Cardiometabolic</td><td>Male</td><td>White</td><td><strong>154</strong></td><td>26.3</td></tr>
+          <tr><td>Cardiometabolic</td><td>Female</td><td>Asian</td><td><strong>24</strong></td><td>33.0</td></tr>
+          <tr><td>Cardiometabolic</td><td>Female</td><td>Black</td><td><strong>22</strong></td><td>23.5</td></tr>
+          <tr><td>Cardiometabolic</td><td>Male</td><td>Asian</td><td><strong>21</strong></td><td>26.0</td></tr>
+          <tr><td>Cardiometabolic</td><td>Male</td><td>Black</td><td><strong>15</strong></td><td>25.9</td></tr>
+          <tr><td>Cardiometabolic</td><td>Male</td><td>Other</td><td><strong>&lt;10</strong></td><td>29.6</td></tr>
+          <tr><td>Cardiometabolic</td><td>Female</td><td>Other</td><td><strong>&lt;10</strong></td><td>29.0</td></tr>
         </tbody>
       </table>
     </div>
